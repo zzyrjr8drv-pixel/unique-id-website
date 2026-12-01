@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d32">
+<title>社會研究法｜互動題庫</title>
+<style>
+:root{--bg:#f4f6f8;--ink:#172235;--muted:#68758a;--navy:#14243d;--blue:#315c88;--gold:#d5a94e;--line:#dce2e9;--white:#fff;--green:#237653;--red:#b44343}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#112039,#294e70);color:white;padding:28px max(20px,calc((100% - 1120px)/2)) 24px}
+.kicker{color:#f0cc7d;font-size:.78rem;letter-spacing:.18em;font-weight:700}h1{margin:6px 0;font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.2}header p{margin:8px 0 0;color:#d5e0ea}
+main{max-width:1120px;margin:22px auto;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat,.panel,.question{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat strong{display:block;font-size:1.5rem;color:var(--blue)}.stat span{font-size:.8rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.panel h2{margin:0 0 12px;font-size:1.08rem}.filters label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 4px}select,input,textarea{width:100%;padding:10px;border:1px solid #cbd4df;border-radius:9px;font:inherit;background:white;color:var(--ink)}button{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font:inherit;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.13)}button.secondary{background:#e8edf3;color:var(--navy)}button.gold{background:var(--gold);color:#1d2634}button:disabled{opacity:.5;cursor:not-allowed}.buttonrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.modebar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.modebar button{background:#e6ebf1;color:#26364c}.modebar button.active{background:var(--blue);color:white}
+.question{margin-bottom:13px}.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.tag{background:#edf2f7;color:#355779;border-radius:99px;padding:3px 9px}.qtitle{font-size:1.05rem;font-weight:750;margin:9px 0}.qbody{white-space:pre-wrap}.answer{margin-top:12px}.answer textarea{min-height:118px;resize:vertical}.hint{font-size:.8rem;color:var(--muted)}.feedback{margin-top:9px;border-radius:9px;padding:10px;background:#eef5f1;color:#245e43;white-space:pre-wrap}.feedback.bad{background:#fbefef;color:#873737}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.termcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.termcard strong{display:block;font-size:1.04rem}.termcard small{color:var(--muted)}.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:9px 0}.matchrow select{min-width:0}.choice-list{display:grid;gap:8px}.choice{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px}.choice input{width:auto;margin-top:5px}.progress{height:8px;background:#e5eaf0;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.8rem}.foot{margin:22px 0;color:var(--muted);font-size:.78rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.terms{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="kicker">SOCIAL RESEARCH METHODS · STUDY LAB</div><h1>社會研究法｜互動題庫</h1><p>以你上傳的 PPT 為核心：長題申論、英文術語記憶、雙向配對與持續出題。</p></header>
+<main>
+<section class="stats">
+ <div class="stat"><strong id="statTopics">9</strong><span>不同主題</span></div><div class="stat"><strong id="statLong">—</strong><span>長題題庫</span></div><div class="stat"><strong id="statTerms">—</strong><span>中英術語</span></div><div class="stat"><strong id="statDone">0</strong><span>已完成作答</span></div>
+</section>
+<div class="layout">
+<aside class="panel filters">
+<h2>題庫設定</h2>
+<label for="topic">PPT 主題</label><select id="topic"><option value="all">全部主題</option></select>
+<label for="count">每輪題數</label><select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>全部</option></select>
+<label for="difficulty">題目方向</label><select id="difficulty"><option value="mixed">混合／隨機</option><option value="concept">概念解釋</option><option value="compare">比較分析</option><option value="apply">情境應用</option><option value="design">研究設計</option></select>
+<div class="buttonrow"><button class="gold" id="newRound">產生新一輪</button><button class="secondary" id="resetProgress">重設紀錄</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<h2>學習進度</h2><div class="small muted">長題完成數</div><div class="progress"><i id="longBar"></i></div><div class="small muted" id="longProgress">0 題</div>
+<div class="small muted" style="margin-top:12px">術語自評記錄</div><div class="progress"><i id="termBar"></i></div><div class="small muted" id="termProgress">尚未自評</div>
+<p class="foot">進度會保存在目前瀏覽器的本機儲存空間。換裝置或清除瀏覽器資料後，紀錄不會自動同步。</p>
+</aside>
+<section>
+<div class="modebar" id="modebar"><button class="active" data-mode="long">長題申論</button><button data-mode="recall">中英術語回憶</button><button data-mode="match">英文詞 ↔ 中文義</button><button data-mode="meaning">中文義 ↔ 英文詞</button><button data-mode="mixed">綜合練習</button></div>
+<div id="sessionInfo" class="panel" style="margin-bottom:12px"><strong id="modeTitle">長題申論</strong><div class="small muted" id="modeDesc">每題要求完整解釋、比較或套用研究情境，不是選擇題。</div></div>
+<div id="content"></div>
+</section>
+</div>
+<p class="foot">題目依目前可讀取的課堂投影片內容編寫。相同簡報的重複上傳不會重複計算為新主題；術語釋義以投影片中的概念為準。</p>
+</main>
+<script>
+const topics=[
+{name:"抽樣的邏輯",terms:[
+["sampling","抽樣：選擇觀察單元的過程，從樣本推論較大人口。"],
+["probability sampling","機率抽樣：依機率理論選擇樣本，使用隨機選擇。"],
+["nonprobability sampling","非機率抽樣：不是依據機率理論選擇樣本的方法。"],
+["convenience sampling","方便／近便抽樣：依賴容易接觸的研究對象。"],
+["purposive sampling","立意／判斷抽樣：依研究目的及對人口的認識選擇樣本。"],
+["snowball sampling","滾雪球抽樣：請受訪者推薦其他受訪對象。"],
+["quota sampling","配額抽樣：依預先指定特徵，使樣本特徵比例符合假設母體比例。"],
+["sampling frame","抽樣架構：用來抽選樣本的架構。"],
+["bias","抽樣偏差：樣本不是典型樣本，不能代表較大母體。"],
+["stratified sampling","分層抽樣：將母體分層後抽取樣本。"],
+["cluster sampling","集群抽樣：以群集為抽樣單位進行抽樣。"],
+["random selection","隨機選擇：按隨機方式選出樣本或分派對象。"],
+["respondent","受訪者：提供自身相關資料的人。"],
+["information provider","資訊提供者：能直接談論團體事務的團體成員。"]
+],questions:[
+["concept","抽樣與代表性","說明抽樣（sampling）的意義，以及研究者為何希望透過樣本推論較大的母體。請解釋機率抽樣在這個過程中的角色，並說明樣本代表性與抽樣偏差（bias）之間的關係。"],
+["compare","機率與非機率抽樣","比較機率抽樣與非機率抽樣的基本邏輯、樣本選取方式及適用目的。請以投影片提及的非機率抽樣方法為例，分析它們各自適用的研究情境與代表性限制。"],
+["apply","非機率抽樣的選擇","研究者想訪問難以接觸的遊民，並希望由已受訪者介紹其他可能受訪者。請指出適合的抽樣方式，完整說明其操作流程、適用原因，以及使用後可能產生的代表性疑慮。"],
+["compare","四種非機率抽樣","比較方便抽樣、立意抽樣、滾雪球抽樣及配額抽樣。請分別說明抽樣依據、典型使用情境，以及為何這些方式仍可能產生選樣偏差。"],
+["concept","配額抽樣的限制","說明配額抽樣如何依照預先指定的特徵配置樣本，並分析投影片指出的兩項先天問題：配額架構資訊的準確與更新，以及每一細格內樣本選擇可能產生的偏差。"],
+["design","大學生抽樣設計","假設你要對一所大學的學生進行研究，請說明建立母體與抽樣架構時應注意的事項，並比較簡單隨機抽樣、系統抽樣、分層抽樣與多階段集群抽樣如何應用於此研究。"],
+["compare","受訪者與資訊提供者","解釋 respondent 與 information provider 的差異，並說明研究者在選擇資訊提供者時，為何需要留意其在團體中的位置，以及其提供資訊的可能限制。"],
+["concept","抽樣偏差的來源","根據投影片對抽樣偏差的說明，分析方便性及研究者個人偏好如何使樣本無法真實代表學生人口。請提出研究者在抽樣規劃階段可採取的預防思路。"],
+["concept","抽樣方法的適用性","為何非機率抽樣仍然具有研究功用，尤其是在質化研究中？請同時說明它的價值與限制，並指出何種研究目的會使機率抽樣更有必要。"]
+]},
+{name:"非介入性研究",terms:[
+["unobtrusive research","非介入性研究：研究社會行為但不影響該社會行為的方法。"],
+["content analysis","內容分析法：研究人類溝通傳播紀錄的內容。"],
+["unit of analysis","分析單元：研究者實際要分析的單位。"],
+["coding","編碼：將原始資料轉換為標準形式的過程。"],
+["manifest content","顯性內容：傳播材料中可直接觀察、明確呈現的內容。"],
+["latent content","隱性內容：需要詮釋才能辨認的內容。"],
+["existing statistics","既有統計資料：已經蒐集、整理而可供再分析的統計資料。"],
+["reliability","信度：測量或編碼結果的一致程度。"],
+["validity","效度：測量是否確實反映所要測量的概念。"],
+["comparative-historical research","比較與歷史研究：運用比較及歷史資料研究社會現象。"]
+],questions:[
+["concept","非介入性研究的定義","定義非介入性研究（unobtrusive research），並說明它如何在不影響社會行為的情況下研究社會現象。請列出投影片介紹的三種研究方法，並說明它們的共同特點。"],
+["concept","內容分析法的研究焦點","說明內容分析法研究的是什麼資料，以及它適合回答哪些傳播研究問題。請運用「誰說了什麼、對誰說、為什麼說、如何說，以及產生什麼效果」的架構說明。"],
+["design","內容分析的抽樣規劃","假設你要分析一段期間內的新聞報導，請說明在規劃抽樣前，為何必須先釐清分析單元、觀察方式及抽樣母體，並解釋分析單元與觀察單元不同時可能出現的複雜性。"],
+["compare","顯性與隱性編碼","比較顯性內容與隱性內容的編碼方式。請分析隱性內容編碼在詮釋上的特點，以及投影片指出它可能犧牲的信度與明確性。"],
+["design","編碼類目與操作定義","說明內容分析法如何建立概念及編碼類目。為何操作定義中的屬性應互斥且周延？請說明編碼最後如何轉換成可計算與紀錄保存的資料。"],
+["concept","分析單元與觀察單元","解釋分析單元及觀察單元的差異，並說明在內容分析法中，若兩者不相同，研究者為何必須清楚記錄並交代計算基數。"],
+["compare","信度與效度問題","在分析既有統計資料或進行內容分析時，信度與效度分別涉及什麼問題？請說明研究者如何避免把一致性與測量正確性混為一談。"],
+["concept","質化資料分析","根據投影片提到的紮根理論傳統，說明研究者如何從資料尋找可能形成一般假設的線索，並如何檢視與初步假設相矛盾的案例。"]
+]},
+{name:"實驗法",terms:[
+["experimental method","實驗法：採取行動並觀察行動所帶來結果的研究方法。"],
+["independent variable","自變項：研究者操弄或用來解釋結果差異的變項。"],
+["dependent variable","依變項：研究者觀察其是否受到自變項影響的結果變項。"],
+["operational definition","操作性定義：將概念界定為可觀察與測量的方式。"],
+["pretest","前測：接受實驗刺激前，先測量依變項。"],
+["posttest","後測：接受實驗刺激後，再次測量依變項。"],
+["experimental group","實驗組：接受實驗刺激的一組受試者。"],
+["control group","控制組：未接受實驗刺激，但其他方面應與實驗組類似的一組受試者。"],
+["Hawthorne effect","霍桑效應：研究者對研究對象的關注本身可能帶來改變。"],
+["double-blind experiment","雙盲實驗：受試者與實驗者都不知道誰屬於實驗組或控制組。"],
+["randomization","隨機選擇／隨機分派：隨機地將受試者指派到實驗組與控制組。"],
+["matching","配對：依相關特徵配成相似對象以進行比較。"],
+["internal validity","內在效度：研究結果能否合理歸因於實驗處理的問題。"]
+],questions:[
+["concept","實驗法的基本邏輯","說明實驗法包含的兩個基本活動，並分析為何實驗法特別適合概念與命題定義明確、範圍較小及需要檢定假設的研究。請指出其在因果關係研究上的用途。"],
+["design","古典實驗法的流程","完整說明古典實驗法如何透過自變項與依變項、前測與後測，以及實驗組與控制組來檢視因果影響。請以一項社會工作服務方案作為例子。"],
+["compare","實驗組與控制組","比較實驗組（experimental group）及控制組（control group）的角色與差異，並說明為何除了是否接受實驗刺激之外，兩組在其他方面應盡可能相似。"],
+["concept","霍桑效應","解釋霍桑效應（Hawthorne effect）的意義及其對社會研究的啟示。請說明研究對象因為受到研究者關注而改變，為何可能讓研究者誤判介入措施的成效。"],
+["concept","雙盲實驗","說明雙盲實驗（double-blind experiment）的定義，並分析讓受試者與實驗者都不知道分組情況，對實驗過程可能有何幫助。"],
+["compare","機率抽樣與隨機分派","說明機率抽樣與隨機選擇／分派在實驗研究中的不同角色。請解釋從母體選出樣本與把受試者分派到實驗組、控制組，為何不是同一件事。"],
+["design","配對與隨機選擇","說明實驗設計中配對（matching）及隨機選擇的基本思路，並分析研究者在挑選受試者及分派組別時，如何考量兩種方式。"],
+["concept","操作性定義","說明為何實驗中的自變項與依變項都必須具有操作性定義。請以「歧視」或小團體與回教徒互動為例，說明抽象概念如何轉化為可觀察的指標。"],
+["compare","前測與後測的限制","說明前測與後測如何協助研究者判斷介入前後的變化，並分析投影片指出研究活動本身可能改變研究事件的問題。"],
+["apply","選擇實驗法的情境","假設社福機構要測試一項新的團體介入方案，請分析實驗法是否適合，並說明研究範圍、假設、因果關係、倫理及實務執行方面需要考量的事項。"]
+]},
+{name:"評估研究",terms:[
+["evaluation research","評估研究：為確定某項解決社會問題的社會干預計畫效應而進行的研究。"],
+["program evaluation","方案評估：有系統探討社會干預計畫成效的研究程序。"],
+["needs assessment","需求評量研究：評估服務或方案所面對的需求。"],
+["cost-benefit analysis","成本效益分析：比較方案所獲得的效益與所需成本。"],
+["monitoring study","監測研究：持續觀察方案或干預的執行情況。"],
+["response variable","反應變項：評估研究要測量的成果變項。"],
+["stimulus","刺激：方案提供的干預手段。"],
+["summative evaluation","總結評估：了解案主是否受益、處境是否改善的評估。"],
+["quasi-experimental design","準實驗設計：不採取隨機分組的評估設計。"],
+["social indicators research","社會指標研究：運用社會指標觀察社會狀況。"]
+],questions:[
+["concept","評估研究與方案評估","定義評估研究（evaluation research）及方案評估（program evaluation），並說明評估者如何運用社會研究程序，檢視社會問題評估、方案概念化與設計、執行行政、成果及效率等面向。"],
+["compare","評估研究的目的類型","說明需求評量研究、成本效益研究及監測研究的目的差異，並解釋方案評估或成果評量如何判斷社會干預是否產生預期結果。"],
+["concept","評估研究的測量困難","為何評估研究常面對測量「無法測量」事物的困難？請說明研究者為何必須操作化、觀察及辨認研究標的是否存在或發生。"],
+["design","定義成果與測量方法","說明評估研究中的成果（response variable／dependent variable）為何是主要測量變項，並分析研究者在定義成果、取得標準共識與選擇測量方式時應注意的事項。"],
+["design","干預變項與實驗情境","評估方案成果時，研究者為何也需要測量干預手段（stimulus）及可能影響實驗的情境變項？請以實驗組與控制組說明如何界定刺激是否出現。"],
+["concept","母體界定","說明評估干預時，為何必須界定適合方案對象的母體，並解釋研究者除了界定母體之外，還需要精確測量哪些相關變項。"],
+["compare","新舊測量方法","研究者準備不同變項的測量方法時，為何必須在設計新工具與使用既有工具之間作選擇？請討論這項選擇在評估研究中的重要性。"],
+["apply","操作化成功或失敗","說明評估者如何操作化方案成功或失敗，並分析成本效益分析如何協助決定維持或放棄方案，以及為何研究設計必須確實測量特定計畫成果。"],
+["compare","實驗與準實驗評估","比較評估研究中的實驗設計與準實驗設計，說明隨機分派的差異，以及研究者如何透過多次觀察、比較組或其他測量增加內在效度。"],
+["concept","評估研究結果的運用與倫理","說明評估研究結果如何被運用於方案改善或決策，並分析評估者在測量社會干預成果時需要面對的倫理問題。"]
+]},
+{name:"量化評估的方法與應用",terms:[
+["single-system research designs (SSRDs)","單案評估設計／單一系統設計：在不同階段以相同資料收集程序評量個案或方案。"],
+["data points","資料點：每個階段收集資料的時間點。"],
+["baseline","基準階段：提供處遇前持續收集資料的階段。"],
+["intervention","處遇／干預：方案實際提供的服務或刺激。"],
+["pretest","前測：團體接受處遇前的測量。"],
+["internal validity threat","內在效度威脅：可能使方案效果的歸因受到影響的因素。"],
+["A-B design","A-B 設計：基準階段後接續處遇階段。"],
+["A-B-A-B design","A-B-A-B 設計：基準、處遇、撤除處遇、再次處遇。"],
+["proxy outcome variable","替代性成果變項：用較易測量的指標代表較複雜或昂貴的成果。"],
+["summative evaluation","總結評估：檢視案主是否真正受益、處境是否改善。"],
+["quasi-experiment","準實驗：不採取隨機分組的研究設計。"],
+["time-series design","時間序列設計：在一段期間內多個時間點持續蒐集資料。"],
+["nonequivalent control group design","非同等控制組設計：比較接受處遇及未接受處遇的非隨機組別。"],
+["placebo","安慰劑／替代處遇：提供服務但預期不影響成果變項的比較處遇。"]
+],questions:[
+["design","單案評估設計的原理","定義單案評估設計（SSRDs），並說明「系統」與「資料點」的意義。請解釋為何各階段應採取相同的資料收集程序，以及基準階段（baseline）在設計中的作用。"],
+["compare","基準與前測","比較單案評估設計中的基準（baseline）與團體研究中的前測（pretest），說明兩者分別如何在處遇前取得資料。"],
+["design","A-B 系列設計符號","解釋 A、B、C 在單一系統設計中的意義，並分別說明 A-B、A-B-A、A-B-A-B、B-A-B 及 A-B-A-C 設計的階段安排與評估用途。"],
+["concept","內在效度威脅","列出並解釋投影片提及影響內在效度的因素，包括成熟、歷史、選擇、參與者耗損、迴歸、測試、測量工具及其交互影響。說明這些因素為何可能放大或隱藏方案成效。"],
+["design","持續評量與結果呈現","說明單案評估如何選擇可重複觀察的成效指標、持續收集資料及繪製圖形。請解釋橫軸與縱軸應呈現什麼，以及研究者應如何判斷進步、惡化、沒有變化或資料不明確。"],
+["apply","替代性成果變項","說明何時可使用替代性（proxy）成果變項，並以投影片提及的戒菸、健身或就業方案為例，分析替代指標如何反映較難測量的成果。"],
+["compare","單案設計的定位","為何單案評估設計難以單純歸類為質化或量化方法？請分別說明其信度、效度、量化測量、線條圖呈現及不使用推論統計等特點。"],
+["compare","實驗設計與準實驗設計","說明實驗設計與準實驗設計在隨機分組上的差異，並討論評估者如何透過多次觀察、觀察其他組別及使用更多依變項來增強因果假設的效度。"],
+["concept","因果關係的三項條件","依投影片說明因果關係確認所需的三件事：時間順序、共同變化及排除其他因素。請逐項解釋，並說明它們在方案評估中的作用。"],
+["compare","時間序列與非同等控制組","比較時間序列設計與非同等控制組設計如何增加評估的可信度。請說明多次觀察如何協助區分隨機與系統性變化，以及比較組如何協助排除其他因素。"],
+["apply","實驗方案評估的時機與倫理","說明何種情況適合採用實驗設計評估方案，並討論隨機分派的好處、可能違反公平正義或機構政策的倫理疑慮，以及資料蒐集前、中、後各階段的準備。"]
+]},
+{name:"推論統計之回顧",terms:[
+["null hypothesis (H0)","虛無假設：對母體參數提出、先假定為真的主張。"],
+["alternative hypothesis (H1)","對立假設：相對於虛無假設提出的另一種主張。"],
+["critical region","拒絕虛無假設的臨界區：可拒絕 H0 的統計量數值區域。"],
+["significance level (α)","顯著水準：決定拒絕 H0 臨界區的閾限機率。"],
+["Type I error","第一類型錯誤：H0 為真卻被拒絕。"],
+["Type II error","第二類型錯誤：H0 為假卻被保留。"],
+["power","考驗力：自變項有實際效果時，拒絕 H0 的機率。"],
+["Chi-Square Test","卡方檢定：常用於名義資料的次數資料分析。"],
+["ANOVA","變異數分析：用於平均數差異檢定。"],
+["independence","獨立性：各觀察值彼此獨立。"],
+["normality","常態性：樣本來自常態分配母群體。"],
+["homogeneity of variance","變異數同質性：各組變異數相等的假設。"],
+["factor","因子：研究者操弄的自變項。"],
+["experimental treatment","實驗處理：因子的不同類別或水準。"],
+["Logistic Regression","邏輯迴歸：投影片列為依變項類型與尺度搭配的統計方法。"]
+],questions:[
+["concept","虛無假設與對立假設","定義虛無假設（H0）及對立假設（H1），說明兩者如何針對母體參數提出不同主張，以及為何必須互斥且窮盡。請補充說明對立假設可具有方向性或無方向性。"],
+["concept","顯著水準與臨界區","解釋顯著水準（α）及拒絕 H0 的臨界區，說明顯著水準如何決定臨界值，以及為何 α 應在實驗開始前設定。"],
+["compare","第一類型與第二類型錯誤","比較第一類型錯誤與第二類型錯誤，分別說明它們在虛無假設真偽與研究者決策上的組合，並解釋 α、β 及考驗力（1-β）的關係。"],
+["concept","考驗力與提升方式","定義考驗力（power），說明它是在自變項有實際效果時拒絕虛無假設的機率。請依投影片列出的方式，解釋增加受試者人數、真實效果量及選用適當檢定方法如何提升考驗力。"],
+["design","統計方法選擇","說明統計方法選擇為何必須以測量尺度為重要原則。依投影片的自變項與依變項尺度搭配表，說明卡方檢定、T 檢定／ANOVA、區辨分析、邏輯迴歸、積差相關及線性迴歸的選擇邏輯。"],
+["concept","卡方檢定的適用情境","說明名義資料如何將觀察值分為間斷且互斥的類別，再計算各類別次數。為何卡方檢定適合分析一個或兩個變項的次數資料？兩變項時列聯表有何作用？"],
+["compare","組間與組內獨立","解釋平均數差異檢定中的組間獨立與組內獨立，並說明兩種設計的受試者來源與測量值取得方式有何不同。"],
+["concept","平均數差異檢定假設","說明平均數差異檢定對觀察值獨立、常態性及變異數同質性的要求，並解釋違反這些假設可能帶來的分析問題。"],
+["apply","研究情境選擇統計檢定","假設研究者想探討不同教學法與學生學習成果的關係，請先辨認自變項、依變項與其測量尺度，再依投影片的選擇原則說明可能採用的統計方法。"]
+]},
+{name:"質性研究 Part I",terms:[
+["qualitative research","質化研究：在自然脈絡中運用多種資料蒐集方式，透過互動與歸納理解社會現象意義的研究。"],
+["context","脈絡：現象原本發生的環境與相關情境。"],
+["situation","情境：研究參與者所處的具體狀況。"],
+["purposive sampling","立意取樣：依研究目的選取典型或資訊豐富的樣本。"],
+["information-rich case","資訊豐富個案：能提供深入研究資料的樣本個案。"],
+["field research","田野研究：研究者進入自然場域觀察社會現象。"],
+["practices","實踐：各種行為細節。"],
+["episodes","情節：特定事件。"],
+["encounters","邂逅：兩人或以上的會面互動。"],
+["roles and social types","角色與社會類型：分析人們所處地位及相關行為。"],
+["subcultures and lifestyles","次文化與生活型態：特定階級或團體的生活模式。"],
+["participant observation","參與觀察：研究者以一定程度參與方式進行觀察。"]
+],questions:[
+["concept","質化研究的定義","依投影片內容完整說明質化研究的定義，包括研究者本人作為工具、自然情境、多種資料蒐集方法、整體性探究、歸納分析、與研究對象互動，以及對行為與意義的解釋性理解。"],
+["compare","質化研究與量化資料","說明田野場域研究為何多產出難以化約為數字的質化資料，並分析田野觀察除了蒐集資料之外，如何同時成為產生理論的活動。"],
+["concept","質化研究的關鍵要素","說明質化研究在目標、樣本、資料蒐集方式及研究成果分析上的關鍵要素，並解釋小規模立意取樣如何配合深入理解研究問題。"],
+["concept","立意取樣與資訊豐富個案","定義立意取樣（purposive sampling），說明研究者如何根據研究目的與對研究對象的認識選擇典型或代表性樣本，並解釋 information-rich case 及理論性抽樣的意義。"],
+["apply","選擇田野研究主題","根據投影片列出的主題類型，說明實踐、情節、邂逅、角色與社會類型、人際關係、團體、組織、聚落、次文化等現象，為何適合在自然情境中研究。"],
+["design","研究問題與方法選擇","說明研究問題如何決定質化研究者應採用的資料蒐集方法，例如深度訪談、焦點團體或觀察。請分析研究典範與認識論如何影響研究者對資料、蒐集及詮釋的理解。"],
+["compare","田野研究與實驗／調查","比較質化田野研究與人為環境設定的實驗或調查研究，說明田野研究在自然情境、事件歷程及整體理解方面的優勢。"]
+]},
+{name:"質性研究 Part II",terms:[
+["natural setting","自然情境：社會現象原本發生的生活脈絡。"],
+["interpretive understanding","解釋性理解：從研究參與者角度理解其思想、情感與價值。"],
+["multiple realities","多重現實：同一現實可能存在不同描繪與理解。"],
+["induction","歸納法：由下而上，從資料中形成理論。"],
+["reflexivity","反思自身：研究者反省自己的偏見與價值取向。"],
+["research relationship","研究關係：研究者與受訪者互動形成的關係。"],
+["field site","研究場域：研究者進行自然情境探究的地點或範圍。"],
+["gatekeeper","守門員：在潛在參與者群體中有權威、可影響參與的人。"],
+["formal gatekeeper","正式守門員：具有頭銜或職位的守門員。"],
+["informal gatekeeper","非正式守門員：受群體尊敬、具有聲譽的人。"],
+["transferability","轉移性：研究成果可否對其他情境提供參考的程度。"],
+["insider","局內人：熟悉研究場域文化並可提供資訊與建議的人。"]
+],questions:[
+["concept","質性研究的自然情境","說明質性研究為何強調在自然情境（natural setting）下進行探究，並解釋研究者如何透過整體性與關聯式考察，理解個人與社會組織。"],
+["concept","解釋性理解與研究者反思","說明質性研究如何從受訪者角度理解其思想、情感及價值觀，並分析研究者為何必須反省自身偏見，同時承認研究承載價值取向。"],
+["compare","研究演化與固定程序","解釋質性研究為何不是按照固定程序行事，而是採用即時性策略。請以多重現實與研究者、受訪者、資料蒐集及資料分析可能變動為例說明。"],
+["compare","歸納法與演繹式假設驗證","說明投影片中質性研究使用歸納法的意義，並描述由投入實地、理解本土概念、擴大問題理解、描述解釋資料到組合成故事的過程。"],
+["concept","質性研究與量化研究比較","依投影片比較質性與量化研究在微觀／宏觀、特殊現象／平均狀況、時間理解、意義建構／假設驗證及反思自身等方面的不同，並說明兩者沒有孰優孰劣的問題。"],
+["design","質性研究場域選擇","說明研究者選擇質性研究場域時，如何考量可接觸的歷程、人物、計畫、互動及結構，建立信賴關係，並判斷研究品質與可信度。"],
+["compare","場域範圍與資料厚度","分析研究場域範圍如何受到研究目的、研究問題、經費及期程影響。請比較較小範圍場域所能增加的資料厚度，以及較大範圍場域對轉移性的可能幫助。"],
+["design","進入研究場域的準備","說明進入場域前，研究者如何接觸局內人、進行初步了解、使用介紹信、透過單位聯繫參與者及練習介紹研究，並解釋建立友好、坦誠、禮貌與合作互惠關係的重要性。"],
+["concept","守門員的角色","定義守門員（gatekeeper），比較正式與非正式守門員，並分析守門員引薦可能帶來信任或壓力，以及研究者應如何留意其防備或期待。"],
+["apply","研究者角色與倫理","說明研究者在場域中的參與程度如何影響關係建立與觀察，並結合質性研究重視研究關係的特點，討論研究者應注意的倫理議題。"]
+]},
+{name:"質性研究的訪談",terms:[
+["interview","訪談：研究者透過口頭談話，從受訪者蒐集第一手資料的研究性交談。"],
+["structured interview","結構型訪談：依固定結構與統一問卷進行的標準化訪談。"],
+["unstructured interview","無結構型訪談：讓受訪者自由聯想並談論認為重要議題的訪談。"],
+["semi-structured interview","半結構型訪談：預先準備訪談大綱，但訪談過程可彈性調整。"],
+["open-ended question","開放型問題：保留受訪者表達想法空間的問題。"],
+["closed-ended question","封閉型問題：形式與內容都限定回答範圍的問題。"],
+["concrete question","具體型問題：協助受訪者回到事件時空與情境細節的問題。"],
+["abstract question","抽象型問題：要求受訪者概括一般現象或整體經驗的問題。"],
+["clear question","清晰型問題：結構簡單、意義單一的問題。"],
+["ambiguous question","含混型問題：語句複雜、承載多重意義或多重提問的問題。"],
+["focus group interview","焦點團體訪談：透過團體互動蒐集研究資料的訪談形式。"],
+["interview guide","訪談大綱：依研究目的或問題預先準備的訪談提示。"]
+],questions:[
+["concept","訪談的定義與功能","定義訪談是一種研究性交談，說明它如何透過口頭談話蒐集第一手資料，並分析它與日常生活交流在目的、規則及談話環境上的差異。"],
+["concept","訪談的研究功能","依投影片說明訪談如何指導研究問題、協助建立研究關係、理解受訪者想法感受與價值觀、了解生活經歷及事件意義，以及使受訪者感到自己的聲音被聽見。"],
+["compare","三種訪談類型","比較結構型、無結構型及半結構型訪談在問題安排、程序標準化、受訪者自由度及研究者彈性上的差異，並分析何種研究情境可能採用半結構型訪談。"],
+["compare","開放型與封閉型問題","比較開放型及封閉型訪談問題的目的與回答空間，並分析封閉型問題如何可能將提問者對事物的概念與分類強加給受訪者。"],
+["compare","具體型與抽象型問題","說明具體型問題如何協助受訪者回到事件發生的時空、心態與細節，並比較抽象型問題在概括一般現象時的用途與限制。"],
+["design","清晰型與含混型問題","比較清晰型與含混型問題在結構及意義上的差異，並說明研究者為何應依受訪者的身心發展階段、教育程度及談話習慣設計問題。"],
+["design","擬定半結構式訪談大綱","以投影片中的服務經驗或青少年照顧精神疾病父母經驗為參考，說明半結構式訪談大綱如何安排基本資料、參與服務／生活經驗、困境、因應方式及建議等部分。"],
+["apply","改善不適當的訪談問題","假設研究者以一個含混且抽象的問題詢問受訪者，請分析可能造成的回答問題，並說明如何改寫成清晰、具體且開放的提問，以取得更細緻的資料。"]
+]}
+];
+const allQuestions=topics.flatMap(t=>t.questions.map((q,i)=>({topic:t.name,type:q[0],title:q[1],text:q[2],id:t.name+"-"+i})));
+const allTerms=topics.flatMap(t=>t.terms.map((x,i)=>({topic:t.name,en:x[0],zh:x[1],id:t.name+"-t"+i})));
+const storeKey="socialResearchQuestionBankV1";
+let progress=JSON.parse(localStorage.getItem(storeKey)||'{"long":[],"known":[],"unknown":[],"attempts":0}');
+let mode="long",round=[],termRound=[],matchRound=[];
+const $=id=>document.getElementById(id);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const topicSel=$("topic");
+topics.forEach(t=>{const o=document.createElement("option");o.value=t.name;o.textContent=t.name;topicSel.append(o)});
+function currentTopics(){return topicSel.value==="all"?topics:topics.filter(t=>t.name===topicSel.value)}
+function persist(){localStorage.setItem(storeKey,JSON.stringify(progress));updateStats()}
+function updateStats(){
+ $("statLong").textContent=allQuestions.length;$("statTerms").textContent=allTerms.length;$("statDone").textContent=progress.attempts;
+ $("longBar").style.width=(progress.long.length/allQuestions.length*100)+"%";$("longProgress").textContent=progress.long.length+" / "+allQuestions.length+" 題已標記完成";
+ $("termBar").style.width=((progress.known.length+progress.unknown.length)/allTerms.length*100)+"%";$("termProgress").textContent=progress.known.length+" 記得 · "+progress.unknown.length+" 還不熟";
+}
+function setMode(m){mode=m;document.querySelectorAll("#modebar button").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));const meta={long:["長題申論","每題要求完整解釋、比較或套用研究情境，不是選擇題。"],recall:["中英術語回憶","先看英文術語，自己說出中文意思；再反向看中文意思，回想英文術語。"],match:["英文詞 ↔ 中文義","將英文術語配對至正確的中文概念。"],meaning:["中文義 ↔ 英文詞","閱讀中文解釋，選出對應的英文術語。"],mixed:["綜合練習","一輪混合長題、術語回憶與雙向配對。"]};$("modeTitle").textContent=meta[m][0];$("modeDesc").textContent=meta[m][1];generate()}
+document.querySelectorAll("#modebar button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function generate(){
+ $("content").innerHTML="";
+ const pool=currentTopics();
+ const qpool=shuffle(pool.flatMap(t=>t.questions.map((q,i)=>({topic:t.name,type:q[0],title:q[1],text:q[2],id:t.name+"-"+i}))));
+ const n=$("count").value==="全部"?qpool.length:Number($("count").value);
+ const diff=$("difficulty").value;
+ round=shuffle(qpool.filter(q=>diff==="mixed"||q.type===diff)).slice(0,n);
+ if(!round.length)round=qpool.slice(0,n);
+ termRound=shuffle(pool.flatMap(t=>t.terms.map(x=>({topic:t.name,en:x[0],zh:x[1]}))));
+ matchRound=shuffle(termRound).slice(0,Math.min(8,termRound.length));
+ if(mode==="long")renderLong();
+ else if(mode==="recall")renderRecall();
+ else if(mode==="match"||mode==="meaning")renderMatch(mode);
+ else renderMixed();
+}
+function renderLong(){
+ const root=$("content");
+ round.forEach((q,i)=>{const card=document.createElement("article");card.className="question";card.innerHTML='<div class="qmeta"><span class="tag">'+q.topic+'</span><span>'+({concept:"概念解釋",compare:"比較分析",apply:"情境應用",design:"研究設計"}[q.type])+'</span></div><div class="qtitle">第 '+(i+1)+' 題｜'+q.title+'</div><div class="qbody">'+q.text+'</div><div class="answer"><label class="small muted">你的完整作答</label><textarea placeholder="請用自己的文字完整回答，盡量交代定義、重點、比較或應用……"></textarea><div class="buttonrow"><button class="secondary done">標記已完成</button><span class="hint">完成後可在左側查看進度</span></div></div>';card.querySelector(".done").onclick=()=>{if(!progress.long.includes(q.id))progress.long.push(q.id);progress.attempts++;persist();card.querySelector(".done").textContent="已記錄 ✓";card.querySelector(".done").disabled=true};root.append(card)});
+ if(!round.length)root.innerHTML='<div class="question">這個篩選條件目前沒有題目，請換個方向。</div>';
+}
+function renderRecall(){
+ const root=$("content");const chosen=termRound.slice(0,Math.min(12,termRound.length));
+ chosen.forEach((t,i)=>{const c=document.createElement("article");c.className="question";c.innerHTML='<div class="qmeta"><span class="tag">'+t.topic+'</span><span>第 '+(i+1)+' 組</span></div><div class="qtitle">A｜看到英文，回想中文意思</div><strong>'+t.en+'</strong><div class="answer"><textarea placeholder="不看答案，寫出中文意思……"></textarea><div class="buttonrow"><button class="secondary reveal">顯示中文答案</button><button class="known">我記得</button><button class="unknown">還不熟</button></div><div class="feedback hidden"></div></div><div class="qtitle" style="margin-top:20px">B｜看到中文，回想英文術語</div><div>'+t.zh+'</div><div class="answer"><input placeholder="輸入英文術語"><div class="buttonrow"><button class="secondary revealEn">顯示英文答案</button></div><div class="feedback hidden"></div></div>';const f=c.querySelectorAll(".feedback");c.querySelector(".reveal").onclick=()=>{f[0].classList.remove("hidden");f[0].textContent="投影片用語："+t.zh};c.querySelector(".revealEn").onclick=()=>{f[1].classList.remove("hidden");f[1].textContent="英文術語："+t.en};c.querySelector(".known").onclick=()=>mark(t,true,c);c.querySelector(".unknown").onclick=()=>mark(t,false,c);root.append(c)});
+}
+function mark(t,known,card){progress.known=progress.known.filter(x=>x!==t.en);progress.unknown=progress.unknown.filter(x=>x!==t.en);(known?progress.known:progress.unknown).push(t.en);progress.attempts++;persist();card.querySelector(".known").disabled=true;card.querySelector(".unknown").disabled=true;card.querySelector(".known").textContent=known?"已記得 ✓":"我記得";card.querySelector(".unknown").textContent=known?"還不熟":"已加入待複習 ✓";}
+function renderMatch(direction){
+ const root=$("content"),terms=matchRound,definitions=shuffle(terms.map(t=>t.zh));
+ terms.forEach((t,i)=>{const c=document.createElement("div");c.className="question";const prompt=direction==="match"?t.en:t.zh;const opts=direction==="match"?definitions:shuffle(terms.map(x=>x.en));c.innerHTML='<div class="qmeta"><span class="tag">'+t.topic+'</span><span>配對 '+(i+1)+'</span></div><div class="qtitle">'+prompt+'</div><select><option value="">選擇正確配對……</option>'+opts.map(o=>'<option></option>').join("")+'</select>';const s=c.querySelector("select");opts.forEach(o=>{const op=document.createElement("option");op.value=o;op.textContent=o;s.append(op)});root.append(c)});
+ const b=document.createElement("div");b.className="buttonrow";b.innerHTML='<button class="gold">檢查配對</button><button class="secondary">顯示答案</button><div class="feedback hidden" style="width:100%"></div>';const [check,show]=b.querySelectorAll("button"),fb=b.querySelector(".feedback");check.onclick=()=>{let score=0;root.querySelectorAll(".question").forEach((c,i)=>{const val=c.querySelector("select").value,correct=direction==="match"?terms[i].zh:terms[i].en;if(val===correct)score++});fb.classList.remove("hidden");fb.textContent="配對正確 "+score+" / "+terms.length+"。"+(score===terms.length?"全部正確！": "再看看錯誤的配對，重新記憶。");progress.attempts++;persist()};show.onclick=()=>{fb.classList.remove("hidden");fb.textContent=terms.map((t,i)=>(i+1)+". "+t.en+" ↔ "+t.zh).join("\n")};root.append(b);
+}
+function renderMixed(){
+ const root=$("content");const q=round.slice(0,4);q.forEach((item,i)=>{const c=document.createElement("div");c.className="question";c.innerHTML='<div class="qmeta"><span class="tag">'+item.topic+'</span><span>長題 '+(i+1)+'</span></div><div class="qtitle">'+item.title+'</div><div>'+item.text+'</div><textarea placeholder="完整作答……"></textarea>';root.append(c)});
+ const t=termRound.slice(0,6);t.forEach((x,i)=>{const c=document.createElement("div");c.className="question";c.innerHTML='<div class="qmeta"><span class="tag">'+x.topic+'</span><span>術語回憶 '+(i+1)+'</span></div><strong>'+x.en+'</strong><textarea placeholder="寫出中文意思……"></textarea><button class="secondary">顯示中文答案</button><div class="feedback hidden"></div>';c.querySelector("button").onclick=()=>{const f=c.querySelector(".feedback");f.classList.remove("hidden");f.textContent=x.zh};root.append(c)});
+ const b=document.createElement("div");b.className="question";b.innerHTML='<strong>下一輪練習</strong><p class="muted small">重新產生題目會抽取不同題目與術語組合，不會只重複目前畫面。</p><button class="gold">再產生一輪</button>';b.querySelector("button").onclick=generate;root.append(b);
+}
+$("newRound").onclick=generate;
+$("topic").onchange=generate;$("count").onchange=generate;$("difficulty").onchange=generate;
+$("resetProgress").onclick=()=>{if(confirm("確定清除本機學習紀錄？")){progress={long:[],known:[],unknown:[],attempts:0};persist();generate()}};
+updateStats();generate();
+</script>
+</body></html>
