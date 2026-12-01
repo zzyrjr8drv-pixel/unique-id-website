@@ -13,7 +13,7 @@ main{max-width:1120px;margin:22px auto;padding:0 18px}.stats{display:grid;grid-t
 .layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.panel h2{margin:0 0 12px;font-size:1.08rem}.filters label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 4px}select,input,textarea{width:100%;padding:10px;border:1px solid #cbd4df;border-radius:9px;font:inherit;background:white;color:var(--ink)}button{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font:inherit;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.13)}button.secondary{background:#e8edf3;color:var(--navy)}button.gold{background:var(--gold);color:#1d2634}button:disabled{opacity:.5;cursor:not-allowed}.buttonrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.modebar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.modebar button{background:#e6ebf1;color:#26364c}.modebar button.active{background:var(--blue);color:white}
 .question{margin-bottom:13px}.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.tag{background:#edf2f7;color:#355779;border-radius:99px;padding:3px 9px}.qtitle{font-size:1.05rem;font-weight:750;margin:9px 0}.qbody{white-space:pre-wrap}.answer{margin-top:12px}.answer textarea{min-height:118px;resize:vertical}.hint{font-size:.8rem;color:var(--muted)}.feedback{margin-top:9px;border-radius:9px;padding:10px;background:#eef5f1;color:#245e43;white-space:pre-wrap}.feedback.bad{background:#fbefef;color:#873737}
 .terms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.termcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.termcard strong{display:block;font-size:1.04rem}.termcard small{color:var(--muted)}.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:9px 0}.matchrow select{min-width:0}.choice-list{display:grid;gap:8px}.choice{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px}.choice input{width:auto;margin-top:5px}.progress{height:8px;background:#e5eaf0;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
-.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.8rem}.foot{margin:22px 0;color:var(--muted);font-size:.78rem}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.8rem}.foot{margin:22px 0;color:var(--muted);font-size:.78rem}.rubric{margin-top:10px;padding:11px;border-radius:9px;background:#f1f5f9;white-space:pre-wrap;font-size:.88rem}.rubric.bad{background:#fbefef;color:#873737}.rubric.good{background:#eef5f1;color:#245e43}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.terms{grid-template-columns:1fr}}
 </style>
 </head>
@@ -29,7 +29,7 @@ main{max-width:1120px;margin:22px auto;padding:0 18px}.stats{display:grid;grid-t
 <label for="topic">PPT 主題</label><select id="topic"><option value="all">全部主題</option></select>
 <label for="count">每輪題數</label><select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>全部</option></select>
 <label for="difficulty">題目方向</label><select id="difficulty"><option value="mixed">混合／隨機</option><option value="concept">概念解釋</option><option value="compare">比較分析</option><option value="apply">情境應用</option><option value="design">研究設計</option></select>
-<div class="buttonrow"><button class="gold" id="newRound">產生新一輪</button><button class="secondary" id="resetProgress">重設紀錄</button></div>
+<div class="buttonrow"><button class="gold" id="newRound">產生新一輪</button><button class="secondary" id="retryWrong">重做錯題（0）</button><button class="secondary" id="resetProgress">重設紀錄</button></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
 <h2>學習進度</h2><div class="small muted">長題完成數</div><div class="progress"><i id="longBar"></i></div><div class="small muted" id="longProgress">0 題</div>
 <div class="small muted" style="margin-top:12px">術語自評記錄</div><div class="progress"><i id="termBar"></i></div><div class="small muted" id="termProgress">尚未自評</div>
@@ -37,7 +37,7 @@ main{max-width:1120px;margin:22px auto;padding:0 18px}.stats{display:grid;grid-t
 </aside>
 <section>
 <div class="modebar" id="modebar"><button class="active" data-mode="long">長題申論</button><button data-mode="recall">中英術語回憶</button><button data-mode="match">英文詞 ↔ 中文義</button><button data-mode="meaning">中文義 ↔ 英文詞</button><button data-mode="mixed">綜合練習</button></div>
-<div id="sessionInfo" class="panel" style="margin-bottom:12px"><strong id="modeTitle">長題申論</strong><div class="small muted" id="modeDesc">每題要求完整解釋、比較或套用研究情境，不是選擇題。</div></div>
+<div id="sessionInfo" class="panel" style="margin-bottom:12px"><strong id="modeTitle">長題申論</strong><div class="small muted" id="modeDesc">每題可作答後按「檢查答案」進行核心詞初步檢核；錯題會保存並可重做。</div></div>
 <div id="content"></div>
 </section>
 </div>
@@ -270,7 +270,8 @@ const topics=[
 const allQuestions=topics.flatMap(t=>t.questions.map((q,i)=>({topic:t.name,type:q[0],title:q[1],text:q[2],id:t.name+"-"+i})));
 const allTerms=topics.flatMap(t=>t.terms.map((x,i)=>({topic:t.name,en:x[0],zh:x[1],id:t.name+"-t"+i})));
 const storeKey="socialResearchQuestionBankV1";
-let progress=JSON.parse(localStorage.getItem(storeKey)||'{"long":[],"known":[],"unknown":[],"attempts":0}');
+let progress=JSON.parse(localStorage.getItem(storeKey)||'{"long":[],"known":[],"unknown":[],"attempts":0,"wrong":[]}');
+if(!Array.isArray(progress.wrong))progress.wrong=[];
 let mode="long",round=[],termRound=[],matchRound=[];
 const $=id=>document.getElementById(id);
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
@@ -279,7 +280,7 @@ topics.forEach(t=>{const o=document.createElement("option");o.value=t.name;o.tex
 function currentTopics(){return topicSel.value==="all"?topics:topics.filter(t=>t.name===topicSel.value)}
 function persist(){localStorage.setItem(storeKey,JSON.stringify(progress));updateStats()}
 function updateStats(){
- $("statLong").textContent=allQuestions.length;$("statTerms").textContent=allTerms.length;$("statDone").textContent=progress.attempts;
+ $("retryWrong").textContent="重做錯題（"+progress.wrong.length+"）";$("statLong").textContent=allQuestions.length;$("statTerms").textContent=allTerms.length;$("statDone").textContent=progress.attempts;
  $("longBar").style.width=(progress.long.length/allQuestions.length*100)+"%";$("longProgress").textContent=progress.long.length+" / "+allQuestions.length+" 題已標記完成";
  $("termBar").style.width=((progress.known.length+progress.unknown.length)/allTerms.length*100)+"%";$("termProgress").textContent=progress.known.length+" 記得 · "+progress.unknown.length+" 還不熟";
 }
@@ -300,10 +301,59 @@ function generate(){
  else if(mode==="match"||mode==="meaning")renderMatch(mode);
  else renderMixed();
 }
-function renderLong(){
+function answerCriteria(q){
+ const prompt=(q.title+" "+q.text).toLowerCase();
+ const criteria=[];
+ allTerms.forEach(t=>{
+  const en=t.en.toLowerCase(), zh=(t.zh.split(/[：:，,；;]/)[0]||"").trim();
+  if((en.length>2&&prompt.includes(en))||(zh.length>=2&&prompt.includes(zh))){
+   const label=zh||t.en;
+   if(!criteria.some(x=>x.key===label))criteria.push({key:label,aliases:[label,t.en]});
+  }
+ });
+ if(criteria.length<2)criteria.push({key:q.title,aliases:[q.title]});
+ return criteria.slice(0,8);
+}
+function gradeLongAnswer(q,answer){
+ const criteria=answerCriteria(q),a=answer.toLowerCase();
+ const matched=criteria.filter(c=>c.aliases.some(k=>k&&a.includes(k.toLowerCase())));
+ const score=criteria.length?matched.length/criteria.length:0;
+ return {criteria,matched,score,correct:answer.trim().length>0&&score>=0.5};
+}
+function saveLongResult(q,correct){
+ progress.attempts++;
+ if(correct){
+  if(!progress.long.includes(q.id))progress.long.push(q.id);
+  progress.wrong=progress.wrong.filter(id=>id!==q.id);
+ }else if(!progress.wrong.includes(q.id))progress.wrong.push(q.id);
+ persist();
+}
+function renderLong(list=round){
  const root=$("content");
- round.forEach((q,i)=>{const card=document.createElement("article");card.className="question";card.innerHTML='<div class="qmeta"><span class="tag">'+q.topic+'</span><span>'+({concept:"概念解釋",compare:"比較分析",apply:"情境應用",design:"研究設計"}[q.type])+'</span></div><div class="qtitle">第 '+(i+1)+' 題｜'+q.title+'</div><div class="qbody">'+q.text+'</div><div class="answer"><label class="small muted">你的完整作答</label><textarea placeholder="請用自己的文字完整回答，盡量交代定義、重點、比較或應用……"></textarea><div class="buttonrow"><button class="secondary done">標記已完成</button><span class="hint">完成後可在左側查看進度</span></div></div>';card.querySelector(".done").onclick=()=>{if(!progress.long.includes(q.id))progress.long.push(q.id);progress.attempts++;persist();card.querySelector(".done").textContent="已記錄 ✓";card.querySelector(".done").disabled=true};root.append(card)});
- if(!round.length)root.innerHTML='<div class="question">這個篩選條件目前沒有題目，請換個方向。</div>';
+ list.forEach((q,i)=>{
+  const card=document.createElement("article");card.className="question";
+  card.innerHTML='<div class="qmeta"><span class="tag">'+q.topic+'</span><span>'+({concept:"概念解釋",compare:"比較分析",apply:"情境應用",design:"研究設計"}[q.type])+'</span></div><div class="qtitle">第 '+(i+1)+' 題｜'+q.title+'</div><div class="qbody">'+q.text+'</div><div class="answer"><label class="small muted">你的完整作答</label><textarea placeholder="請用自己的文字完整回答，盡量交代定義、重點、比較或應用……"></textarea><div class="buttonrow"><button class="gold checkAnswer">檢查答案</button><button class="secondary markCorrect">我確認已掌握</button><button class="secondary markWrong">加入錯題重做</button></div><div class="rubric hidden"></div><div class="hint">自動檢查會比對題目涉及的核心術語；它是關鍵詞初步檢核，不等同老師對申論內容、邏輯與完整度的人工評分。</div></div>';
+  const area=card.querySelector("textarea"),fb=card.querySelector(".rubric");
+  const show=(correct,msg)=>{fb.className="rubric "+(correct?"good":"bad");fb.textContent=msg};
+  card.querySelector(".checkAnswer").onclick=()=>{
+   const answer=area.value.trim(),result=gradeLongAnswer(q,answer);
+   const matched=result.matched.map(x=>x.key),missed=result.criteria.filter(x=>!result.matched.includes(x)).map(x=>x.key);
+   saveLongResult(q,result.correct);
+   show(result.correct,"初步判定："+(result.correct?"通過，核心詞命中達標":"需要補強，已加入錯題重做")+
+    "\n核心詞命中："+matched.length+" / "+result.criteria.length+
+    "\n已涵蓋："+(matched.join("、")||"尚未辨識到")+
+    "\n可補充："+(missed.join("、")||"無")+
+    "\n提醒：只比對關鍵詞，請再確認定義、解釋、比較及例子是否完整。");
+  };
+  card.querySelector(".markCorrect").onclick=()=>{saveLongResult(q,true);show(true,"已由你手動標記為掌握，並從錯題清單移除。")};
+  card.querySelector(".markWrong").onclick=()=>{saveLongResult(q,false);show(false,"已加入錯題清單。可按左側「重做錯題」再次練習。")};
+  root.append(card);
+ });
+ if(!list.length)root.innerHTML='<div class="question">目前沒有錯題！你可以繼續產生新一輪練習。</div>';
+}
+function retryWrongQuestions(){
+ const wrong=allQuestions.filter(q=>progress.wrong.includes(q.id));
+ setMode("long");round=wrong;$("content").innerHTML="";renderLong(wrong);
 }
 function renderRecall(){
  const root=$("content");const chosen=termRound.slice(0,Math.min(12,termRound.length));
@@ -320,7 +370,7 @@ function renderMixed(){
  const t=termRound.slice(0,6);t.forEach((x,i)=>{const c=document.createElement("div");c.className="question";c.innerHTML='<div class="qmeta"><span class="tag">'+x.topic+'</span><span>術語回憶 '+(i+1)+'</span></div><strong>'+x.en+'</strong><textarea placeholder="寫出中文意思……"></textarea><button class="secondary">顯示中文答案</button><div class="feedback hidden"></div>';c.querySelector("button").onclick=()=>{const f=c.querySelector(".feedback");f.classList.remove("hidden");f.textContent=x.zh};root.append(c)});
  const b=document.createElement("div");b.className="question";b.innerHTML='<strong>下一輪練習</strong><p class="muted small">重新產生題目會抽取不同題目與術語組合，不會只重複目前畫面。</p><button class="gold">再產生一輪</button>';b.querySelector("button").onclick=generate;root.append(b);
 }
-$("newRound").onclick=generate;
+$("newRound").onclick=generate;$("retryWrong").onclick=retryWrongQuestions;
 $("topic").onchange=generate;$("count").onchange=generate;$("difficulty").onchange=generate;
 $("resetProgress").onclick=()=>{if(confirm("確定清除本機學習紀錄？")){progress={long:[],known:[],unknown:[],attempts:0};persist();generate()}};
 updateStats();generate();
