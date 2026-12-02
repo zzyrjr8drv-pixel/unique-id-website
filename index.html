@@ -1,502 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#071827">
-<meta name="description" content="Explore Fontaine, meet Furina, and uncover the memories behind the curtain in a small 3D story game.">
-<title>Furina: Behind the Curtain — Fontaine Exploration</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f3ec"><title>社工理論・長題與雙語詞彙練習室</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-:root{--gold:#dfc58b;--ice:#eaf7f8;--muted:#aec5cf;--night:#061522;--blue:#163d55;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061522;color:var(--ice);font-family:var(--sans);touch-action:none}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}#gameView{position:fixed;inset:0;background:linear-gradient(#0b2b44,#071827)}#gameView canvas{display:block;width:100%;height:100%;outline:none}
-#vignette{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 42%,#03101a88 100%),linear-gradient(0deg,#03111b66,transparent 28%,transparent 78%,#03111b66)}
-#hud{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}.top-left{position:absolute;top:calc(18px + env(safe-area-inset-top));left:calc(20px + env(safe-area-inset-left));max-width:min(370px,calc(100vw - 40px));padding:13px 17px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#061522d9,#06152275);backdrop-filter:blur(8px)}.overline{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}#objective{font:500 23px/1.05 var(--serif);margin-top:4px}#progress{font-size:10px;color:#a8c4cd;margin-top:6px;letter-spacing:.05em}
-.top-right{position:absolute;top:calc(20px + env(safe-area-inset-top));right:calc(20px + env(safe-area-inset-right));text-align:right;color:#d5e5e9;font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000}.top-right span{color:var(--gold)}
-#centerPrompt{position:absolute;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 17px;background:#061522d9;border:1px solid #dfc58b99;color:#fff;letter-spacing:.1em;font-size:10px;text-transform:uppercase;white-space:nowrap;display:none;backdrop-filter:blur(8px)}#centerPrompt kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-right:7px;border:1px solid var(--gold);color:var(--gold);font:600 11px var(--sans)}
-#dialogue{position:fixed;z-index:10;left:50%;bottom:calc(25px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 34px));background:linear-gradient(120deg,#071b2beF,#06121fee);border:1px solid #dfc58b8c;box-shadow:0 15px 55px #0009;padding:22px 25px 18px;display:none;backdrop-filter:blur(12px);touch-action:auto}#dialogue.show{display:block;animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translate(-50%,15px)}to{opacity:1;transform:translate(-50%,0)}}.dialogue-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:8px}.dialogue-name{font:600 27px var(--serif);color:var(--gold)}.dialogue-tag{font-size:9px;color:#9bb8c2;letter-spacing:.15em;text-transform:uppercase}#dialogueText{font-size:13px;line-height:1.85;color:#e0ebed;max-width:680px;margin:0 0 14px}.dialogue-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.dialogue-hint{font-size:9px;color:#89a8b4;letter-spacing:.1em;text-transform:uppercase}.gold-btn{background:var(--gold);color:#0a1b29;border:1px solid var(--gold);padding:10px 17px;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.gold-btn:hover{background:transparent;color:var(--gold)}
-#startScreen,#endingScreen,#loadingScreen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(0deg,#03111bdc,#0618277a 52%,#061827bb);touch-action:auto}#startScreen .panel,#endingScreen .panel{max-width:680px;padding:clamp(25px,5vw,50px);border:1px solid #dfc58b70;background:linear-gradient(145deg,#071a2be6,#061522dc);box-shadow:0 25px 100px #0009;backdrop-filter:blur(8px)}.eyebrow{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(48px,9vw,96px)/.83 var(--serif);letter-spacing:.025em;margin:22px 0 18px}h1 em{display:block;font-weight:400;color:#a5e4ed}.tagline{font:italic clamp(19px,3vw,27px) var(--serif);color:#e6d7b2;margin-bottom:22px}.intro{max-width:550px;margin:0 auto 28px;color:#c4d6dc;font-size:13px;line-height:1.9}.launch{padding:14px 25px;background:var(--gold);border:1px solid var(--gold);color:#0b2130;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700}.launch:hover{background:transparent;color:var(--gold)}.controls-copy{margin-top:18px;color:#86a6b3;font-size:9px;letter-spacing:.12em;line-height:1.8;text-transform:uppercase}
-#loadingScreen{z-index:30;background:#061522;flex-direction:column;gap:12px}.loader{width:38px;height:38px;border:2px solid #dfc58b44;border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#loadingText{color:#acc7d0;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-#touchControls{display:none;position:fixed;inset:0;z-index:7;pointer-events:none}.stick-base{position:absolute;left:24px;bottom:calc(29px + env(safe-area-inset-bottom));width:116px;height:116px;border:1px solid #eaf7f866;border-radius:50%;background:#06152255;pointer-events:auto;touch-action:none;backdrop-filter:blur(3px)}.stick-knob{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#dceff0a6;border:1px solid #fff;box-shadow:0 3px 14px #0008;pointer-events:none}.touch-action{position:absolute;right:26px;bottom:calc(42px + env(safe-area-inset-bottom));width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;background:#071a2bc9;color:var(--gold);font:600 10px var(--sans);letter-spacing:.1em;pointer-events:auto;touch-action:manipulation;backdrop-filter:blur(4px)}.touch-action:active{background:#dfc58b;color:#061522}
-#notice{position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 22px var(--serif);color:var(--gold);text-shadow:0 2px 15px #000;opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;width:80%;}#notice.show{opacity:1}
-@media(pointer:coarse),(max-width:800px){#touchControls{display:block}.top-right{top:calc(17px + env(safe-area-inset-top));right:14px;font-size:8px}.top-left{top:calc(14px + env(safe-area-inset-top));left:12px;padding:10px 12px;max-width:60vw}#objective{font-size:20px}#progress{font-size:9px}#centerPrompt{bottom:calc(155px + env(safe-area-inset-bottom));font-size:9px}#dialogue{bottom:calc(16px + env(safe-area-inset-bottom));padding:16px 17px 14px}.dialogue-name{font-size:24px}#dialogueText{font-size:12px;line-height:1.7}.dialogue-hint{display:none}.controls-copy{max-width:270px;margin-left:auto;margin-right:auto}}
-@media(pointer:fine){#touchControls{display:none!important}}\n@media(hover:none) and (orientation:landscape){.stick-base{width:98px;height:98px;bottom:18px}.stick-knob{left:27px;top:27px}.touch-action{width:65px;height:65px;bottom:25px}#centerPrompt{bottom:100px}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-</head>
-<body>
-<div id="gameView"></div><div id="vignette"></div>
-<div id="hud">
- <div class="top-left"><div class="overline">Your journey · Fontaine</div><div id="objective">Find Furina</div><div id="progress">The theatre square is quiet tonight.</div></div>
- <div class="top-right">Fontaine <span>✦</span> Blue hour</div>
- <div id="centerPrompt"></div>
-</div>
-<div id="dialogue" role="dialog" aria-modal="true" aria-labelledby="dialogueName">
- <div class="dialogue-head"><div class="dialogue-name" id="dialogueName">Furina</div><div class="dialogue-tag" id="dialogueTag">A quiet conversation</div></div>
- <p id="dialogueText"></p>
- <div class="dialogue-bottom"><span class="dialogue-hint">Take your time. The city is listening.</span><button class="gold-btn" id="dialogueNext" type="button">Continue →</button></div>
-</div>
-<div id="touchControls"><div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div></div><button class="touch-action" id="touchAction" type="button">LOOK / USE</button></div>
-<div id="notice"></div>
-<div id="startScreen"><div class="panel"><div class="eyebrow">A small 3D exploration story</div><h1>FURINA <em>BEHIND THE CURTAIN</em></h1><div class="tagline">Every performance has a secret.</div><p class="intro">The opera house has closed, but someone is still waiting in the square. Walk through Fontaine, discover the memories hidden around the city, and follow Furina into the quiet theatre beyond the applause.</p><button class="launch" id="startBtn" type="button">Enter Fontaine</button><div class="controls-copy">W A S D / ARROW KEYS TO WALK · DRAG TO LOOK AROUND<br>PRESS E TO TALK OR INSPECT · MOBILE: JOYSTICK + ACTION BUTTON</div></div></div>
-<div id="endingScreen" style="display:none"><div class="panel"><div class="eyebrow">The final scene</div><h1 style="font-size:clamp(42px,7vw,76px)">WHEN THE <em>CURTAIN FALLS</em></h1><div class="tagline">For the first time, the theatre is quiet.</div><p class="intro" id="endingText"></p><button class="launch" id="restartBtn" type="button">Explore Fontaine again</button></div></div>
-<div id="loadingScreen"><div class="loader"></div><div id="loadingText">Preparing Fontaine…</div></div>
-<script type="module">
-import * as THREE from 'three';
-
-const view=document.getElementById('gameView');
-const loading=document.getElementById('loadingScreen');
-const loadingText=document.getElementById('loadingText');
-const hud=document.getElementById('hud');
-const dialogue=document.getElementById('dialogue');
-const prompt=document.getElementById('centerPrompt');
-const notice=document.getElementById('notice');
-let scene,camera,renderer,clock;
-let player,furina;
-let cameraYaw=0,cameraPitch=0.18;
-let insideTheatre=false,hasMetFurina=false,doorUnlocked=false,hasSpokenBackstage=false,finished=false;
-const memories=[false,false,false];
-const memoryObjects=[];
-const keys={};
-const obstacles=[];
-const waterMeshes=[];
-const interactables=[];
-let currentTarget=null;
-let dialogueCallback=null;
-let joystick={x:0,y:0,active:false,pointerId:null};
-let toastTimer=null;
-
-const mat=(color,roughness=0.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const M={
- stone:mat(0x9eb6bd),lightStone:mat(0xd8d9ce),warmStone:mat(0xbabcae),darkStone:mat(0x3b5666),
- navy:mat(0x0e2b45),deepBlue:mat(0x102b50),blue:mat(0x397f9b),cyan:mat(0x8bdbe7,0.35,0.1),
- gold:mat(0xd8bb78,0.42,0.5),goldDark:mat(0x9b7742,0.5,0.45),water:mat(0x167a9a,0.25,0.3),
- glass:new THREE.MeshStandardMaterial({color:0x61c5d7,roughness:0.2,metalness:0.15,transparent:true,opacity:0.65}),
- wood:mat(0x493c3d),red:mat(0x6d263d),red2:mat(0x8c3a4f),green:mat(0x456e62),
- leaf:mat(0x3a7568),leaf2:mat(0x5d8d7a),black:mat(0x101b28),white:mat(0xe9e8e1)
-};
-
-function addMesh(geometry,material,parent=scene,x=0,y=0,z=0){
- const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
-}
-function box(parent,x,y,z,w,h,d,material){
- return addMesh(new THREE.BoxGeometry(w,h,d),material,parent,x,y,z);
-}
-function cylinder(parent,x,y,z,rTop,rBottom,h,material,segments=16){
- return addMesh(new THREE.CylinderGeometry(rTop,rBottom,h,segments),material,parent,x,y,z);
-}
-function sphere(parent,x,y,z,r,material,segments=16){
- return addMesh(new THREE.SphereGeometry(r,segments,12),material,parent,x,y,z);
-}
-function torus(parent,x,y,z,r,tube,material,rx=Math.PI/2){
- const m=addMesh(new THREE.TorusGeometry(r,tube,8,40),material,parent,x,y,z);m.rotation.x=rx;return m;
-}
-function makePlayer(){
- const g=new THREE.Group();
- const coat=mat(0x163d59),trim=mat(0xd9bd82,0.5,0.4),hair=mat(0x164b6e),skin=mat(0xe4c6b1),boots=mat(0x202c3b);
- cylinder(g,0,1.13,0,0.34,0.46,1.05,coat,12);
- sphere(g,0,1.85,0,0.29,skin,14);
- sphere(g,0,2.06,-0.035,0.31,hair,14);
- sphere(g,-0.24,1.91,-0.02,0.18,hair,10);sphere(g,0.23,1.91,-0.02,0.18,hair,10);
- box(g,0,1.54,-0.32,0.38,0.18,0.035,trim);
- const armMat=coat;
- const leftArm=cylinder(g,-0.42,1.35,0,0.11,0.13,0.68,armMat,10);
- const rightArm=cylinder(g,0.42,1.35,0,0.11,0.13,0.68,armMat,10);
- leftArm.rotation.z=-0.12;rightArm.rotation.z=0.12;
- cylinder(g,-0.17,0.39,0.01,0.14,0.15,0.65,boots,10);
- cylinder(g,0.17,0.39,0.01,0.14,0.15,0.65,boots,10);
- box(g,0,0.82,0.27,0.64,0.85,0.07,mat(0x1d5471));
- const collar=torus(g,0,1.68,0,0.24,0.045,trim,0);
- g.position.set(0,0,18);
- scene.add(g);return g;
-}
-function makeFurina(){
- const g=new THREE.Group();
- const coat=mat(0x172d62),blue=mat(0x3e8fb4),hair=mat(0x9cc9dc),hairShade=mat(0x3e83a8),skin=mat(0xf0d3c3),gold=mat(0xe0c487,0.45,0.45);
- cylinder(g,0,1.18,0,0.36,0.44,1.16,coat,14);
- box(g,0,0.83,0.13,0.72,0.82,0.12,blue);
- sphere(g,0,1.98,0,0.29,skin,16);
- sphere(g,0,2.2,-0.04,0.34,hair,16);
- sphere(g,-0.24,1.98,-0.02,0.2,hairShade,12);
- sphere(g,0.24,1.98,-0.02,0.2,hairShade,12);
- // A small theatrical top hat and feather make the silhouette readable.
- cylinder(g,0,2.53,0,0.22,0.34,0.13,coat,12);
- cylinder(g,0,2.64,0,0.23,0.23,0.21,blue,12);
- const feather=addMesh(new THREE.ConeGeometry(0.065,0.52,7),hair,g,0.22,2.75,0);
- feather.rotation.z=-0.5;
- torus(g,0,1.74,0,0.25,0.035,gold,0);
- const arm1=cylinder(g,-0.44,1.39,0,0.11,0.13,0.73,coat,10);
- const arm2=cylinder(g,0.44,1.39,0,0.11,0.13,0.73,coat,10);
- arm1.rotation.z=-0.1;arm2.rotation.z=0.1;
- cylinder(g,-0.17,0.4,0.01,0.13,0.15,0.7,mat(0x1b2946),10);
- cylinder(g,0.17,0.4,0.01,0.13,0.15,0.7,mat(0x1b2946),10);
- // cape panels
- const cape=box(g,0,1.12,0.34,0.75,1.1,0.06,mat(0x203e79));cape.rotation.x=-0.1;
- g.position.set(-7,0,7);scene.add(g);return g;
-}
-function createWater(x,z,width,depth){
- const geo=new THREE.PlaneGeometry(width,depth,24,48);
- const mesh=addMesh(geo,new THREE.MeshStandardMaterial({color:0x176a89,roughness:0.22,metalness:0.25,transparent:true,opacity:0.86}),scene,x,0.05,z);
- mesh.rotation.x=-Math.PI/2;mesh.userData.wave=true;waterMeshes.push(mesh);
- const edge=mat(0x9daeb0);
- box(scene,x-width/2-0.25,0.24,z,0.5,0.48,depth,edge);
- box(scene,x+width/2+0.25,0.24,z,0.5,0.48,depth,edge);
- for(let i=0;i<12;i++){
-  const zz=z-depth/2+4+i*7;
-  const shimmer=addMesh(new THREE.BoxGeometry(width*0.55,0.025,0.055),new THREE.MeshBasicMaterial({color:0xa5e9ee,transparent:true,opacity:0.14}),scene,x,0.09,zz);
- }
-}
-function addLamp(x,z){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- cylinder(g,0,1.5,0,0.07,0.1,3, M.darkStone,8);
- box(g,0,3.02,0,0.62,0.12,0.62,M.goldDark);
- const glass=sphere(g,0,3.42,0,0.34,M.glass,12);
- cylinder(g,0,3.79,0,0.02,0.3,0.35,M.goldDark,8);
- const light=new THREE.PointLight(0x8bdbe7,1.1,11,2);light.position.set(x,3.35,z);scene.add(light);
-}
-function addTree(x,z,scale=1){
- const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);
- cylinder(g,0,1.1,0,0.24,0.35,2.2,mat(0x6a5945),9);
- const a=sphere(g,0,3,0,1.35,M.leaf,10);a.scale.set(1,1.25,1);
- sphere(g,-0.65,2.65,0.15,0.82,M.leaf2,9);sphere(g,0.66,2.8,-0.1,0.86,M.green,9);
- box(g,0,0.18,0,2.3,0.36,2.3,M.warmStone);
-}
-function addBench(x,z,rot=0){
- const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
- box(g,0,0.68,0,2.4,0.18,0.7,M.wood);box(g,0,1.12,-0.27,2.4,0.9,0.16,M.wood);
- for(const x0 of [-0.9,0.9]){box(g,x0,0.34,0,0.16,0.68,0.16,M.goldDark);}
-}
-function createFountain(){
- const g=new THREE.Group();g.position.set(0,0,7);scene.add(g);
- cylinder(g,0,0.25,0,4.2,4.4,0.5,M.lightStone,40);
- torus(g,0,0.53,0,3.85,0.18,M.goldDark);
- cylinder(g,0,0.88,0,2.9,3.25,0.48,M.stone,32);
- cylinder(g,0,1.15,0,2.75,2.75,0.08,M.water,32);
- cylinder(g,0,1.65,0,0.42,0.62,1.1,M.lightStone,16);
- sphere(g,0,2.45,0,0.42,M.cyan,16);
- const jet=cylinder(g,0,2.85,0,0.055,0.08,0.9,M.glass,10);
- const light=new THREE.PointLight(0x59cde5,1.4,12,2);light.position.set(0,3,7);scene.add(light);
- torus(g,0,1.4,0,1.3,0.035,M.gold);
- obstacles.push({x:0,z:7,r:3.2});
-}
-function addBuilding(x,z,w,d,h,bodyColor,roofColor){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- box(g,0,h/2,0,w,h,d,bodyColor);
- box(g,0,h+0.25,0,w+0.8,0.5,d+0.8,roofColor);
- for(let i=-1;i<=1;i++){
-  box(g,i*w*0.28,h*0.56,d/2+0.04,w*0.13,h*0.45,0.1,M.darkStone);
-  box(g,i*w*0.28,h*0.56,d/2+0.11,w*0.105,h*0.4,0.03,M.glass);
- }
- const roof=addMesh(new THREE.ConeGeometry(w*0.72,2.3,4),roofColor,g,0,h+1.45,0);roof.rotation.y=Math.PI/4;
-}
-function buildOperaHouse(){
- // broad stone steps and facade
- for(let i=0;i<4;i++)box(scene,0,0.18+i*0.12,-26.2-i*0.72,25-i*1.3,0.36,1.3,M.lightStone);
- const z=-31.2;
- box(scene,-10.5,7.2,z,17,14.4,1.3,M.lightStone);
- box(scene,10.5,7.2,z,17,14.4,1.3,M.lightStone);
- box(scene,0,12.5,z,5.9,4.2,1.3,M.lightStone);
- box(scene,0,1.9,z-0.04,5.5,3.8,0.35,M.wood);
- box(scene,0,1.9,z-0.25,4.6,3.3,0.08,M.goldDark);
- for(const x of [-16,-11,-6,6,11,16]){
-  cylinder(scene,x,7.2,z+1.1,0.48,0.59,13.1,M.white,18);
-  cylinder(scene,x,0.52,z+1.1,0.75,0.75,0.35,M.goldDark,18);
-  cylinder(scene,x,13.75,z+1.1,0.77,0.77,0.3,M.goldDark,18);
- }
- // triangular pediment
- const shape=new THREE.Shape();shape.moveTo(-20,0);shape.lineTo(20,0);shape.lineTo(0,7);shape.closePath();
- const ped=addMesh(new THREE.ShapeGeometry(shape),M.white,scene,0,14.5,z);
- box(scene,0,14.52,z+0.12,41,0.35,0.5,M.goldDark);
- // rose window
- torus(scene,0,11.25,z+0.88,1.65,0.12,M.goldDark);
- sphere(scene,0,11.25,z+0.82,1.32,M.glass,20);
- // interior, open roof for camera view
- box(scene,0,-0.05,-49,28,0.35,37,M.warmStone);
- box(scene,-14.2,5,-49,0.5,10,37,M.darkStone);
- box(scene,14.2,5,-49,0.5,10,37,M.darkStone);
- box(scene,0,5,-67,28,10,0.5,M.darkStone);
- // gilded wall panels
- for(const x of [-11,-8,8,11])box(scene,x,5.2,-66.65,1.7,6.7,0.12,M.goldDark);
- // stage and curtain
- box(scene,0,0.68,-60,21,1.25,7,M.wood);
- box(scene,0,1.35,-63.4,20,0.2,0.45,M.goldDark);
- box(scene,0,5.5,-64.8,19,8,0.5,M.red);
- for(let x=-9;x<=9;x+=1.1){box(scene,x,5.6,-64.45,0.48,7.8,0.16,(Math.round(x)%2===0?M.red2:M.red));}
- box(scene,-9.7,5.4,-64.2,1.2,8.8,0.5,M.goldDark);box(scene,9.7,5.4,-64.2,1.2,8.8,0.5,M.goldDark);
- // seats in rows
- for(let row=0;row<3;row++)for(let col=-4;col<=4;col++){
-  const x=col*2.2,z0=-43-row*4;
-  box(scene,x,0.65,z0,1.5,0.5,1.5,M.red);
-  box(scene,x,1.05,z0-0.57,1.5,0.9,0.25,M.red2);
-  box(scene,x,0.32,z0,1.4,0.16,1.35,M.goldDark);
- }
- // side balconies and gold rails
- for(const x of [-12.5,12.5]){
-  box(scene,x,4.8,-52,2.4,0.35,20,M.wood);
-  box(scene,x,5.3,-52,2.4,0.1,20,M.goldDark);
-  for(let z0=-61;z0<=-43;z0+=2)box(scene,x,5.7,z0,0.12,0.75,0.12,M.goldDark);
- }
- // makeup mirror, dressing chair and luminous stage marker
- box(scene,-9,1.1,-58,2.4,0.25,1.2,M.wood);
- box(scene,-9,2.4,-58.4,1.7,2.4,0.15,M.goldDark);
- box(scene,-9,2.4,-58.27,1.35,2.05,0.08,M.glass);
- sphere(scene,-9,3.1,-58.15,0.12,M.cyan,10);
- const mirrorLight=new THREE.PointLight(0x7edbe9,1.6,10,2);mirrorLight.position.set(-9,3,-57);scene.add(mirrorLight);
- // chandelier points
- for(const x of [-7,0,7]){
-  const l=new THREE.PointLight(0xffd99a,1.1,16,2);l.position.set(x,8,-50);scene.add(l);
-  cylinder(scene,x,8.9,-50,0.06,0.06,1.3,M.goldDark,8);
- }
-}
-function createLampRow(){
- for(const p of [[-20,14],[20,14],[-20,-12],[20,-12],[-18,-23],[18,-23],[-21,1],[21,1]])addLamp(p[0],p[1]);
-}
-function makeMemoryMarker(x,z,index,title){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- torus(g,0,0.13,0,0.72,0.045,M.gold);
- const gem=addMesh(new THREE.OctahedronGeometry(0.48,0),M.cyan,g,0,1.05,0);
- const core=sphere(g,0,1.05,0,0.19,M.white,10);
- const glow=new THREE.PointLight(0x69d8f0,1.25,8,2);glow.position.set(0,1.2,0);g.add(glow);
- const small=addMesh(new THREE.TorusGeometry(0.95,0.018,6,32),new THREE.MeshBasicMaterial({color:0x9be8f1,transparent:true,opacity:0.7}),g,0,0.5,0);
- small.rotation.x=Math.PI/2;
- memoryObjects[index]={group:g,gem,small};
- interactables.push({kind:'memory',index,title,position:new THREE.Vector3(x,0,z)});
-}
-function addFurinaMarker(){
- const halo=torus(scene,-7,3.4,7,0.7,0.045,M.gold);
- halo.rotation.x=Math.PI/2;
- const light=new THREE.PointLight(0x85deed,0.8,7,2);light.position.set(-7,2.8,7);scene.add(light);
- furina.userData.halo=halo;
-}
-function buildWorld(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x91b8c6);scene.fog=new THREE.Fog(0x9dbdc6,48,125);
- camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,220);
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
- view.appendChild(renderer.domElement);clock=new THREE.Clock();
- const hemi=new THREE.HemisphereLight(0xd8edf1,0x334556,2.0);scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xffe3bd,2.2);sun.position.set(-25,38,24);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;scene.add(sun);
- const moon=new THREE.DirectionalLight(0x7ac7e8,0.8);moon.position.set(20,18,-30);scene.add(moon);
- // plaza base and waterways
- box(scene,0,-0.35,0,56,0.7,100,M.lightStone);
- createWater(-29,-15,8,82);createWater(29,-15,8,82);
- // promenade tiles
- const tileMat=[M.warmStone,M.lightStone,M.stone];
- for(let x=-24;x<=24;x+=4)for(let z=-25;z<=23;z+=4){
-  const t=box(scene,x,0.015,z,3.92,0.04,3.92,tileMat[(Math.abs(x/4+z/4))%3]);
- }
- // ornamental walkway bands
- for(const x of [-22,22])box(scene,x,0.06,-1,0.12,0.06,48,M.goldDark);
- for(const z of [-22,22])box(scene,0,0.06,z,44,0.06,0.12,M.goldDark);
- createFountain();
- addBench(-10,13,Math.PI/2);addBench(10,13,-Math.PI/2);addBench(-18,-3,Math.PI/2);addBench(18,8,-Math.PI/2);
- addTree(-17,15,1);addTree(17,17,1.05);addTree(-19,-17,0.9);addTree(19,-18,0.95);
- addBuilding(-18,-5,7,9,8,M.lightStone,M.red);addBuilding(18,-4,7,9,9,M.lightStone,M.blue);
- addBuilding(-17,-20,8,7,7,M.warmStone,M.deepBlue);addBuilding(17,-20,8,7,7,M.warmStone,M.red);
- createLampRow();
- // canal-side rails
- for(const x of [-24,24]){box(scene,x,0.65,-13,0.3,1.3,74,M.goldDark);for(let z=-48;z<=20;z+=3)box(scene,x,0.7,z,0.1,1.4,0.1,M.gold);}
- buildOperaHouse();
- // theatre entrance side lamps
- addLamp(-7,-25);addLamp(7,-25);
- player=makePlayer();
- furina=makeFurina();addFurinaMarker();
- makeMemoryMarker(0,2,0,'A quiet fountain');
- makeMemoryMarker(13,-5,1,'A public poster');
- makeMemoryMarker(-13,-14,2,'A forgotten script');
- // stage interaction marker
- const stageRing=torus(scene,0,1.45,-58,1.45,0.06,M.cyan);stageRing.position.y=1.46;
- const stageGlow=new THREE.PointLight(0x67d6e8,1.35,11,2);stageGlow.position.set(0,2,-58);scene.add(stageGlow);
- interactables.push({kind:'stage',title:'The spotlight',position:new THREE.Vector3(0,0,-58)});
- // doorway visual panels open when unlocked
- const doorLeft=box(scene,-1.42,2,-31.05,2.65,4.1,0.28,M.wood);
- const doorRight=box(scene,1.42,2,-31.05,2.65,4.1,0.28,M.wood);
- interactables.push({kind:'door',title:'The opera house entrance',position:new THREE.Vector3(0,0,-25.3),doors:[doorLeft,doorRight]});
- scene.userData.doorObjects=[doorLeft,doorRight];
- interactables.push({kind:'furina',title:'Furina',getPosition:()=>furina.position});
- camera.position.set(0,7,28);camera.lookAt(0,1.5,10);
-}
-function distance2D(a,b){return Math.hypot(a.x-b.x,a.z-b.z);}
-function setObjective(main,sub){document.getElementById('objective').textContent=main;document.getElementById('progress').textContent=sub;}
-function showDialogue(name,tag,text,callback){
- document.getElementById('dialogueName').textContent=name;document.getElementById('dialogueTag').textContent=tag;document.getElementById('dialogueText').textContent=text;dialogueCallback=callback||null;dialogue.classList.add('show');prompt.style.display='none';
-}
-function closeDialogue(){dialogue.classList.remove('show');const cb=dialogueCallback;dialogueCallback=null;if(cb)cb();}
-document.getElementById('dialogueNext').addEventListener('click',closeDialogue);
-function showNotice(text){notice.textContent=text;notice.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>notice.classList.remove('show'),1700);}
-function getEligibleTargets(){
- const list=[];
- if(!insideTheatre){
-  if(!hasMetFurina||memories.every(Boolean))list.push(interactables.find(x=>x.kind==='furina'));
-  if(hasMetFurina)interactables.filter(x=>x.kind==='memory'&&!memories[x.index]).forEach(x=>list.push(x));
-  if(doorUnlocked)list.push(interactables.find(x=>x.kind==='door'));
- }else{
-  if(!hasSpokenBackstage)list.push(interactables.find(x=>x.kind==='furina'));
-  if(hasSpokenBackstage&&!finished)list.push(interactables.find(x=>x.kind==='stage'));
- }
- return list.filter(Boolean);
-}
-function nearestTarget(){
- let best=null,bestD=4.2;
- for(const item of getEligibleTargets()){
-  const p=item.getPosition?item.getPosition():item.position;
-  const d=distance2D(player.position,p);
-  if(d<bestD){best=item;bestD=d;}
- }
- return best;
-}
-function renderPrompt(){
- currentTarget=nearestTarget();
- if(!currentTarget||dialogue.classList.contains('show')){prompt.style.display='none';return;}
- const labels={furina:'Talk to Furina',memory:'Discover memory',door:'Enter the opera house',stage:'Step into the spotlight'};
- prompt.innerHTML='<kbd>E</kbd>'+labels[currentTarget.kind];prompt.style.display='block';
-}
-function interact(){
- if(dialogue.classList.contains('show'))return;
- const target=nearestTarget();if(!target)return;
- if(target.kind==='furina')talkToFurina();
- if(target.kind==='memory')discoverMemory(target.index);
- if(target.kind==='door')enterTheatre();
- if(target.kind==='stage')finishStory();
-}
-function talkToFurina(){
- if(!insideTheatre&&!hasMetFurina){
-  showDialogue('Furina','A voice beside the fountain','Oh! You startled me. The theatre is closed, you know. No audience, no applause… just the sound of water. I suppose that is rather peaceful.\n\nI used to think the most frightening thing was forgetting my lines. Now I wonder what happens when there is no script at all.',()=>{
-   hasMetFurina=true;setObjective('Find the three memories','Explore the square. Look for the blue echoes of Furina’s past.');showNotice('A quiet story begins…');
-  });return;
- }
- if(!insideTheatre&&hasMetFurina&&!memories.every(Boolean)){
-  showDialogue('Furina','A small request','There are memories scattered around this square. Little things I left behind when I was still playing my part. Would you find them? I would like to remember the city as it was… before the final curtain.',()=>{});
-  return;
- }
- if(!insideTheatre&&memories.every(Boolean)&&!doorUnlocked){
-  showDialogue('Furina','The final invitation','You found them. The fountain, the poster, the script… They are ordinary things, really. Perhaps that is why I kept them.\n\nThere is one place I have not visited since the last performance. Come with me. The theatre is still here, even when the audience has gone.',()=>{
-   doorUnlocked=true;furina.position.set(-7,0,-54);furina.rotation.y=0;
-   const doors=scene.userData.doorObjects;doors[0].visible=false;doors[1].visible=false;
-   setObjective('Enter the opera house','The doors are open. Walk towards the stage.');showNotice('The theatre doors have opened.');
-  });return;
- }
- if(insideTheatre&&!hasSpokenBackstage){
-  showDialogue('Furina','Backstage, at last','It feels smaller without the lights. I spent so long imagining what everyone in the audience thought of me. I forgot there was a person standing here, too.\n\nI do not know what comes after this. But I think I would like to find out without pretending.',()=>{
-   hasSpokenBackstage=true;setObjective('Step into the spotlight','Walk to the centre of the stage. One last moment remains.');showNotice('The stage is waiting for you.');
-  });return;
- }
-}
-function discoverMemory(i){
- if(memories[i])return;
- memories[i]=true;const o=memoryObjects[i];o.group.visible=false;
- const texts=[
-  ['The fountain remembers','A little note is tucked between the stones: “I used to come here after every performance. The water never asked me to smile. It simply kept flowing.”'],
-  ['A face on every poster','The poster is faded at the edges. Her name is printed in enormous letters, surrounded by golden stars. On the back, in a much smaller hand: “I hope someone remembers the person, not only the name.”'],
-  ['The forgotten script','A torn page lies beneath the old theatre wall. The final line has been crossed out and rewritten: “When the curtain falls, I want to choose my own words.”']
- ];
- showDialogue(texts[i][0],'Memory discovered',texts[i][1],()=>{
-  const count=memories.filter(Boolean).length;
-  if(count===3)setObjective('Return to Furina','All three memories are found. She is waiting near the fountain.');
-  else setObjective('Find the three memories',count+' of 3 memories discovered. Keep exploring the square.');
- });
-}
-function enterTheatre(){
- if(!doorUnlocked)return;
- insideTheatre=true;player.position.set(0,0,-37);player.rotation.y=0;cameraYaw=0;
- setObjective('Find Furina backstage','The empty opera house stretches ahead. Follow the warm lights.');
- showNotice('The world grows quiet behind the doors.');
-}
-function finishStory(){
- if(finished)return;finished=true;
- showDialogue('Furina','The final performance','The stage is quiet. No applause, no judgement, no role to maintain. Just a person standing beneath the lights, wondering what tomorrow might look like.\n\n“Thank you for walking with me. I think… I am ready to leave the stage now.”',()=>{
-  document.getElementById('endingText').textContent='You explored the square, gathered the memories, and followed Furina into the theatre. The world does not end when the performance does. Outside, Fontaine is still moving: the water flows, the lights are on, and a new day is waiting. This time, the next story does not have to be written by an audience.';
-  document.getElementById('endingScreen').style.display='flex';hud.style.display='none';document.getElementById('touchControls').style.display='none';prompt.style.display='none';
- });
-}
-function setMovement(e,down){
- const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','e',' '].includes(k))e.preventDefault();
- keys[k]=down;if(down&&k==='e')interact();
-}
-window.addEventListener('keydown',e=>setMovement(e,true),{passive:false});
-window.addEventListener('keyup',e=>setMovement(e,false));
-window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
-const stickBase=document.getElementById('stickBase'),stickKnob=document.getElementById('stickKnob');
-function resetStick(){joystick.x=0;joystick.y=0;joystick.active=false;joystick.pointerId=null;stickKnob.style.transform='translate(0px,0px)';}
-stickBase.addEventListener('pointerdown',e=>{e.preventDefault();joystick.active=true;joystick.pointerId=e.pointerId;stickBase.setPointerCapture(e.pointerId);updateStick(e);});
-stickBase.addEventListener('pointermove',e=>{if(joystick.active&&e.pointerId===joystick.pointerId)updateStick(e);});
-stickBase.addEventListener('pointerup',resetStick);stickBase.addEventListener('pointercancel',resetStick);
-function updateStick(e){const r=stickBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max;dy=dy/len*max;}joystick.x=dx/max;joystick.y=dy/max;stickKnob.style.transform='translate('+dx+'px,'+dy+'px)';}
-document.getElementById('touchAction').addEventListener('click',interact);
-// Drag on the world to orbit the camera. The joystick itself handles movement.
-let looking=false,lastX=0,lastY=0;
-rendererPointerSetup();
-function rendererPointerSetup(){
- const el=view;
- el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;looking=true;lastX=e.clientX;lastY=e.clientY;});
- window.addEventListener('pointerup',()=>looking=false);
- window.addEventListener('pointermove',e=>{if(!looking)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;cameraYaw-=dx*0.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*0.002,-0.12,0.62);});
- el.addEventListener('contextmenu',e=>e.preventDefault());
-}
-function updatePlayer(dt){
- let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joystick.y;
- let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joystick.x;
- const len=Math.hypot(forward,side);if(len>1){forward/=len;side/=len;}
- const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw);
- const dx=fx*forward+rx*side,dz=fz*forward+rz*side;
- const moving=Math.hypot(dx,dz)>0.05;
- if(moving){
-  const speed=insideTheatre?5.1:6.0;
-  let nx=player.position.x+dx*speed*dt,nz=player.position.z+dz*speed*dt;
-  if(insideTheatre){nx=THREE.MathUtils.clamp(nx,-12.5,12.5);nz=THREE.MathUtils.clamp(nz,-64,-35.5);}
-  else{nx=THREE.MathUtils.clamp(nx,-22.4,22.4);nz=THREE.MathUtils.clamp(nz,-26,23);}
-  let blocked=false;
-  if(!insideTheatre)for(const ob of obstacles){if(Math.hypot(nx-ob.x,nz-ob.z)<ob.r+0.55){blocked=true;break;}}
-  if(!blocked){player.position.x=nx;player.position.z=nz;}
-  player.rotation.y=Math.atan2(-dx,-dz);
-  const bob=Math.sin(clock.elapsedTime*11)*0.045;player.position.y=Math.abs(bob);
-  player.children[6].rotation.x=Math.sin(clock.elapsedTime*10)*0.08;
- }else{player.position.y=THREE.MathUtils.lerp(player.position.y,0,0.15);}
-}
-function updateCamera(dt){
- const distance=insideTheatre?7.2:8.5;
- const desired=new THREE.Vector3(
-  player.position.x+Math.sin(cameraYaw)*distance,
-  player.position.y+4.2+cameraPitch*6,
-  player.position.z+Math.cos(cameraYaw)*distance
- );
- camera.position.lerp(desired,1-Math.pow(0.001,dt));
- const target=new THREE.Vector3(player.position.x,player.position.y+1.25,player.position.z);
- camera.lookAt(target);
-}
-function animateWater(t){
- for(const mesh of waterMeshes){
-  const p=mesh.geometry.attributes.position;
-  for(let i=0;i<p.count;i++){
-   const x=p.getX(i),y=p.getY(i);
-   p.setZ(i,Math.sin(x*0.6+t*1.3)*0.055+Math.cos(y*0.38+t)*0.045);
-  }
-  p.needsUpdate=true;mesh.geometry.computeVertexNormals();
- }
-}
-function animate(){
- requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),0.035);
- updatePlayer(dt);updateCamera(dt);animateWater(clock.elapsedTime);
- if(furina){furina.position.y=Math.sin(clock.elapsedTime*1.5)*0.035;}
- if(furina&&furina.userData.halo){furina.userData.halo.position.set(furina.position.x,3.35+Math.sin(clock.elapsedTime*1.7)*0.12,furina.position.z);furina.userData.halo.rotation.z=clock.elapsedTime*0.35;}
- if(memoryObjects.length)memoryObjects.forEach((o,i)=>{if(o&&o.group.visible){o.gem.rotation.y+=dt*0.8;o.gem.rotation.x+=dt*0.35;o.small.rotation.z+=dt*0.4;o.group.position.y=0.12+Math.sin(clock.elapsedTime*2+i)*0.12;}});
- if(!dialogue.classList.contains('show'))renderPrompt();
- renderer.render(scene,camera);
-}
-function resize(){if(!camera||!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));}
-window.addEventListener('resize',resize);
-function startGame(){document.getElementById('startScreen').style.display='none';hud.style.display='block';document.getElementById('touchControls').style.display='block';setObjective('Find Furina','She is standing near the fountain in the town square.');showNotice('Fontaine · Blue hour');}
-document.getElementById('startBtn').addEventListener('click',startGame);
-document.getElementById('restartBtn').addEventListener('click',()=>location.reload());
-try{
- buildWorld();
- animate();
- loading.style.display='none';
-}catch(err){
- console.error(err);loadingText.textContent='The 3D world could not start. Please reload or try a modern browser.';
-}
-</script>
-</body>
-</html>
+:root{--bg:#f6f3ec;--paper:#fffefa;--ink:#20312d;--muted:#718079;--line:#e4e5db;--green:#245c4b;--mint:#dceee5;--orange:#e8a45b;--rose:#f7e5df;--blue:#e5edf5;--shadow:0 12px 35px #20312d0d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}button,select,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--green);color:white;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.secondary{background:#edf0e9;color:var(--ink)}.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.danger{background:#f7e5df;color:#943f32}.wrap{max-width:1120px;margin:auto;padding:25px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:var(--muted);letter-spacing:.08em;font-size:11px}.brand strong{font-size:17px}.savepill{font-size:12px;color:var(--green);background:var(--mint);padding:7px 11px;border-radius:99px}.hero{background:var(--green);color:white;padding:30px;border-radius:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-50px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#b9d7c8;font-weight:800}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:9px 0 12px;max-width:760px}.hero p{max-width:690px;color:#d5e7dd;margin:0}.stats{display:flex;gap:25px;margin-top:23px;flex-wrap:wrap}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:#c5ddd1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}.tab{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px}.tab.active{background:var(--green);color:white;border-color:var(--green)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2{margin:0 0 4px;font-size:21px}.sub{color:var(--muted);margin:0 0 18px;font-size:14px}.setup{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 7px}.field select,.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink)}.setup-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}.tag{background:var(--mint);color:var(--green);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}.question-title{font-size:24px;line-height:1.35;margin:15px 0}.question-prompt{font-size:18px;line-height:1.8;white-space:pre-wrap}.answer{width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fffefa;color:var(--ink);margin:18px 0;font-size:16px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.keybox{background:#f1f4ee;border-radius:15px;padding:16px;margin:14px 0}.keybox h3{margin:0 0 8px;font-size:14px}.keybox ul{margin:0;padding-left:20px}.tiny{font-size:12px;color:var(--muted)}.progress{height:7px;background:#edf0e9;border-radius:99px;overflow:hidden;margin:13px 0 18px}.progress>span{display:block;height:100%;background:var(--orange);width:0;transition:.2s}.termcard{display:grid;grid-template-columns:1fr 1fr;gap:12px}.termface{background:#f1f5ef;border:1px solid var(--line);border-radius:16px;padding:25px 17px;text-align:center;min-height:125px;display:grid;place-items:center}.termface strong{font-size:24px}.termface small{font-size:12px;color:var(--muted)}.answer-reveal{background:var(--blue);border-radius:13px;padding:14px;margin:14px 0}.gradebuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.know{background:#dceee5;color:#20553f}.maybe{background:#fff0d9;color:#895315}.dont{background:#f7e5df;color:#943f32}.matcharea{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.matchcol h3{font-size:13px;color:var(--muted);margin:0 0 9px}.matchitem{width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;min-height:56px}.matchitem.selected{border:2px solid var(--green);background:var(--mint)}.matchitem.matched{border-color:#b7d5c2;background:#eef7f0}.matchitem.wrong{border-color:#e5aaa0;background:#fff0ed}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result{padding:15px;border:1px solid var(--line);border-radius:14px}.result strong{display:block;font-size:24px}.result span{font-size:12px;color:var(--muted)}.library{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.libitem{border:1px solid var(--line);padding:12px;border-radius:12px;display:flex;justify-content:space-between;gap:10px}.libitem b{font-size:14px}.libitem small{display:block;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 15px;background:#20312d;color:white;border-radius:99px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.toggleline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:9px}.pill{border-radius:99px;padding:4px 8px;background:#f1f1eb;font-size:11px;color:var(--muted)}
+@media(max-width:720px){.wrap{padding:15px 13px 50px}.hero{padding:23px}.setup{grid-template-columns:1fr 1fr}.setup .field:first-child{grid-column:1/-1}.termcard{grid-template-columns:1fr 1fr}.question-title{font-size:21px}.question-prompt{font-size:16px}.panel{padding:17px}.library{grid-template-columns:1fr}.top{align-items:flex-start}.savepill{display:none}}@media(max-width:430px){.setup{grid-template-columns:1fr}.setup .field:first-child{grid-column:auto}.matcharea{grid-template-columns:1fr}.termface strong{font-size:20px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">SW</div><div><strong>社工理論・練習室</strong><small>SOCIAL WORK THEORY STUDY LAB</small></div></div><div class="savepill">✓ 自動保存進度</div></header>
+<section class="hero"><div class="eyebrow">10 decks · Long answers · Bilingual recall</div><h1>不只認得名詞，<br>還要真正記得它。</h1><p>把十份社工理論 PPT 合併成可持續抽題的練習題庫。長題練理解與組織答案；雙語詞彙練記憶；配對題檢查你是否真的掌握定義。</p><div class="stats"><div class="stat"><strong id="qCount">93</strong><span>長題題庫</span></div><div class="stat"><strong id="tCount">134</strong><span>雙語詞彙</span></div><div class="stat"><strong id="attemptCount">0</strong><span>已完成練習</span></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="long">長問答題</button><button class="tab" data-tab="terms">中英詞彙記憶</button><button class="tab" data-tab="match">詞彙意思配對</button><button class="tab" data-tab="progress">我的進度</button><button class="tab" data-tab="library">題庫範圍</button></nav>
+<section id="long" class="view">
+<div class="panel"><h2>長問答抽題器</h2><p class="sub">全部題目皆以 PPT 的概念、比較、介入流程、理論批判及實務應用編寫。沒有選擇題。</p><div class="setup"><div class="field"><label>抽題範圍</label><select id="topicLong"></select></div><div class="field"><label>每輪題數</label><select id="countLong"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div><div class="field"><label>難度／出題方式</label><select id="modeLong"><option value="mixed">混合考法</option><option value="compare">比較與辨析</option><option value="practice">實務應用</option><option value="critique">理論批判</option><option value="memory">核心記憶</option></select></div></div><div class="setup-actions"><button id="startLong">開始新一輪抽題</button><button class="secondary" id="moreLong">再抽一輪（避開本輪已出題）</button><span class="tiny" id="longPoolInfo"></span></div></div>
+<div id="longSession" class="panel hidden"><div class="question-head"><span id="longCounter">第 1 題</span><span class="tag" id="longTopicTag">題目類別</span></div><div class="progress"><span id="longProgress"></span></div><div class="question-title" id="longTitle"></div><div class="question-prompt" id="longPrompt"></div><textarea id="longAnswer" class="answer" placeholder="在這裡寫你的完整申論答案。先不要看提示，試著自己回憶、整理及解釋……"></textarea><div class="row"><button id="showKey">查看答題要點</button><button class="secondary" id="saveAnswer">儲存我的答案</button><button class="ghost" id="nextLong">下一題 →</button></div><div id="keyBox" class="keybox hidden"><h3>自我檢查：答案應涵蓋的要點</h3><ul id="keyList"></ul><p class="tiny">這是對照清單，不是唯一標準答案。請用自己的句子解釋，並補上 PPT 的理論名稱、概念及脈絡。</p></div><div class="row" style="justify-content:space-between;margin-top:17px"><span class="tiny" id="answerSaved"></span><button class="danger" id="finishLong">結束本輪並記錄</button></div></div>
+</section>
+<section id="terms" class="view hidden"><div class="panel"><h2>中英詞彙記憶卡</h2><p class="sub">雙向測試：看到中文回想英文，或看到英文解釋中文。每張卡都要自己作答，再標記熟悉程度；不熟的詞會更常出現。</p><div class="setup"><div class="field"><label>詞彙範圍</label><select id="topicTerms"></select></div><div class="field"><label>測試方向</label><select id="termDirection"><option value="both">中英雙向混合</option><option value="zh-en">中文 → 英文</option><option value="en-zh">英文 → 中文意思</option></select></div><div class="field"><label>卡片來源</label><select id="termPool"><option value="all">全部詞彙</option><option value="weak">優先不熟詞彙</option><option value="new">未測過的詞彙</option></select></div></div><div class="setup-actions"><button id="startTerms">開始背詞</button><span id="termPoolInfo" class="tiny"></span></div></div>
+<div id="termSession" class="panel hidden"><div class="question-head"><span id="termCounter"></span><span class="tag" id="termTopicTag"></span></div><div class="progress"><span id="termProgress"></span></div><div id="termQuestion" class="termface"></div><input id="termRecall" class="answer" style="min-height:0;height:54px;margin:14px 0" placeholder="先在心中回想，或在此輸入答案……"><div class="row"><button id="revealTerm">顯示答案與定義</button><button class="ghost" id="skipTerm">跳過</button></div><div id="termReveal" class="answer-reveal hidden"></div><div id="termGrade" class="gradebuttons hidden"><button class="know" data-grade="known">記得，熟悉</button><button class="maybe" data-grade="unsure">有印象但不穩</button><button class="dont" data-grade="unknown">不記得</button></div><div class="row" style="justify-content:space-between;margin-top:14px"><span id="termSaved" class="tiny"></span><button class="secondary" id="nextTerm">下一張 →</button></div></div>
+</section>
+<section id="match" class="view hidden"><div class="panel"><h2>詞彙 × 意思配對</h2><p class="sub">不只是認得中英翻譯，還要把「概念名稱」連到正確定義。左邊選詞，右邊選意思。每輪會重新洗牌。</p><div class="setup"><div class="field"><label>配對範圍</label><select id="topicMatch"></select></div><div class="field"><label>每輪配對數</label><select id="matchCount"><option>5</option><option selected>8</option><option>10</option><option>12</option></select></div><div class="field"><label>配對形式</label><select id="matchDirection"><option value="term-meaning">中文／英文詞彙 → 意思</option><option value="meaning-term">意思 → 中文／英文詞彙</option></select></div></div><div class="setup-actions"><button id="startMatch">產生新一輪配對</button><span id="matchStatus" class="tiny"></span></div></div>
+<div id="matchSession" class="panel hidden"><div class="question-head"><span id="matchCounter"></span><span class="tag">選一個詞，再選一個意思</span></div><div class="progress"><span id="matchProgress"></span></div><div class="matcharea"><div class="matchcol"><h3 id="matchLeftTitle">詞彙</h3><div id="matchLeft"></div></div><div class="matchcol"><h3 id="matchRightTitle">意思</h3><div id="matchRight"></div></div></div><div class="row" style="justify-content:space-between;margin-top:12px"><span id="matchFeedback" class="tiny"></span><button class="secondary" id="newMatch" disabled>下一組配對</button></div></div>
+</section>
+<section id="progress" class="view hidden"><div class="panel"><h2>你的學習紀錄</h2><p class="sub">紀錄會保存在這個瀏覽器的本機儲存空間，不需要帳號。更換裝置或清除瀏覽資料時，紀錄可能不會同步。</p><div class="resultgrid"><div class="result"><strong id="pLong">0</strong><span>完成長題輪次</span></div><div class="result"><strong id="pTerms">0</strong><span>已評級詞彙卡</span></div><div class="result"><strong id="pMatch">0%</strong><span>配對正確率</span></div></div><h3 style="margin:23px 0 10px">詞彙熟悉度</h3><div id="gradeStats" class="resultgrid"></div><h3 style="margin:23px 0 10px">最需要複習的詞</h3><div id="weakList" class="library"></div><div class="row" style="margin-top:20px"><button class="secondary" id="exportData">匯出學習紀錄</button><button class="danger" id="resetData">清除所有紀錄</button></div></div></section>
+<section id="library" class="view hidden"><div class="panel"><h2>十份 PPT 全部納入</h2><p class="sub">題庫目前含 93 道申論長題及 134 個中英雙語詞彙。長題不會出現選擇題；詞彙練習獨立成兩種模式。</p><div class="library" id="topicLibrary"></div><div class="keybox" style="margin-top:18px"><h3>抽題與記憶機制</h3><ul><li>新一輪會隨機抽題，並可在同一輪內避免重複。</li><li>全部範圍可跨十份 PPT 混合抽題，也可專攻單一理論。</li><li>詞彙可雙向回想；選「不記得」或「不穩」的詞會獲得較高複習權重。</li><li>配對題會為每個詞提供正確定義與干擾選項，答錯後可即時重試。</li><li>進度儲存在本機瀏覽器；「匯出學習紀錄」可備份 JSON。</li></ul></div></div></section>
+<div class="footer">依照上傳的十份社會工作理論 PPT 建立 · 先回想，再揭曉 · Keep practising, one concept at a time.</div></div><div class="toast" id="toast"></div>
+<script>
+const DB={"topics": [{"id": "all", "name": "全部十份 PPT", "slides": "All uploaded decks"}, {"id": "社工理論導論", "name": "1. 社工理論導論"}, {"id": "心理動力與精神分析", "name": "2. 心理動力與精神分析"}, {"id": "認知行為學派", "name": "3. 認知行為學派"}, {"id": "心理暨社會學派與問題解決學派", "name": "4. 心理暨社會／問題解決"}, {"id": "危機介入與任務中心", "name": "5. 危機介入／任務中心"}, {"id": "系統與生態系統", "name": "6. 系統／生態系統"}, {"id": "社會支持網絡", "name": "7. 社會支持網絡"}, {"id": "基變與批判社會工作", "name": "8. 基變／批判社會工作"}, {"id": "女性主義", "name": "9. 女性主義"}, {"id": "增強權能與倡導", "name": "10. 增強權能／倡導"}], "questions": [{"id": "q1", "topic": "社工理論導論", "title": "理論的定義與功能", "prompt": "根據 Payne（2022）的說法，何謂理論？請說明社會工作理論及社會工作實務理論分別如何協助社工理解工作與決定行動。", "keyPoints": ["概念組合", "組織化描述與解釋對世界的認識", "社會工作理論幫助了解社工及做社工", "實務理論描述、解釋實務行動"], "hint": ""}, {"id": "q2", "topic": "社工理論導論", "title": "理論來源分類", "prompt": "說明社會工作理論的三種來源，並分別舉出投影片所列的例子。", "keyPoints": ["應用其他學門理論：精神分析、認知行為、系統、基變、女性主義", "社工實務經驗自行發展：任務中心", "融合他學門與實務經驗：危機介入、生態觀點、心理暨社會、社會支持網絡、增強權能"], "hint": ""}, {"id": "q3", "topic": "社工理論導論", "title": "理論層次類型比較", "prompt": "比較觀點、架構、模式及解釋性理論的定義與特色，並各舉一個投影片中的例子。", "keyPoints": ["perspectives：特定價值／原則下思考；人本、女性主義", "frameworks：系統呈現知識組合；系統理論", "models：結構化、步驟化整理實務；任務中心", "explanatory theory：解釋現象成因、情境及行動效果；認知行為"], "hint": ""}, {"id": "q4", "topic": "社工理論導論", "title": "依問題歸因選擇理論", "prompt": "若社工要依問題歸因選擇理論，請分別說明個人歸因、個人與系統不協調、環境歸因時，投影片建議採用哪些理論？", "keyPoints": ["個人：精神分析、認知行為、心理暨社會、危機介入", "個人與系統不協調：生態系統，改變個人與環境", "結構不平等、壓迫：基變、女性主義、充權；改革體制內外環境限制"], "hint": ""}, {"id": "q5", "topic": "社工理論導論", "title": "依介入目標選理論", "prompt": "請整理投影片列出的不同介入目標與相對應理論，包括心理衝突、非理性想法、目前困境、共同解決問題、危機、環境資源、支持網絡及體制改革。", "keyPoints": ["早期經驗／心理衝突：精神分析", "非理性想法：認知行為", "目前困境／生活功能：心理暨社會", "共同界定問題：任務中心", "短期恢復平衡：危機介入", "環境資源與交流：生態系統", "維持支持：社會網絡", "體制改革：基變／充權／女性主義"], "hint": ""}, {"id": "q6", "topic": "社工理論導論", "title": "專業關係類型與理論", "prompt": "說明投影片所列四種專業關係角色，並指出各自對應的社會工作理論。", "keyPoints": ["診斷與治療者：精神分析、認知行為、心理暨社會", "指導夥伴：危機介入、任務中心", "資源／系統連結者：生態系統、社會網絡", "倡導與行動夥伴：基變、女性主義、充權"], "hint": ""}, {"id": "q7", "topic": "社工理論導論", "title": "介入時間長短", "prompt": "依投影片將理論分為較長與較短介入，分別列出各理論並說明此分類。", "keyPoints": ["長：精神分析、心理暨社會、社會網絡處遇", "短：認知行為、危機介入、任務中心"], "hint": ""}, {"id": "q8", "topic": "社工理論導論", "title": "理論政治", "prompt": "解釋「理論政治（the politics of theory）」的意涵，並說明社工選擇理論為何同時也在界定社會工作的本質與實務內涵。", "keyPoints": ["選擇運用何種理論", "同時定義社工本質與實務內涵"], "hint": ""}, {"id": "q9", "topic": "心理動力與精神分析", "title": "精神分析與心理動力", "prompt": "說明心理動力觀點與精神分析的關係，並解釋心理動力觀點如何理解心靈運作、環境及行為之間的關係。", "keyPoints": ["源自精神分析但概念較廣", "心靈運作影響行為", "後延伸心理暨社會觀點，重視環境影響心靈與行為"], "hint": ""}, {"id": "q10", "topic": "心理動力與精神分析", "title": "精神分析的發展歷程", "prompt": "依投影片整理 Freud 理論發展的歷程，並說明從生理症狀轉向心靈層次的主要概念。", "keyPoints": ["催眠、自由聯想、轉移", "壓抑、防衛機轉、性心理發展", "潛意識、人格結構：本我、自我、超我", "意識、前意識、潛意識"], "hint": ""}, {"id": "q11", "topic": "心理動力與精神分析", "title": "生物驅力與性心理發展", "prompt": "解釋生物驅力（biological drive）、驅力（drives）、能量（energy）及原慾（libido）的關係，並列出五個性心理發展階段及固著的意義。", "keyPoints": ["生理需求造成心理壓力與緊張", "驅動能量／原慾滿足需求", "口腔期、肛門期、性蕾期、潛伏期、生殖器期", "六歲以前被視為人格發展關鍵；過度或未滿足可能形成固著"], "hint": ""}, {"id": "q12", "topic": "心理動力與精神分析", "title": "本我、自我、超我與防衛", "prompt": "說明本我、自我、超我衝突如何引發焦慮，以及防衛機轉如何運作；並說明精神分析治療希望強化什麼。", "keyPoints": ["本我與超我衝突引發焦慮", "防衛機轉是自我消除不愉快情緒的方法", "個人問題可能來自內在精神衝突與防衛失敗", "治療強化自我功能、產生洞察"], "hint": ""}, {"id": "q13", "topic": "心理動力與精神分析", "title": "防衛機轉辨識", "prompt": "請選擇至少六種投影片列出的防衛機轉，逐一寫出其英文名稱並說明意涵或舉例。", "keyPoints": ["投射 projection", "解離 splitting", "昇華 sublimation", "合理化 rationalisation", "壓抑 suppression／潛抑 repression", "移轉 displacement、否認 denial、退化 regression、反向作用 reaction formation 等"], "hint": ""}, {"id": "q14", "topic": "心理動力與精神分析", "title": "心理社會評估", "prompt": "說明 Brandell（2004）心理動力觀點的心理社會評估重點，特別是自我與超我功能，以及主客體關係。", "keyPoints": ["管理驅力與衝動", "忍受內疚、挫敗、衝突與生活壓力", "彈性使用防衛機轉、與人合作", "務實看待自己、有清楚生活目標"], "hint": ""}, {"id": "q15", "topic": "心理動力與精神分析", "title": "抗拒與治療階段", "prompt": "何謂心理動力治療中的抗拒（resistance）？請說明初始、中期及結案階段的工作重點。", "keyPoints": ["停止自我坦露／不願觀察內心；遲到、沉默等", "初始：安全環境、治療同盟", "中期：修通重要心理問題、處理抗拒、獲得洞察", "結案：回顧成就、維持心理優勢、獨立面對未來及追蹤"], "hint": ""}, {"id": "q16", "topic": "心理動力與精神分析", "title": "移情與反移情", "prompt": "比較移情（transference）與反移情（countertransference），並說明兩者可能如何影響治療關係。", "keyPoints": ["移情：案主把過去關係模式／情感投射至治療者", "反移情：治療者把自己潛意識對特定對象的情感轉移至案主", "兩者均可能影響治療進行與造成不良後果"], "hint": ""}, {"id": "q17", "topic": "心理動力與精神分析", "title": "自由聯想與宣洩", "prompt": "說明自由聯想（free association）及宣洩（ventilation）的做法與目的，並解釋兩者如何協助案主覺察和管理情緒。", "keyPoints": ["自由談論腦中出現的問題、人際、童年記憶、夢", "敘說使案主覺察情緒反應", "宣洩連結情緒、事件及關係，理解強烈情緒來源並管理情緒"], "hint": ""}, {"id": "q18", "topic": "心理動力與精神分析", "title": "修通與詮釋", "prompt": "說明修通（working-through）的兩種主要作法，並解釋詮釋如何協助案主理解行為及調整未來因應。", "keyPoints": ["探討問題發生、不同因應方式與情緒結果", "工作者觀察抗拒、衝突，詮釋與過去經驗／先天傾向的關聯", "協助理解行為、計畫調整"], "hint": ""}, {"id": "q19", "topic": "心理動力與精神分析", "title": "依附觀點", "prompt": "整理依附觀點的發展者與四種依附類型，並說明依附理論的五項基本主張及其受到的批判。", "keyPoints": ["Bowlby、Ainsworth、Howe", "安全、不安全逃避、不安全矛盾、不安全混亂", "照顧者作安全避風港、分離反應、照顧者影響依附、模式延續影響成人", "批判可能歸咎兒童及照顧者，忽略困難環境與社會因素"], "hint": ""}, {"id": "q20", "topic": "心理動力與精神分析", "title": "自我心理學", "prompt": "說明自我心理學的核心主張、Erikson與Kohut的觀點，以及其在社工實務評估與處遇中的運用。", "keyPoints": ["自我調節與環境互動；強化自我／重要感", "Erikson：八階段、自主掌握、社會文化因素", "Kohut：環境條件、自我關係與客體健康連結", "評估角色任務、創傷、壓力、自我能量、資源支持與人境適配", "增希望動機、自信、問題解決、調整環境"], "hint": ""}, {"id": "q21", "topic": "心理動力與精神分析", "title": "精神分析觀點的批判", "prompt": "整理投影片對 Freud 精神分析觀點的主要批判，並說明其在社工實務中的限制。", "keyPoints": ["決定論、化約論、病態視角", "忽略社會結構、責難受害者、不強調改變環境", "長期密集、需付費與語言表達", "不聚焦現實問題、成效難測量／科學驗證不足", "過度強調過去或詮釋可能造成改變阻力"], "hint": ""}, {"id": "q22", "topic": "認知行為學派", "title": "CBT的發展與焦點", "prompt": "整理認知行為學派的發展年代與主要人物，並比較其與精神分析在問題理解及改變焦點上的不同。", "keyPoints": ["Pavlov古典制約、Watson／Skinner操作制約、認知學派、1970s CBT、1990s/2000s廣泛使用", "精神分析重潛意識；CBT重認知／信念及認知情緒行為互動", "CBT聚焦此時此刻與立即解決，強調學習、成長、潛能與責任"], "hint": ""}, {"id": "q23", "topic": "認知行為學派", "title": "古典制約", "prompt": "以 Pavlov 狗與鈴聲的例子，說明非制約刺激、非制約反應、中性刺激、制約刺激及制約反應的轉變。", "keyPoints": ["狗食：非制約刺激；流口水：非制約反應", "鈴聲初始為中性刺激", "反覆配對後鈴聲成制約刺激，流口水成制約反應"], "hint": ""}, {"id": "q24", "topic": "認知行為學派", "title": "操作制約與行為改變", "prompt": "說明 Watson 與 Skinner 的操作制約觀點，並整理投影片列出的行為改變技巧及其作用。", "keyPoints": ["操弄環境刺激以改變反應頻率、持續時間或強度", "正增強、負增強、懲罰、消除、系統減敏感"], "hint": ""}, {"id": "q25", "topic": "認知行為學派", "title": "社會學習理論", "prompt": "說明 Bandura 社會學習理論對學習來源的看法，並比較行為主義、社會學習觀點及認知學派對行為改變的解釋。", "keyPoints": ["觀察與過去經驗思考", "社會情境中模仿學習、可用示範提供機會", "行為主義改變前置事件；社會學習觀察模仿與結果；認知學派重思考知覺"], "hint": ""}, {"id": "q26", "topic": "認知行為學派", "title": "REBT與ABCDEF", "prompt": "解釋 Ellis 的理性情緒行為治療（REBT）與 ABCDEF 模型，並說明非理性信念如何影響情緒及行為。", "keyPoints": ["扭曲認知導致非理性自我對話", "A促發事件、B信念、C情緒／行為後果、D辯論、E新效果／有效信念、F新感受（依投影片簡稱作答）", "辨認、挑戰與改變扭曲想法"], "hint": ""}, {"id": "q27", "topic": "認知行為學派", "title": "常見認知扭曲", "prompt": "請選擇並解釋至少五種投影片列出的認知扭曲，並各自提供一個簡短例子。", "keyPoints": ["過度概推、選擇性認知／歸因", "過度責任／假定個人肇因、臨時肇因／缺乏證據預測", "自我認錯、災難化、兩極化思考"], "hint": ""}, {"id": "q28", "topic": "認知行為學派", "title": "Beck的核心與中介信念", "prompt": "比較核心信念（core beliefs）與中介信念（intermediate beliefs／underlying assumptions），並說明兩者如何影響行為與情緒。", "keyPoints": ["核心信念穩定深層，關於自己、他人、世界、未來", "中介信念是規則、態度、假定，常見如果…就…", "中介信念把核心信念轉成生活規則，反覆行動強化核心信念"], "hint": ""}, {"id": "q29", "topic": "認知行為學派", "title": "CBT介入流程與技巧", "prompt": "整理投影片中的典型 CBT 單元步驟及常用介入技巧，並說明各技巧如何幫助案主改變。", "keyPoints": ["設定議程、回顧作業與情緒狀態、共同尋策略", "行為活化、系統減敏感、延長暴露", "認知重構、自我監控、焦慮壓力管理", "接受與投入、結構認知治療、動機式訪談"], "hint": ""}, {"id": "q30", "topic": "認知行為學派", "title": "CBT三步驟", "prompt": "說明投影片列出的 CBT 三個處遇步驟，並解釋行為改變與認知重構的先後安排。", "keyPoints": ["Step 1基本技巧：聚焦問題／情緒", "Step 2行為改變：增進技巧、計畫行動、促動行為", "Step 3認知重構：確認負向思考及歸因、培養正向思考"], "hint": ""}, {"id": "q31", "topic": "認知行為學派", "title": "CBT專業關係與批判", "prompt": "說明認知行為學派中專業工作者的角色，再整理投影片對 CBT 的主要批判與限制。", "keyPoints": ["指導改變錯誤認知、增強因應行為、共同評估與修訂目標、督促作業", "不關注社會結構與壓迫、個人化問題", "過於理性技術性、忽略情感、偏問題而非優勢", "不適合缺乏認知能力者；需要案主有動機與能量"], "hint": ""}, {"id": "q32", "topic": "心理暨社會學派與問題解決學派", "title": "心理暨社會學派發展", "prompt": "說明心理暨社會學派如何從 Richmond 的「人在情境中」發展而來，並列出其融合的主要理論來源。", "keyPoints": ["1917 Richmond社會診斷", "精神分析影響早年經驗與創傷", "Hollis、Turner發展 psychosocial approach", "融合自我心理、認知、危機、角色、系統等"], "hint": ""}, {"id": "q33", "topic": "心理暨社會學派與問題解決學派", "title": "心理暨社會學派主要論點", "prompt": "依 Hollis（1964）說明個人社會功能失調的成因，並解釋內在心理與外在環境如何交互影響。", "keyPoints": ["內在心理與外在社會環境交互影響", "早期未滿足需要／內驅力、當前環境壓力、錯誤自我／超我功能", "處遇尋求內外在平衡、降低痛苦並恢復功能"], "hint": ""}, {"id": "q34", "topic": "心理暨社會學派與問題解決學派", "title": "直接與間接處遇", "prompt": "比較心理暨社會學派的直接處遇（direct treatment）與間接／環境處遇（environmental treatment），並舉出技巧與適用時機。", "keyPoints": ["直接：支持、直接影響、探究描述疏導、反省式討論", "間接：影響重要他人／系統／環境，如托育、寄養", "環境壓力超過個案控制能力或移除壓力即可改善功能時"], "hint": ""}, {"id": "q35", "topic": "心理暨社會學派與問題解決學派", "title": "心理暨社會學派處遇流程", "prompt": "依投影片整理心理暨社會學派從開始面談、評估診斷、目標選擇、處遇過程至結案的流程。", "keyPoints": ["建立關係、收集資料、初步問題", "分析目前生活、人際、環境、事件與早年史；共同研判", "選擇可能且恰當目標，考慮重要他人與機構", "依目標選個案工作／家庭治療／危機處遇；結案"], "hint": ""}, {"id": "q36", "topic": "心理暨社會學派與問題解決學派", "title": "Perlman問題解決學派", "prompt": "說明 Perlman 問題解決學派的發展背景及核心主張，並解釋 M-C-O 的意義。", "keyPoints": ["1957重要著作；重視時限、效率與環境因素", "問題源自動機、能力、機會不足而非人格違常", "M動機、C能力、O機會"], "hint": ""}, {"id": "q37", "topic": "心理暨社會學派與問題解決學派", "title": "問題解決過程與6P", "prompt": "說明問題解決學派強調過程而非單一結果的原因，並整理問題解決6P及處遇流程。", "keyPoints": ["行動與個人感受／認知", "問題解決關係是共同努力，社工是催化劑", "6P：Person、Problem、Place、Process、Professional、? 依課件完整列出（請從投影片回憶）", "確認問題、主觀經驗、成因與生活影響"], "hint": ""}, {"id": "q38", "topic": "心理暨社會學派與問題解決學派", "title": "問題部分化與MCO介入", "prompt": "說明問題部分化（partialization）的原則，以及社工如何從 M、C、O 三方面協助案主解決問題。", "keyPoints": ["將目前問題拆成小部分，降低威脅", "M增強改變動機、減焦慮與恐懼", "C促進知覺、認知、理解、判斷、選擇、行動能力", "O提供資源與機會、環境條件"], "hint": ""}, {"id": "q39", "topic": "心理暨社會學派與問題解決學派", "title": "問題解決學派的專業關係", "prompt": "說明社工與案主如何建立合作關係，及其如何透過接納、同理、支持與參與促進問題解決。", "keyPoints": ["同一陣線共同界定問題", "持續溝通與討論、案主充分參與", "降低焦慮恐懼抗拒、強化自我功能與資源"], "hint": ""}, {"id": "q40", "topic": "危機介入與任務中心", "title": "危機定義與反應", "prompt": "整理 Thompson（2011）及 Payne（2022）對危機的說法，並說明危機在認知、心理及生理層次的常見反應。", "keyPoints": ["習慣問題解決方式失效，需尋新策略；事件使人難以因應、平衡受擾", "認知：解決問題與因應機制受打擊", "心理：震驚、否認、混亂、害怕、沮喪、麻木、易怒等", "生理：心跳呼吸改變、出汗"], "hint": ""}, {"id": "q41", "topic": "危機介入與任務中心", "title": "PTSD與ASD", "prompt": "比較創傷後壓力症候群（PTSD）與急性壓力症（ASD）的症狀表現及時間差異。", "keyPoints": ["PTSD：再體驗、逃避／麻木、警覺升高，功能受損且一個月以上", "ASD：急性期解離症狀；兩天以上、一個月以下", "投影片指出症狀持續一週需就醫"], "hint": ""}, {"id": "q42", "topic": "危機介入與任務中心", "title": "危機介入目標與焦點", "prompt": "說明危機介入的目標、客觀與主觀評估焦點、介入時間及案主恢復穩定後的處理。", "keyPoints": ["有限時間、密集服務、支持協助", "恢復原有平衡與日常問題處理能力", "客觀：個人、社會、經濟情況；主觀：知覺與對相關人士反應", "著眼眼前問題而非長期治療；通常6至8週；恢復後連結社區支持"], "hint": ""}, {"id": "q43", "topic": "危機介入與任務中心", "title": "Lindemann與危機介入發展", "prompt": "說明 Lindemann（1944）研究如何促成危機介入概念，以及危機介入的社會服務發展背景。", "keyPoints": ["波士頓夜總會大火101名倖存者與家屬喪親歷程", "哀悼與悲傷表達、重新建立生活影響悲傷反應", "自殺防治中心、戰後福利國家擴大介入、接觸危機案主", "受問題解決、自我心理、認知治療影響"], "hint": ""}, {"id": "q44", "topic": "危機介入與任務中心", "title": "Roberts危機介入七階段", "prompt": "完整說明 Roberts（2005）危機介入七階段，並指出案主參與行動計畫及結案追蹤的重要性。", "keyPoints": ["危機評估（注意致命性）", "建立關係", "確認主要問題與突發事件", "處理感受與情緒", "探索新可能性／資源與因應", "擬定行動計畫，案主有控制與自主", "後續計畫與協議，結案後4至6週追蹤"], "hint": ""}, {"id": "q45", "topic": "危機介入與任務中心", "title": "危機介入策略與風險評估", "prompt": "說明危機介入策略及快速心理社會評估內容，並舉例指出個案評估與情境評估的差別。", "keyPoints": ["建立關係與正向意願、動員支持系統、催化新因應機制", "個案評估：自傷風險、醫療、物質使用、安置、精神狀況等", "情境評估：施暴者／危險人士位置、兒童安全", "評估危機嚴重性、情緒、立即需求、因應技巧與資源"], "hint": ""}, {"id": "q46", "topic": "危機介入與任務中心", "title": "危機介入特性與限制", "prompt": "整理危機介入的主要特性及理論評析，說明何種案主可能不適用及其環境因素限制。", "keyPoints": ["快速評估、行動導向、聚焦當下、時間限制", "提供基本安全、醫療、食物、衣物、庇護及資源連結", "非主動求助、防衛大、危機持續過久者可能不適用", "可能忽略結構壓迫、貧窮與社會排除"], "hint": ""}, {"id": "q47", "topic": "危機介入與任務中心", "title": "任務中心發展與目標", "prompt": "說明任務中心模式的發展背景、與心理動力理論的關係，以及其核心目標和特色。", "keyPoints": ["社工專業內部發展，非外借理論", "1960年代北美批判心理動力，尋求有效經濟短期模式", "Reid & Epstein整合心理動力、問題解決、行為治療與實證研究", "支持案主管理處境，不把問題視為缺陷；短期、夥伴關係"], "hint": ""}, {"id": "q48", "topic": "危機介入與任務中心", "title": "任務中心初始、實行與結束", "prompt": "按順序整理任務中心初始階段、實行階段及最後階段的主要工作。", "keyPoints": ["確認介入必要、案主表達問題、問題史、部分化與優先排序、子目標、時限、書面協議", "實行：定義任務、阻礙與支持、定期檢視及調整", "最後：評估已做事項、目標、技能與後續需求，訂新協議"], "hint": ""}, {"id": "q49", "topic": "危機介入與任務中心", "title": "SMART與任務規劃", "prompt": "解釋 SMART 目標原則，並說明社工如何與案主選擇、同意、規劃、執行及評估任務。", "keyPoints": ["Specific、Measurable、Achievable、Realistic、Timely", "案主與工作者同意任務、細節、目標連結、阻礙、指導與演練", "回顧目標、慶祝成功、檢討學習與替代可能"], "hint": ""}, {"id": "q50", "topic": "危機介入與任務中心", "title": "危機介入與任務中心比較", "prompt": "比較危機介入與任務中心模式的相同與相異之處，尤其問題焦點、情緒與行動任務的差別。", "keyPoints": ["相同：短期、結構化、重案主經驗與優先順序、協議、提升問題處理能力", "危機：立即問題、危機情緒反應、生活困境來源", "任務中心：案主優先處理的問題、實際任務執行"], "hint": ""}, {"id": "q51", "topic": "系統與生態系統", "title": "一般系統理論", "prompt": "說明一般系統理論的起源、系統定義及開放系統與封閉系統的差異。", "keyPoints": ["Bertalanffy；1937提出、1945發表、社工領域1960s引入", "系統由互動元素組成，以界域與環境區隔", "開放系統持續與環境輸入輸出互動；封閉系統與環境疏離"], "hint": ""}, {"id": "q52", "topic": "系統與生態系統", "title": "系統特性與能量交流", "prompt": "說明系統的界域、交流、輸入、內部運作、輸出、回饋圈與整體大於部分總和等概念。", "keyPoints": ["界域可滲透／不可滲透、彈性／僵化", "交易、輸入、throughput、輸出、feedback loop", "non-summativity：部分相互依賴形成整體", "動態系統維持穩定與平衡"], "hint": ""}, {"id": "q53", "topic": "系統與生態系統", "title": "熵、負熵與協力共持", "prompt": "比較 Negentropy、Entropy、resilience 及 Synergy 的意義，並說明開放性對系統適應的重要性。", "keyPoints": ["負熵：外界輸入資源大於輸出，助生存調適", "熵：只靠自身能量會衰竭", "復元力：面對變化涵容與恢復", "協力共持：系統創造互惠能量"], "hint": ""}, {"id": "q54", "topic": "系統與生態系統", "title": "三層結構環境", "prompt": "說明微視、中介及鉅視環境的定義，並各自舉出投影片中的例子。", "keyPoints": ["micro：直接接觸互動，如家庭、學校", "meso：影響微視環境功能的中介組織與資源，如工會、醫院、福利機構", "macro：物質、社會、文化、政治結構，如法律、住宅、習俗"], "hint": ""}, {"id": "q55", "topic": "系統與生態系統", "title": "Pincus與Minahan四大系統", "prompt": "說明社會工作處遇的改變媒介系統、案主系統、目標系統及行動系統，並指出各系統可能相同或不同之處。", "keyPoints": ["change agent：社工與其組織", "client：求助個人／家庭／團體／社區", "target：試圖改變以達目標的對象", "action：透過介入行動達目標的對象"], "hint": ""}, {"id": "q56", "topic": "系統與生態系統", "title": "生態系統與生活模型", "prompt": "說明生態系統觀點的發展、生活模型的目的，以及它如何理解人與環境的互動與適配。", "keyPoints": ["Bronfenbrenner 1979；Germain與Gitterman生活模型", "評估與增進人境適配度及互動交流品質", "關注生活時間空間下有機體互動、相互依賴"], "hint": ""}, {"id": "q57", "topic": "系統與生態系統", "title": "Bronfenbrenner五層系統", "prompt": "完整說明微視、中介、外部、鉅視及時間系統，並說明各層次如何直接或間接影響兒童發展。", "keyPoints": ["micro直接互動、雙向影響", "meso不同微視系統間關係", "exo當事人較少影響力的外部決策，間接影響", "macro政策法律文化價值與資源", "chrono個人內外部重要事件與時間"], "hint": ""}, {"id": "q58", "topic": "系統與生態系統", "title": "生態系統評估與介入", "prompt": "說明社工如何運用生態系統觀點評估案主，如何使用生態圖（ecomap），並選擇適當介入系統。", "keyPoints": ["評估生物生理心理狀況與五層環境系統", "了解互動、界域、規則、人境適配", "繪製ecomap", "介入個人或環境系統以增進互惠與適配"], "hint": ""}, {"id": "q59", "topic": "系統與生態系統", "title": "生活模型生態概念", "prompt": "請解釋互惠、適應／適配、棲息地／一席之地、權力／缺權／汙染、生命歷程、生活壓力源及復原力等概念。", "keyPoints": ["reciprocity、adaptation/fit", "habitat、niche", "power/powerlessness/pollution", "life course、life stressors/stress/coping", "resilience/protective factors"], "hint": ""}, {"id": "q60", "topic": "系統與生態系統", "title": "系統理論批判與複雜系統", "prompt": "整理系統理論的主要批判，並說明複雜系統理論如何修正線性、可預測的改變假設。", "keyPoints": ["過度強調秩序、平衡、外在系統，忽略個案或衝突變遷", "難證實互動影響；封閉不一定毀滅", "complex systems：小事件大影響、回饋可能產生混沌與不可預測結果、自我組織"], "hint": ""}, {"id": "q61", "topic": "社會支持網絡", "title": "社會支持網絡發展", "prompt": "說明社會支持網絡觀點與生態系統的關係，以及去機構化與社區支持方案如何促進其發展。", "keyPoints": ["生態系統觀點延伸", "1960s/70s互助潛能、治療者作催化者、intervenor", "去機構化後CSP支持精神障礙者社區生活、重視自然網絡"], "hint": ""}, {"id": "q62", "topic": "社會支持網絡", "title": "網絡與社會資源定義", "prompt": "解釋網絡、社會資源及社會支持網絡的處遇目標，並說明觀察社會資源的面向。", "keyPoints": ["網絡為點與點連結型態／人際關係網", "可維持社會身分並獲情緒、物質、服務、訊息及新接觸", "社會資源為網絡廣度及支持功能", "互動成員特質、情緒強度、親密度、互助情形"], "hint": ""}, {"id": "q63", "topic": "社會支持網絡", "title": "社會支持的功能", "prompt": "依 Lofland（1982）列出社會支持網絡的主要功用，並解釋這些功能如何幫助個人面對生活。", "keyPoints": ["角色互補、實際幫助、擴充網絡、自我形象肯定", "共同面對挑戰與心靈安慰、確認現實、共同目標"], "hint": ""}, {"id": "q64", "topic": "社會支持網絡", "title": "正式與非正式支持", "prompt": "比較正式支持與非正式支持，並說明關係網絡、社會支持、適配度與社會疏離之間的關係。", "keyPoints": ["正式：專業人員協助；非正式：家人親友鄰居等自然網絡", "網絡呈現關係狀態；支持呈現交流狀態", "需要時能取得支持則適配較佳；缺乏支持容易社會疏離與壓力無緩衝"], "hint": ""}, {"id": "q65", "topic": "社會支持網絡", "title": "社會支持網絡處遇", "prompt": "說明社會支持網絡處遇的目標、過程與可能的協助者，並指出如何增進關係品質及持續支持。", "keyPoints": ["正式支持、維持強化舊連結、建立新連結、家庭連結", "評估網絡與支持程度", "提供支持、資訊、技巧訓練，修正互動型態", "專業人員、家人、朋友、鄰居、同事、志工、同儕"], "hint": ""}, {"id": "q66", "topic": "社會支持網絡", "title": "社會支持網絡評析", "prompt": "整理社會支持網絡觀點的優點與限制，特別說明自然資源及因果關係的問題。", "keyPoints": ["使用周邊自然資源、立即協助、創意替代方案", "難確認網絡介入與案主問題解決的因果關係"], "hint": ""}, {"id": "q67", "topic": "基變與批判社會工作", "title": "基變觀點焦點", "prompt": "說明基變社會工作如何理解壓迫與不平等，並比較其結構分析與傳統以個人特質解釋問題的差別。", "keyPoints": ["oppression、inequality", "分析社會政治經濟結構因素，而非個人不足", "意識覺醒、結構主控權、倡導機構與政府改革", "政治行動與社會變遷"], "hint": ""}, {"id": "q68", "topic": "基變與批判社會工作", "title": "基變社工發展背景", "prompt": "整理基變觀點受馬克思主義、美國經濟大蕭條、民權運動及對專業主義批判的影響。", "keyPoints": ["階級不平等、資本家與勞工壓迫疏離", "1929-34經濟蕭條，社工與案主經歷貧困失利", "1960s民權運動反特權反種族壓迫", "批判專業組織霸權及福利機制不當"], "hint": ""}, {"id": "q69", "topic": "基變與批判社會工作", "title": "傳統社工與基變社工比較", "prompt": "依 Fook（1993）比較傳統社工與基變社工在社會因素、個案評量、目標設定及介入方法上的差異。", "keyPoints": ["social milieu vs socioeconomic structure", "因應立即環境能力不足 vs 結構不當對待", "適應立即環境 vs 主控結構影響", "個人適應策略 vs 改變生活情境及結構"], "hint": ""}, {"id": "q70", "topic": "基變與批判社會工作", "title": "基變實務與結構分析", "prompt": "說明基變社會工作的主要實務方法，並列出結構分析所探究的案主問題形成因素。", "keyPoints": ["團體工作、社區組織、集體行動；較少個案工作", "structural analysis", "主流意識、階級地位落差、權力不均、標籤、社會控制"], "hint": ""}, {"id": "q71", "topic": "基變與批判社會工作", "title": "基變介入目標與意識覺醒", "prompt": "整理基變社工介入目標，並解釋 Freire 的 Concientization／意識覺醒及集體行動的關係。", "keyPoints": ["降低主流意識形態限制、減少標籤、減少制度壓迫剝削", "促進個人改變及管控社會變革能力", "對壓迫經驗的結構來源產生批判意識", "對話、實踐、集體行動改革"], "hint": ""}, {"id": "q72", "topic": "基變與批判社會工作", "title": "基變介入技巧與批判", "prompt": "說明基變社工如何建立專業關係、提升自我覺察、提供倡導技巧及建立集體網絡，並整理其理論批判。", "keyPoints": ["平等專業關係、辯證詢問、辨識內外在角色期待、減少自責與無力", "提供權利資訊與爭取權利技巧、集體網絡、改變體制", "可能忽略個人需求與情緒、缺乏具體藍圖與整合策略、結盟短暫、難實證檢驗"], "hint": ""}, {"id": "q73", "topic": "基變與批判社會工作", "title": "批判社會工作與Fook程序", "prompt": "說明基變觀點如何發展為批判社會工作，並完整解釋 Fook（2012）的解構、反抗、挑戰及重構程序。", "keyPoints": ["1990s批判思考／反思、社會變遷", "後現代：主體性、社會建構、多元差異、語言權力", "解構個人與社會因素；反抗檢視結構壓力；挑戰替代策略；重構符合案主期待的新生活型態"], "hint": ""}, {"id": "q74", "topic": "基變與批判社會工作", "title": "批判社會工作知識與權力", "prompt": "依 Fook（2016）說明批判社會工作如何重新思考知識、權力、對話語言敘說，以及認同和差異。", "keyPoints": ["知識多元來源，向案主及社區學習", "人有差異，需反思自身矛盾與權力", "語言非中性、敘說反映詮釋、對話可改變權力", "認同脈絡化、動態與多元，反對二分法"], "hint": ""}, {"id": "q75", "topic": "女性主義", "title": "女性主義四波發展", "prompt": "整理第一至第四波女性主義的時期、關注議題及主要發展重點。", "keyPoints": ["第一波：1800s晚期至1930s，投票權、財產權", "第二波：1960s公領域平等；後關注照顧、家暴、性侵、性工作與角色", "第三波：多元女性經驗、認同、交叉歧視、挑戰權力結構", "第四波：2010s網路社媒、身體自主、壓迫、性暴力"], "hint": ""}, {"id": "q76", "topic": "女性主義", "title": "女性主義核心觀點", "prompt": "說明女性主義如何理解性別權力不平等、父權、公私領域及「個人的即政治的」主張。", "keyPoints": ["性別權力不對等與女性受支配處境", "父權給予男性特權、使女性失權與價值不被肯定", "公私領域性別論述", "personal is political；女性解放與性別平等；重主體性"], "hint": ""}, {"id": "q77", "topic": "女性主義", "title": "女性主義流派比較一", "prompt": "比較自由主義、基進主義及社會主義女性主義的關注焦點、主張及投影片指出的限制。", "keyPoints": ["自由：公領域機會平等、法律政策；程序非實質正義", "基進：私領域父權、女性共同經驗、家暴性議題；可能忽略差異與行動主體性", "社會主義：階級與勞動市場、照顧社會化、家事薪資化；可能只看經濟"], "hint": ""}, {"id": "q78", "topic": "女性主義", "title": "女性主義流派比較二", "prompt": "說明文化、後現代、Black feminism及跨國／後殖民女性主義的主要關注。", "keyPoints": ["文化：肯定女性差異與關懷倫理、女性中心", "後現代：性別社會建構、語言文化、對話、多元與解構", "Black：性別與種族交織壓迫", "跨國後殖民：移工、人口販賣、性剝削"], "hint": ""}, {"id": "q79", "topic": "女性主義", "title": "女性主義社會工作目標", "prompt": "整理女性主義社會工作的主要範疇與目標，並說明社工性別中立為何受到質疑。", "keyPoints": ["女性處境、女性中心實務、女性不同聲音、差異", "終止父權、充權女性、從脈絡理解、提升結構不平等意識", "社工不可能真正gender neutral，需反思是否複製壓迫"], "hint": ""}, {"id": "q80", "topic": "女性主義", "title": "意識覺醒與女性發聲", "prompt": "說明女性主義社會工作如何透過意識覺醒、對話、平等夥伴關係及女性發聲促進改變。", "keyPoints": ["性別角色與權力分析、意識覺醒團體", "分享經驗、支持連結、理解根源而非自責", "重視主體經驗與自主目標", "女性以自己的語言敘說與賦予經驗意義"], "hint": ""}, {"id": "q81", "topic": "女性主義", "title": "女性主義社工實務策略與批判", "prompt": "整理女性主義社工的專業角色、實務原則及主要批判。", "keyPoints": ["社工為觸媒，提供支持環境、依案主步調", "共通性、對話、同理、夥伴關係、脈絡化", "分析認同與壓迫，了解獨特需求", "忽略男性角色、各流派局限、平等關係可能是假象、實務技巧不夠明確"], "hint": ""}, {"id": "q82", "topic": "增強權能與倡導", "title": "無力感來源與適用群體", "prompt": "說明無力感如何由個人、社會環境及兩者互動產生，並指出適用充權或倡導觀點的群體。", "keyPoints": ["個人：自責、習得無助、貧乏、資訊不足、批判思考不足、低自評", "社會：資源分配不公、歧視、壓迫", "互動：羞辱、不公平對待", "老人、婦女、少數民族、低收入戶、精神病患等"], "hint": ""}, {"id": "q83", "topic": "增強權能與倡導", "title": "充權定義與核心", "prompt": "解釋增強權能（empowerment）的目的及過程，並說明自我決定、參與、權力敏感實務與社會正義的關聯。", "keyPoints": ["自主權力與行動能力", "增自信能力、減少環境限制、克服目標阻礙", "案主自決、參與、社工向案主學習", "權利由個體發展；充權既是過程也是結果；目標社會正義"], "hint": ""}, {"id": "q84", "topic": "增強權能與倡導", "title": "Solomon與Freire的充權策略", "prompt": "說明 Solomon（1976）增強權能的提出背景及介入元素，並整理 Freire（1972）的充權策略。", "keyPoints": ["黑人少數族群受負向評價及制度性種族主義壓迫", "案主是改變媒介；專業知識技巧可分享；社工是夥伴；無力可改變", "理解結構壓迫不再自責、意識覺醒、看見選擇、採取行動、集體歸屬"], "hint": ""}, {"id": "q85", "topic": "增強權能與倡導", "title": "Rees五核心要素", "prompt": "完整列出 Rees（1991）充權途徑的五個核心要素，並解釋各要素對社工實務的意義。", "keyPoints": ["biography生命故事／觀點", "power權力本質", "political understanding政治性了解", "skills技巧", "interdependence of policy and practice政策與實務相互依存"], "hint": ""}, {"id": "q86", "topic": "增強權能與倡導", "title": "參與式實務與充權面向", "prompt": "說明 Croft & Beresford（1994）參與式實務四要素，以及充權實務的三大面向。", "keyPoints": ["empowerment挑戰壓迫、掌控影響自身事務", "control界定需求、自主決策與計畫", "personal resources自信、自尊、知識、技能", "participation開放參與", "participation in decision-making、voice、rights"], "hint": ""}, {"id": "q87", "topic": "增強權能與倡導", "title": "充權與使能差異", "prompt": "比較充權（empowerment）與使能（enablement），並說明充權為何需要社工放棄部分權力。", "keyPoints": ["充權不只是協助採取行動", "社工放棄權力使案主持續掌控生活", "傾聽需求、正向自我感、政治社會理解、集體資源策略能力", "社區導向"], "hint": ""}, {"id": "q88", "topic": "增強權能與倡導", "title": "Lee多面向充權觀點", "prompt": "整理 Lee（2001）多面向充權觀點及其充權原則，並說明如何在實務中落實。", "keyPoints": ["歷史壓迫、生態、ethclass、女性主義、全球、批判觀點", "挑戰壓迫、全面理解、協助自我充權、互惠關係、使用案主自己的話、視人為勝利者非受害者"], "hint": ""}, {"id": "q89", "topic": "增強權能與倡導", "title": "Lee充權實務流程", "prompt": "依序說明 Lee（2001）充權實務的主要流程，並指出共同評量及共同處理問題應包含哪些內容。", "keyPoints": ["進入案主世界、初步接觸與建立力量", "共同評量：基本資料、生命轉換、健康、人際、社經環境、壓迫權力、優勢", "問題定義與契約、共同處理問題、離開、評估"], "hint": ""}, {"id": "q90", "topic": "增強權能與倡導", "title": "倡導定義與類型", "prompt": "定義倡導，並比較他人倡導、自我倡導、cause advocacy及case advocacy。", "keyPoints": ["代表無力群體利益，向有影響力者／結構施壓", "源自司法辯護", "他人／自我倡導", "cause：法令政策；case：個人權利"], "hint": ""}, {"id": "q91", "topic": "增強權能與倡導", "title": "倡導角色與途徑", "prompt": "說明以個人為中心、人權、密切關注及最佳利益倡導的差別，並列出倡導四途徑與倡導類型。", "keyPoints": ["person-centred、人權、watching brief、best interests", "保護、支持與促進能力、促使發聲、促進認同與控制", "公民倡導、自我倡導、同儕倡導"], "hint": ""}, {"id": "q92", "topic": "增強權能與倡導", "title": "Hoefer倡導模型與策略", "prompt": "整理 Hoefer（2012）倡導實務模型的階段，並列出投影片所示倡導主要策略。", "keyPoints": ["getting involved、understanding issue、planning、advocating、evaluating、ongoing monitoring", "教育、協商、說服；群眾教育、組織遊說、寫信、媒體"], "hint": ""}, {"id": "q93", "topic": "增強權能與倡導", "title": "充權倫理原則", "prompt": "說明增強權能取向社工應遵守的倫理原則，以及專業工作者與案主應建立何種關係。", "keyPoints": ["承諾社會正義、自決與自我實現、案主充分參與干預計畫", "案主掌控服務、社工喚醒意識、支持互助、協同合作、對話"], "hint": ""}], "terms": [{"id": "t1", "topic": "社工理論導論", "zh": "觀點", "en": "perspectives", "meaning": "基於特定價值或原則，對現象進行思考。"}, {"id": "t2", "topic": "社工理論導論", "zh": "架構", "en": "frameworks", "meaning": "以系統方式呈現知識不同部分的組合。"}, {"id": "t3", "topic": "社工理論導論", "zh": "模式", "en": "models", "meaning": "以結構化與步驟化形式描述實務工作的內涵。"}, {"id": "t4", "topic": "社工理論導論", "zh": "解釋性理論", "en": "explanatory theory", "meaning": "對現象成因、情境、實務行動及效果提出解釋。"}, {"id": "t5", "topic": "社工理論導論", "zh": "理論政治", "en": "the politics of theory", "meaning": "選擇理論同時界定社會工作的本質與實務內涵。"}, {"id": "t6", "topic": "心理動力與精神分析", "zh": "精神分析", "en": "psychoanalysis", "meaning": "Freud所指關於無意識精神過程的科學。"}, {"id": "t7", "topic": "心理動力與精神分析", "zh": "潛意識", "en": "unconscious", "meaning": "不在當下意識中但可能影響行為與情緒的心理內容。"}, {"id": "t8", "topic": "心理動力與精神分析", "zh": "驅力", "en": "drives", "meaning": "為滿足生理需求而產生的心理壓力與動力。"}, {"id": "t9", "topic": "心理動力與精神分析", "zh": "原慾", "en": "libido", "meaning": "與生理需求滿足相關的心理能量。"}, {"id": "t10", "topic": "心理動力與精神分析", "zh": "防衛機轉", "en": "defense mechanism", "meaning": "自我為消除不愉快情緒而採取的方法。"}, {"id": "t11", "topic": "心理動力與精神分析", "zh": "自我洞察", "en": "insight", "meaning": "理解自身內在衝突、情感根源與行為的過程。"}, {"id": "t12", "topic": "心理動力與精神分析", "zh": "抗拒", "en": "resistance", "meaning": "治療中停止自我坦露或避免深入觀察內心。"}, {"id": "t13", "topic": "心理動力與精神分析", "zh": "治療同盟", "en": "therapeutic alliance", "meaning": "治療初期建立的安全且有效的合作關係。"}, {"id": "t14", "topic": "心理動力與精神分析", "zh": "修通", "en": "working-through", "meaning": "探討問題、衝突及因應替代方式，以獲洞察與調整。"}, {"id": "t15", "topic": "心理動力與精神分析", "zh": "移情", "en": "transference", "meaning": "案主將過去關係中的情感或期待轉移至治療者。"}, {"id": "t16", "topic": "心理動力與精神分析", "zh": "反移情", "en": "countertransference", "meaning": "治療者將自身潛意識情感轉移並認同到案主身上。"}, {"id": "t17", "topic": "心理動力與精神分析", "zh": "自由聯想", "en": "free association", "meaning": "案主談論腦海中浮現的任何內容以覺察情緒。"}, {"id": "t18", "topic": "心理動力與精神分析", "zh": "宣洩", "en": "ventilation", "meaning": "將表達出的情緒與事件、關係連結，以理解情緒來源。"}, {"id": "t19", "topic": "心理動力與精神分析", "zh": "依附", "en": "attachment", "meaning": "兒童尋求接近依附對象，特別在害怕、疲累或生病時。"}, {"id": "t20", "topic": "心理動力與精神分析", "zh": "自我心理學", "en": "ego psychology", "meaning": "聚焦強化自我功能與重要感，理解自我如何調節環境互動。"}, {"id": "t21", "topic": "認知行為學派", "zh": "古典制約", "en": "classical conditioning", "meaning": "刺激反覆配對後，中性刺激成為制約刺激並引發制約反應。"}, {"id": "t22", "topic": "認知行為學派", "zh": "操作制約", "en": "operant conditioning", "meaning": "透過操作環境條件改變行為出現的頻率、時間或強度。"}, {"id": "t23", "topic": "認知行為學派", "zh": "社會學習理論", "en": "social learning theory", "meaning": "個體在社會情境中透過觀察與模仿學習行為。"}, {"id": "t24", "topic": "認知行為學派", "zh": "理性情緒行為治療", "en": "Rational emotive behavior therapy (REBT)", "meaning": "辨認、挑戰並改變造成非理性自我對話的扭曲認知。"}, {"id": "t25", "topic": "認知行為學派", "zh": "促發事件", "en": "Activating event", "meaning": "ABC模型中引發個人信念與反應的事件。"}, {"id": "t26", "topic": "認知行為學派", "zh": "信念", "en": "Belief", "meaning": "個人對促發事件所持的想法或解釋。"}, {"id": "t27", "topic": "認知行為學派", "zh": "自動化思考", "en": "automatic thinking", "meaning": "特定情境下自動出現、個人可能未察覺的想法。"}, {"id": "t28", "topic": "認知行為學派", "zh": "核心信念", "en": "core beliefs", "meaning": "關於自己、他人、世界與未來的穩定深層信念。"}, {"id": "t29", "topic": "認知行為學派", "zh": "中介信念", "en": "intermediate beliefs / underlying assumptions", "meaning": "面對生活挑戰時持有的規則、態度與假定。"}, {"id": "t30", "topic": "認知行為學派", "zh": "認知重構", "en": "cognitive restructuring", "meaning": "尋找信念證據、探討後果並發展替代信念。"}, {"id": "t31", "topic": "認知行為學派", "zh": "自我監控", "en": "self-monitoring", "meaning": "覺察並記錄自己的想法、感受、行為與相關情境。"}, {"id": "t32", "topic": "認知行為學派", "zh": "行為活化", "en": "behavioral activation", "meaning": "增加增強物與愉悅活動，減少懲罰物。"}, {"id": "t33", "topic": "認知行為學派", "zh": "系統減敏感", "en": "systematic desensitization", "meaning": "透過放鬆與漸進暴露降低對害怕情境的敏感。"}, {"id": "t34", "topic": "認知行為學派", "zh": "延長暴露", "en": "prolonged exposure", "meaning": "在一段時間內讓案主接觸害怕事物或情境。"}, {"id": "t35", "topic": "認知行為學派", "zh": "正增強物", "en": "reinforcer", "meaning": "能增加某行為出現可能性的增強刺激。"}, {"id": "t36", "topic": "認知行為學派", "zh": "懲罰物", "en": "punisher", "meaning": "會降低某行為出現可能性的刺激。"}, {"id": "t37", "topic": "認知行為學派", "zh": "接受與投入", "en": "acceptance and commitment", "meaning": "接受過去教訓並投入當下，例以正念聚焦此刻。"}, {"id": "t38", "topic": "心理暨社會學派與問題解決學派", "zh": "人在情境中", "en": "person-in-situation", "meaning": "理解個人時同時考量其內在心理及外在環境。"}, {"id": "t39", "topic": "心理暨社會學派與問題解決學派", "zh": "心理暨社會個案工作", "en": "psychosocial casework", "meaning": "理解心理因素與社會環境因素交互影響的個案工作。"}, {"id": "t40", "topic": "心理暨社會學派與問題解決學派", "zh": "直接處遇", "en": "direct treatment", "meaning": "直接對案主使用支持、影響、探究、描述與反省討論等技巧。"}, {"id": "t41", "topic": "心理暨社會學派與問題解決學派", "zh": "環境處遇", "en": "environmental treatment", "meaning": "透過影響重要他人、系統或環境以減輕案主壓力。"}, {"id": "t42", "topic": "心理暨社會學派與問題解決學派", "zh": "部分化", "en": "partialization", "meaning": "將複雜問題拆分成較小部分，降低威脅並循序處理。"}, {"id": "t43", "topic": "心理暨社會學派與問題解決學派", "zh": "問題解決過程", "en": "problem-solving process", "meaning": "社工與案主共同探索、分析及處理問題的合作歷程。"}, {"id": "t44", "topic": "心理暨社會學派與問題解決學派", "zh": "動機", "en": "motivation", "meaning": "案主尋求改變及投入問題解決的意願。"}, {"id": "t45", "topic": "心理暨社會學派與問題解決學派", "zh": "能力", "en": "capacity", "meaning": "案主進行知覺、理解、判斷、選擇與行動的能力。"}, {"id": "t46", "topic": "心理暨社會學派與問題解決學派", "zh": "機會", "en": "opportunity", "meaning": "案主可取得的資源及有利於解決問題的環境條件。"}, {"id": "t47", "topic": "危機介入與任務中心", "zh": "創傷後壓力症候群", "en": "Post-traumatic Stress Disorder (PTSD)", "meaning": "創傷後持續再體驗、逃避／麻木及警覺升高，且功能受損一個月以上。"}, {"id": "t48", "topic": "危機介入與任務中心", "zh": "急性壓力症", "en": "Acute Stress Disorder (ASD)", "meaning": "急性期解離症狀，課件描述為兩天以上、一個月以下。"}, {"id": "t49", "topic": "危機介入與任務中心", "zh": "積極傾聽", "en": "active listening", "meaning": "專注聆聽案主，協助其表達經驗與感受。"}, {"id": "t50", "topic": "危機介入與任務中心", "zh": "肯定", "en": "validation", "meaning": "使案主感受到其情緒與想法被理解及接納。"}, {"id": "t51", "topic": "危機介入與任務中心", "zh": "行動導向", "en": "action-oriented", "meaning": "危機介入迅速採取行動，回應案主迫切需要。"}, {"id": "t52", "topic": "危機介入與任務中心", "zh": "時間限制", "en": "time-limited", "meaning": "介入在明確且有限的期間內進行。"}, {"id": "t53", "topic": "危機介入與任務中心", "zh": "標的問題", "en": "target problems", "meaning": "案主與社工共同確認、優先處理的主要問題。"}, {"id": "t54", "topic": "危機介入與任務中心", "zh": "任務", "en": "tasks", "meaning": "為達成目標而由案主與社工協調執行的具體行動。"}, {"id": "t55", "topic": "危機介入與任務中心", "zh": "SMART目標", "en": "SMART goals", "meaning": "具體、可測量、可達成、符合現實、有時間設定的目標。"}, {"id": "t56", "topic": "危機介入與任務中心", "zh": "優先順序", "en": "priority", "meaning": "由案主參與設定問題處理先後次序。"}, {"id": "t57", "topic": "系統與生態系統", "zh": "一般系統理論", "en": "general systems theory", "meaning": "研究複雜系統各部分如何互動並形成整體。"}, {"id": "t58", "topic": "系統與生態系統", "zh": "開放系統", "en": "open system", "meaning": "與環境持續進行重要輸入、輸出及回饋交流的系統。"}, {"id": "t59", "topic": "系統與生態系統", "zh": "封閉系統", "en": "closed system", "meaning": "界域間缺乏與外界的交流互動。"}, {"id": "t60", "topic": "系統與生態系統", "zh": "界域", "en": "boundary", "meaning": "將系統與環境區隔，且可能具有不同滲透性與彈性。"}, {"id": "t61", "topic": "系統與生態系統", "zh": "交流", "en": "transaction", "meaning": "系統之間行動、資源與資訊的交換。"}, {"id": "t62", "topic": "系統與生態系統", "zh": "內部運作", "en": "throughput", "meaning": "能量在系統內如何被使用的過程。"}, {"id": "t63", "topic": "系統與生態系統", "zh": "回饋圈", "en": "feedback loop", "meaning": "系統輸出或互動產生回饋並影響後續運作。"}, {"id": "t64", "topic": "系統與生態系統", "zh": "整體大於部分總和", "en": "non-summativity", "meaning": "系統各部分相互依賴而形成整體功能。"}, {"id": "t65", "topic": "系統與生態系統", "zh": "負熵", "en": "negentropy", "meaning": "外界資源輸入大於系統輸出，支持生存與調適。"}, {"id": "t66", "topic": "系統與生態系統", "zh": "熵", "en": "entropy", "meaning": "系統只依靠自身能量而逐漸衰竭的趨勢。"}, {"id": "t67", "topic": "系統與生態系統", "zh": "協力共持", "en": "synergy", "meaning": "系統之間創造互惠能量，促進彼此生存。"}, {"id": "t68", "topic": "系統與生態系統", "zh": "微視系統", "en": "microsystem", "meaning": "個人可直接接觸並互動的環境。"}, {"id": "t69", "topic": "系統與生態系統", "zh": "中介系統", "en": "mesosystem", "meaning": "不同微視系統之間的關係。"}, {"id": "t70", "topic": "系統與生態系統", "zh": "外部系統", "en": "exosystem", "meaning": "當事人未必直接參與、但能間接影響其生活的系統。"}, {"id": "t71", "topic": "系統與生態系統", "zh": "鉅視系統", "en": "macrosystem", "meaning": "政策、法律、文化價值、傳統及資源等宏觀環境。"}, {"id": "t72", "topic": "系統與生態系統", "zh": "時間系統", "en": "chronosystem", "meaning": "個人內外部重要事件隨時間對發展造成的影響。"}, {"id": "t73", "topic": "系統與生態系統", "zh": "生態圖", "en": "ecomap", "meaning": "呈現案主與不同環境系統間互動與關係的圖示。"}, {"id": "t74", "topic": "系統與生態系統", "zh": "互惠", "en": "reciprocity", "meaning": "人與環境持續交換並彼此影響。"}, {"id": "t75", "topic": "系統與生態系統", "zh": "適配度", "en": "fit", "meaning": "個人需求、能力與目標和環境條件之間的適合程度。"}, {"id": "t76", "topic": "系統與生態系統", "zh": "復原力", "en": "resilience", "meaning": "個人藉由自身及環境保護因子從逆境中回復的能力。"}, {"id": "t77", "topic": "系統與生態系統", "zh": "棲息地", "en": "habitat", "meaning": "個人生活的生理及社會脈絡。"}, {"id": "t78", "topic": "系統與生態系統", "zh": "一席之地", "en": "niche", "meaning": "個人在社群中的社會位置，包含角色、地位、期待及權利。"}, {"id": "t79", "topic": "系統與生態系統", "zh": "生命歷程", "en": "life course", "meaning": "個人時間、歷史時間與社會時間形塑的發展路徑。"}, {"id": "t80", "topic": "社會支持網絡", "zh": "社會身分", "en": "social identity", "meaning": "個人透過社會接觸維持的身分認同。"}, {"id": "t81", "topic": "社會支持網絡", "zh": "強連結", "en": "strong ties", "meaning": "關係情緒強度及親密度較高的連結。"}, {"id": "t82", "topic": "社會支持網絡", "zh": "弱連結", "en": "weak ties", "meaning": "相較強連結而言親密或情緒強度較低的連結。"}, {"id": "t83", "topic": "社會支持網絡", "zh": "正式支持", "en": "formal support", "meaning": "來自專業人員的協助。"}, {"id": "t84", "topic": "社會支持網絡", "zh": "非正式支持", "en": "informal support", "meaning": "來自家人、親友、鄰居等自然網絡的協助。"}, {"id": "t85", "topic": "社會支持網絡", "zh": "工具性支持", "en": "instrumental support", "meaning": "實際提供物質或具體協助的支持。"}, {"id": "t86", "topic": "社會支持網絡", "zh": "表達性支持", "en": "expressive support", "meaning": "透過情感表達、關係與心理支持提供幫助。"}, {"id": "t87", "topic": "社會支持網絡", "zh": "社區支持方案", "en": "community support program (CSP)", "meaning": "協助精神障礙者在社區生活，並增強自然網絡支持的方案。"}, {"id": "t88", "topic": "社會支持網絡", "zh": "干預者", "en": "intervenor", "meaning": "在互助團體中自然形成並採取行動、提供介入的人。"}, {"id": "t89", "topic": "基變與批判社會工作", "zh": "基變社會工作", "en": "radical social work", "meaning": "聚焦壓迫、不平等的結構因素，倡導政治行動與社會變遷。"}, {"id": "t90", "topic": "基變與批判社會工作", "zh": "壓迫", "en": "oppression", "meaning": "社會、政治、經濟結構對群體造成的不平等限制與支配。"}, {"id": "t91", "topic": "基變與批判社會工作", "zh": "不平等", "en": "inequality", "meaning": "不同群體在權力、資源或地位上的不均等。"}, {"id": "t92", "topic": "基變與批判社會工作", "zh": "結構性", "en": "structural", "meaning": "指向社會、政治、經濟等整體結構因素。"}, {"id": "t93", "topic": "基變與批判社會工作", "zh": "意識覺醒", "en": "consciousness-raising", "meaning": "使受壓迫者理解自身經驗背後的結構來源並產生批判意識。"}, {"id": "t94", "topic": "基變與批判社會工作", "zh": "政治行動", "en": "political action", "meaning": "為推動權力或制度改變而採取的集體或政治行動。"}, {"id": "t95", "topic": "基變與批判社會工作", "zh": "社會變遷", "en": "social change", "meaning": "社會制度、權力關係或結構發生改變。"}, {"id": "t96", "topic": "基變與批判社會工作", "zh": "結構分析", "en": "structural analysis", "meaning": "探究案主問題如何由主流意識、階級、權力及標籤等結構因素形成。"}, {"id": "t97", "topic": "基變與批判社會工作", "zh": "批判性反思", "en": "critical reflection", "meaning": "從權力與結構角度重新檢視實務假設與經驗。"}, {"id": "t98", "topic": "基變與批判社會工作", "zh": "文化霸權", "en": "hegemony", "meaning": "透過文化與主流論述維持社會秩序及權力關係。"}, {"id": "t99", "topic": "基變與批判社會工作", "zh": "差異的政治", "en": "politics of difference", "meaning": "反對單一標準，重視多元差異與主體經驗。"}, {"id": "t100", "topic": "基變與批判社會工作", "zh": "解構", "en": "deconstruction", "meaning": "梳理案主處境中的個人與社會因素，檢視既有論述。"}, {"id": "t101", "topic": "基變與批判社會工作", "zh": "反抗", "en": "resistance", "meaning": "思考結構因素如何迫使案主採取與信念相左的行動，並辨識抗拒可能。"}, {"id": "t102", "topic": "基變與批判社會工作", "zh": "重構", "en": "reconstruction", "meaning": "共同建構更符合當事人意願與期待的新生活型態。"}, {"id": "t103", "topic": "女性主義", "zh": "父權", "en": "patriarchy", "meaning": "給予男性特權並使女性失去權力與價值肯定的思想及社會關係。"}, {"id": "t104", "topic": "女性主義", "zh": "個人的即政治的", "en": "personal is political", "meaning": "個人生活經驗與困境需放在政治及社會權力脈絡理解。"}, {"id": "t105", "topic": "女性主義", "zh": "女性解放", "en": "women’s liberation", "meaning": "追求女性從性別壓迫中獲得自由與平等。"}, {"id": "t106", "topic": "女性主義", "zh": "自由主義女性主義", "en": "liberal feminism", "meaning": "關注公領域機會平等與法律政策改革。"}, {"id": "t107", "topic": "女性主義", "zh": "基進主義女性主義", "en": "radical feminism", "meaning": "關注父權在私領域的宰制及女性共同經驗。"}, {"id": "t108", "topic": "女性主義", "zh": "社會主義女性主義", "en": "socialist feminism", "meaning": "分析階級不平等、勞動市場性別歧視及照顧分工。"}, {"id": "t109", "topic": "女性主義", "zh": "文化女性主義", "en": "cultural feminism", "meaning": "肯定女性文化與特性，重視關懷倫理與關係。"}, {"id": "t110", "topic": "女性主義", "zh": "後現代女性主義", "en": "postmodern feminism", "meaning": "關注語言、文化、社會建構及多元性別認同。"}, {"id": "t111", "topic": "女性主義", "zh": "交叉歧視", "en": "intersectional discrimination", "meaning": "多種身分與權力關係交互造成的歧視經驗。"}, {"id": "t112", "topic": "女性主義", "zh": "性別", "en": "gender", "meaning": "透過社會文化建構並被規約的性別類別與角色。"}, {"id": "t113", "topic": "女性主義", "zh": "主體性", "en": "subjectivity", "meaning": "個人自身經驗、觀點及賦予意義的主體位置。"}, {"id": "t114", "topic": "女性主義", "zh": "對話", "en": "dialogue", "meaning": "透過平等溝通理解多元經驗並重新協商權力關係。"}, {"id": "t115", "topic": "女性主義", "zh": "平等夥伴關係", "en": "egalitarian relations", "meaning": "社工與案主間強調平等、共同參與的合作關係。"}, {"id": "t116", "topic": "增強權能與倡導", "zh": "增強權能", "en": "empowerment", "meaning": "增加個體自主權力、信心與行動能力，減少環境限制。"}, {"id": "t117", "topic": "增強權能與倡導", "zh": "無力感", "en": "disempowerment", "meaning": "由個人、社會及兩者互動歷程共同形成的無力狀態。"}, {"id": "t118", "topic": "增強權能與倡導", "zh": "權力敏感實務", "en": "power-sensitive practice", "meaning": "社工實務持續覺察權力如何影響案主與服務關係。"}, {"id": "t119", "topic": "增強權能與倡導", "zh": "社會正義", "en": "social justice", "meaning": "充權的重要目標，關注權力、資源及制度公平。"}, {"id": "t120", "topic": "增強權能與倡導", "zh": "生命故事", "en": "biography", "meaning": "從案主生命脈絡理解其現在掙扎與世界觀。"}, {"id": "t121", "topic": "增強權能與倡導", "zh": "政治性了解", "en": "political understanding", "meaning": "以社會正義角度探索現象的政治意涵。"}, {"id": "t122", "topic": "增強權能與倡導", "zh": "參與式實務", "en": "participatory practice", "meaning": "重視案主參與、控制、充權及個人資源。"}, {"id": "t123", "topic": "增強權能與倡導", "zh": "發聲", "en": "voice", "meaning": "案主能表達意見並影響服務及其提供方式。"}, {"id": "t124", "topic": "增強權能與倡導", "zh": "使能", "en": "enablement", "meaning": "協助案主採取行動或獲得能力；課件用以與更涉及權力轉移的充權區別。"}, {"id": "t125", "topic": "增強權能與倡導", "zh": "倡導", "en": "advocacy", "meaning": "代表無力群體利益，向有影響力者或結構施壓。"}, {"id": "t126", "topic": "增強權能與倡導", "zh": "自我倡導", "en": "self-advocacy", "meaning": "當事人為自身權利、需求及決策發聲。"}, {"id": "t127", "topic": "增強權能與倡導", "zh": "結構倡導", "en": "cause advocacy", "meaning": "倡導法令、政策或制度層面的改變。"}, {"id": "t128", "topic": "增強權能與倡導", "zh": "個人權利倡導", "en": "case advocacy", "meaning": "為個別案主爭取權利及服務。"}, {"id": "t129", "topic": "增強權能與倡導", "zh": "公民倡導", "en": "citizen advocacy", "meaning": "由志工或公民代表他人發聲及提供倡導。"}, {"id": "t130", "topic": "增強權能與倡導", "zh": "同儕倡導", "en": "peer advocacy", "meaning": "透過具有類似經驗的同儕或自助組織共同倡導。"}, {"id": "t131", "topic": "增強權能與倡導", "zh": "協商", "en": "negotiation", "meaning": "透過溝通協調不同立場，尋找可接受安排。"}, {"id": "t132", "topic": "增強權能與倡導", "zh": "說服", "en": "persuasion", "meaning": "運用理由與溝通促使有關人士接受某種主張。"}, {"id": "t133", "topic": "增強權能與倡導", "zh": "脈絡化", "en": "contextualization", "meaning": "從案主社會存在與生活脈絡理解其需要，而非只採社工假定。"}, {"id": "t134", "topic": "增強權能與倡導", "zh": "互惠關係", "en": "reciprocal relationships", "meaning": "社工與案主建立雙向、互相尊重與學習的關係。"}]};
+const $=id=>document.getElementById(id);const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const sample=(arr,n)=>shuffle(arr).slice(0,Math.min(n,arr.length));
+const state=load();function load(){try{return Object.assign({longRounds:0,longAnswered:0,termGrades:{},termSeen:{},matchCorrect:0,matchTotal:0,answers:{}},JSON.parse(localStorage.getItem('swLabProgress')||'{}'))}catch{return {longRounds:0,longAnswered:0,termGrades:{},termSeen:{},matchCorrect:0,matchTotal:0,answers:{}}}}
+function save(){localStorage.setItem('swLabProgress',JSON.stringify(state));$('attemptCount').textContent=state.longRounds+Object.keys(state.termGrades).length}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function topicName(id){return DB.topics.find(t=>t.id===id)?.name||id}
+function fillTopics(){['topicLong','topicTerms','topicMatch'].forEach(id=>{DB.topics.forEach((t,i)=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;$(id).append(o)})})}
+function topicFilter(arr,id){return $(id).value==='all'?arr:arr.filter(x=>x.topic===$(id).value)}
+function setTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='progress')renderProgress()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+// Long answer mode
+let longRound=[],longIndex=0,longSeen=new Set(),longDone=false;
+function pickLong(){let pool=topicFilter(DB.questions,'topicLong');const mode=$('modeLong').value;if(mode!=='mixed'){const keys={compare:/比較|差異|比較/,practice:/實務|介入|應用|策略|流程/,critique:/批判|評析|限制/,memory:/定義|發展|核心|整理/};const filtered=pool.filter(q=>keys[mode].test(q.title+' '+q.prompt));if(filtered.length)pool=filtered}pool=pool.filter(q=>!longSeen.has(q.id));return sample(pool,+$('countLong').value)}
+function beginLong(more=false){if(!more)longSeen=new Set();longRound=pickLong();longIndex=0;longDone=false;if(!longRound.length){toast('這個範圍的題目已抽完，開始新一輪可重置抽題紀錄。');return}longRound.forEach(q=>longSeen.add(q.id));$('longSession').classList.remove('hidden');renderLong();$('longPoolInfo').textContent=`目前可抽 ${topicFilter(DB.questions,'topicLong').length} 題；本輪 ${longRound.length} 題`}
+function renderLong(){const q=longRound[longIndex];if(!q)return;$('longCounter').textContent=`第 ${longIndex+1} / ${longRound.length} 題`;$('longTopicTag').textContent=topicName(q.topic);$('longProgress').style.width=((longIndex+1)/longRound.length*100)+'%';$('longTitle').textContent=q.title;$('longPrompt').textContent=q.prompt;$('longAnswer').value=state.answers[q.id]||'';$('keyBox').classList.add('hidden');$('keyList').innerHTML='';$('answerSaved').textContent='';$('nextLong').disabled=longIndex===longRound.length-1}
+$('startLong').onclick=()=>beginLong(false);$('moreLong').onclick=()=>beginLong(true);$('showKey').onclick=()=>{const q=longRound[longIndex];$('keyList').innerHTML=q.keyPoints.map(k=>`<li>${esc(k)}</li>`).join('');$('keyBox').classList.toggle('hidden')};$('saveAnswer').onclick=()=>{const q=longRound[longIndex];state.answers[q.id]=$('longAnswer').value;save();$('answerSaved').textContent='已儲存此題答案';toast('答案已儲存')};$('nextLong').onclick=()=>{const q=longRound[longIndex];state.answers[q.id]=$('longAnswer').value;if(longIndex<longRound.length-1){longIndex++;renderLong()}};$('finishLong').onclick=()=>{const q=longRound[longIndex];state.answers[q.id]=$('longAnswer').value;state.longRounds++;state.longAnswered+=longRound.length;save();longDone=true;$('longSession').classList.add('hidden');toast(`本輪 ${longRound.length} 題已記錄！`)};
+// Vocab cards
+let termRound=[],termIndex=0,currentTerm=null,termDirectionNow='';
+function beginTerms(){let pool=topicFilter(DB.terms,'topicTerms');let mode=$('termPool').value;if(mode==='weak')pool=pool.filter(t=>['unknown','unsure'].includes(state.termGrades[t.id]));if(mode==='new')pool=pool.filter(t=>!state.termSeen[t.id]);if(!pool.length){toast('這個範圍暫時沒有符合條件的詞彙');return}termRound=shuffle(pool);termIndex=0;$('termSession').classList.remove('hidden');renderTerm()}
+function renderTerm(){currentTerm=termRound[termIndex];if(!currentTerm)return;const pref=$('termDirection').value;termDirectionNow=pref==='both'?(Math.random()<.5?'zh-en':'en-zh'):pref;$('termCounter').textContent=`第 ${termIndex+1} / ${termRound.length} 張`;$('termTopicTag').textContent=topicName(currentTerm.topic);$('termProgress').style.width=((termIndex+1)/termRound.length*100)+'%';$('termQuestion').innerHTML=termDirectionNow==='zh-en'?`<div><small>請回想英文詞彙</small><strong>${esc(currentTerm.zh)}</strong></div>`:`<div><small>請用中文解釋這個詞</small><strong>${esc(currentTerm.en)}</strong></div>`;$('termRecall').value='';$('termReveal').classList.add('hidden');$('termGrade').classList.add('hidden');$('termSaved').textContent=`目前熟悉度：${gradeLabel(state.termGrades[currentTerm.id])}`}
+function gradeLabel(g){return ({known:'熟悉',unsure:'不穩',unknown:'不記得'})[g]||'尚未評級'}
+$('startTerms').onclick=beginTerms;$('revealTerm').onclick=()=>{$('termReveal').innerHTML=termDirectionNow==='zh-en'?`<b>${esc(currentTerm.en)}</b><p>${esc(currentTerm.meaning)}</p>`:`<b>${esc(currentTerm.zh)}</b><p>${esc(currentTerm.meaning)}</p>`;$('termReveal').classList.remove('hidden');$('termGrade').classList.remove('hidden');state.termSeen[currentTerm.id]=true;save()};$('skipTerm').onclick=()=>nextTerm(false);$('nextTerm').onclick=()=>nextTerm(false);
+function nextTerm(graded){termIndex++;if(termIndex>=termRound.length){$('termSession').classList.add('hidden');toast('本輪詞彙卡完成！');renderProgress();return}renderTerm()}
+document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{state.termGrades[currentTerm.id]=b.dataset.grade;state.termSeen[currentTerm.id]=true;save();$('termSaved').textContent='已記錄：'+gradeLabel(b.dataset.grade);toast('熟悉度已記錄');setTimeout(()=>nextTerm(true),400)});
+// Matching
+let matchPairs=[],leftSel=null,matched=new Set(),rightChoice={};
+function beginMatch(){let pool=topicFilter(DB.terms,'topicMatch');matchPairs=sample(pool,+$('matchCount').value);if(matchPairs.length<2){toast('詞彙不足');return}leftSel=null;matched=new Set();rightChoice={};$('matchSession').classList.remove('hidden');renderMatch()}
+function renderMatch(){const reverse=$('matchDirection').value==='meaning-term';$('matchCounter').textContent=`已配對 ${matched.size} / ${matchPairs.length}`;$('matchProgress').style.width=(matched.size/matchPairs.length*100)+'%';$('matchLeftTitle').textContent=reverse?'意思':'詞彙';$('matchRightTitle').textContent=reverse?'詞彙':'意思';const left=shuffle(matchPairs);const distract=sample(DB.terms.filter(t=>!matchPairs.some(p=>p.id===t.id)),Math.max(4,matchPairs.length));const right=shuffle([...matchPairs,...distract]).slice(0,matchPairs.length+Math.min(4,distract.length));const lHTML=left.map(t=>{const text=reverse?t.meaning:`${t.zh} · ${t.en}`;return `<button class="matchitem ${matched.has(t.id)?'matched':''} ${leftSel===t.id?'selected':''}" data-left="${t.id}" ${matched.has(t.id)?'disabled':''}>${esc(text)}</button>`}).join('');const rHTML=right.map(t=>{const text=reverse?`${t.zh} · ${t.en}`:t.meaning;const isMatched=matched.has(t.id);return `<button class="matchitem ${isMatched?'matched':''}" data-right="${t.id}" ${isMatched?'disabled':''}>${esc(text)}</button>`}).join('');$('matchLeft').innerHTML=lHTML;$('matchRight').innerHTML=rHTML;document.querySelectorAll('[data-left]').forEach(b=>b.onclick=()=>{leftSel=b.dataset.left;renderMatch()});document.querySelectorAll('[data-right]').forEach(b=>b.onclick=()=>chooseRight(b.dataset.right));$('matchFeedback').textContent=leftSel?'已選擇左側項目，請選右側對應內容':'先選左側一個詞或定義';$('newMatch').disabled=matched.size!==matchPairs.length}
+function chooseRight(id){if(!leftSel){$('matchFeedback').textContent='先選左側項目';return}const ok=leftSel===id;if(ok){matched.add(id);state.matchCorrect++;$('matchFeedback').textContent='✓ 正確配對！';toast('配對成功')}else{$('matchFeedback').textContent='再想一想：這個定義屬於另一個概念。';toast('這組不吻合，再試一次');state.matchTotal++;save();return}state.matchTotal++;leftSel=null;save();renderMatch();if(matched.size===matchPairs.length){$('matchFeedback').textContent='全數完成！這輪全部配對正確。';toast('本輪完成，做得好！')}}
+$('startMatch').onclick=beginMatch;$('newMatch').onclick=beginMatch;
+// Progress
+function renderProgress(){const n=Object.keys(state.termGrades).length;const g=state.termGrades;const known=Object.values(g).filter(x=>x==='known').length,unsure=Object.values(g).filter(x=>x==='unsure').length,unknown=Object.values(g).filter(x=>x==='unknown').length;$('pLong').textContent=state.longRounds;$('pTerms').textContent=n;$('pMatch').textContent=state.matchTotal?Math.round(state.matchCorrect/state.matchTotal*100)+'%':'—';$('gradeStats').innerHTML=[['熟悉',known],['不穩',unsure],['不記得',unknown]].map(([a,b])=>`<div class="result"><strong>${b}</strong><span>${a}</span></div>`).join('');const weak=DB.terms.filter(t=>['unknown','unsure'].includes(g[t.id])).sort((a,b)=>({unknown:0,unsure:1}[g[a.id]]-{unknown:0,unsure:1}[g[b.id]]));$('weakList').innerHTML=weak.length?weak.slice(0,12).map(t=>`<div class="libitem"><div><b>${esc(t.zh)} · ${esc(t.en)}</b><small>${esc(topicName(t.topic))}</small></div><span class="pill">${gradeLabel(g[t.id])}</span></div>`).join(''):'<div class="tiny">暫時沒有被標記為不熟的詞彙。開始詞彙測驗後，這裡會整理需要加強的內容。</div>'}
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='社工理論練習紀錄.json';a.click();URL.revokeObjectURL(a.href)};$('resetData').onclick=()=>{if(confirm('確定清除所有長題答案、詞彙評級及配對紀錄？此動作無法復原。')){localStorage.removeItem('swLabProgress');location.reload()}};
+// Topic library and helpers
+function renderLibrary(){$('topicLibrary').innerHTML=DB.topics.filter(t=>t.id!=='all').map(t=>{const nq=DB.questions.filter(q=>q.topic===t.id).length;const nt=DB.terms.filter(x=>x.topic===t.id).length;return `<div class="libitem"><div><b>${esc(t.name)}</b><small>${nq} 道長題 · ${nt} 個詞彙</small></div><span class="pill">已加入</span></div>`}).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fillTopics();renderLibrary();$('qCount').textContent=DB.questions.length;$('tCount').textContent=DB.terms.length;save();$('longPoolInfo').textContent=`題庫共 ${DB.questions.length} 道申論長題`;$('termPoolInfo').textContent=`共 ${DB.terms.length} 個詞彙`;
+</script></body></html>
