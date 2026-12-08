@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071d2b">
+<meta name="description" content="Furina: Behind the Curtain — an interactive fantasy storytelling project inspired by Fontaine and Furina from Genshin Impact.">
+<title>Furina: Behind the Curtain — Project Showcase</title>
+<style>
+:root{
+  --ink:#102b3a;--deep:#071d2b;--deep2:#0d3446;--blue:#286b80;--aqua:#8bcbd1;
+  --ice:#e8f1ee;--paper:#f5f0e5;--paper2:#ece5d7;--gold:#c9a96b;--gold2:#e1c98e;
+  --muted:#6d7a78;--line:rgba(16,43,58,.15);--serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--gold2);color:var(--deep)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(7,29,43,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,201,142,.2);color:var(--ice)}
+.nav-wrap{max-width:1240px;margin:auto;padding:0 26px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:italic 20px var(--serif)}
+.brand-name{font:italic 16px var(--serif);letter-spacing:.04em}
+.brand-sub{font-size:9px;letter-spacing:.2em;color:#9eb9bd;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c1d4d2}
+.nav-links a{padding:9px 0;transition:color .2s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{border:1px solid rgba(225,201,142,.7);padding:10px 14px!important;color:var(--gold2)!important}
+.menu-btn{display:none;background:none;border:1px solid rgba(225,201,142,.5);color:var(--gold2);padding:8px 11px}
+.hero{min-height:670px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 44%,rgba(62,139,158,.45),transparent 34%),linear-gradient(118deg,#061825 0%,#0c3448 56%,#123e50 100%);color:var(--ice);display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.025) 79px 80px);opacity:.6}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,17,26,.48),transparent 76%),linear-gradient(0deg,rgba(3,17,25,.48),transparent 45%)}
+.hero-inner{width:min(1240px,100%);margin:auto;padding:92px 28px 116px;position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hero h1{font:normal clamp(54px,7.4vw,102px)/.92 var(--serif);letter-spacing:-.045em;margin:25px 0 16px;max-width:760px}
+.hero h1 em{display:block;color:var(--aqua);font-weight:normal}
+.hero-tag{font:italic clamp(18px,2vw,25px) var(--serif);color:#e5d7b5;margin:22px 0}
+.hero-copy{max-width:570px;color:#c2d7d8;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border:1px solid var(--gold);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;transition:.25s}
+.btn-primary{background:var(--gold2);color:var(--deep)}
+.btn-primary:hover{background:#f2e4bc;transform:translateY(-2px)}
+.btn-outline{color:var(--gold2);background:transparent}
+.btn-outline:hover{background:rgba(225,201,142,.12)}
+.hero-art{min-height:420px;position:relative;display:grid;place-items:center}
+.stage-arch{width:min(390px,90%);aspect-ratio:.82;border:1px solid rgba(225,201,142,.7);border-radius:190px 190px 8px 8px;position:relative;padding:17px;box-shadow:0 0 0 10px rgba(225,201,142,.04),0 35px 90px rgba(0,0,0,.25)}
+.stage-inner{height:100%;border-radius:180px 180px 4px 4px;background:radial-gradient(ellipse at 50% 32%,rgba(169,224,226,.64),transparent 33%),linear-gradient(180deg,#397e8e 0%,#16485a 58%,#09293a 100%);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center}
+.stage-inner:before,.stage-inner:after{content:"";position:absolute;top:0;bottom:0;width:24%;background:linear-gradient(90deg,#541f39,#8d3c50 42%,#391c34);box-shadow:inset -12px 0 18px rgba(0,0,0,.24)}
+.stage-inner:before{left:0;clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
+.stage-inner:after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
+.stage-moon{position:absolute;width:128px;height:128px;top:16%;border-radius:50%;background:radial-gradient(circle at 38% 35%,#e8f4e7,#a4d8d7 52%,rgba(120,189,196,.1) 72%);box-shadow:0 0 55px rgba(166,226,228,.42)}
+.stage-water{position:absolute;bottom:0;left:0;right:0;height:24%;background:repeating-linear-gradient(0deg,rgba(151,218,218,.2) 0 1px,transparent 2px 13px);transform:skewY(-5deg)}
+.stage-caption{position:absolute;bottom:33px;z-index:3;text-align:center;color:#f3e7cc;font:italic 23px var(--serif);letter-spacing:.04em;text-shadow:0 2px 18px #03131c}
+.stage-caption small{display:block;font:9px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#e0cf9d;margin-top:9px}
+.hero-orbit{position:absolute;border:1px solid rgba(225,201,142,.23);border-radius:50%;width:490px;height:490px}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(225,201,142,.17);border-radius:50%;inset:32px}
+.hero-orbit:after{inset:72px}
+.hero-note{position:absolute;right:-7px;bottom:34px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.3em;color:#afc9c8;text-transform:uppercase}
+.hero-foot{position:absolute;z-index:3;bottom:0;left:0;right:0;border-top:1px solid rgba(225,201,142,.18);display:flex;justify-content:space-between;gap:20px;padding:17px max(28px,calc((100% - 1184px)/2));color:#a6c0c1;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+section{padding:100px 26px}
+.container{max-width:1160px;margin:auto}
+.section-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9a7b45;font-weight:700}
+.section-title{font:normal clamp(38px,5vw,60px)/1.05 var(--serif);letter-spacing:-.035em;margin:13px 0 18px;color:var(--deep)}
+.section-lead{font-size:15px;line-height:1.9;color:#5d6b6a;max-width:720px}
+.overview{background:var(--paper)}
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:start}
+.overview-copy p{max-width:700px;font-size:15px;line-height:2;color:#506260}
+.project-facts{border-top:1px solid var(--line);margin-top:30px}
+.fact-row{display:grid;grid-template-columns:145px 1fr;padding:14px 0;border-bottom:1px solid var(--line);gap:20px;font-size:12px}
+.fact-row span:first-child{color:#8d774e;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700}
+.fact-row strong{font-weight:600;color:var(--deep)}
+.pullquote{padding:34px;background:var(--deep);color:var(--ice);position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.pullquote:before{content:"“";font:110px/.7 var(--serif);color:var(--gold);opacity:.85}
+.pullquote p{font:italic 27px/1.3 var(--serif);margin:18px 0}
+.pullquote small{font-size:9px;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.world{background:#e9e3d6;position:relative;overflow:hidden}
+.world:after{content:"FONTAINE";position:absolute;right:-20px;bottom:-80px;font:italic clamp(90px,18vw,220px) var(--serif);color:rgba(16,43,58,.035);pointer-events:none}
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;position:relative;z-index:1}
+.world-card{background:rgba(255,255,255,.5);border:1px solid rgba(16,43,58,.11);padding:24px;min-height:190px}
+.world-icon{font:30px var(--serif);color:#9c7a42}
+.world-card h3{font:italic 21px var(--serif);margin:17px 0 8px}
+.world-card p{font-size:12px;line-height:1.8;color:#65716f;margin:0}
+.character{background:var(--deep);color:var(--ice)}
+.character .section-title{color:var(--ice)}
+.character .section-lead{color:#adc4c6}
+.dual-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:42px}
+.identity-card{border:1px solid rgba(225,201,142,.25);padding:30px;min-height:330px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(51,112,127,.35),rgba(12,43,58,.85))}
+.identity-card.private{background:linear-gradient(145deg,rgba(14,33,49,.96),rgba(6,19,31,.98))}
+.identity-card:after{content:attr(data-mark);position:absolute;right:18px;bottom:-35px;font:150px var(--serif);color:rgba(225,201,142,.07)}
+.identity-top{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.identity-card h3{font:normal 36px var(--serif);margin:24px 0 12px;color:#f1e8d3}
+.identity-card p{font-size:13px;line-height:1.9;color:#b9cdcd;max-width:440px}
+.identity-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.identity-tags span{font-size:9px;letter-spacing:.08em;border:1px solid rgba(225,201,142,.33);padding:7px 9px;color:#e0d3b4}
+.identity-toggle{display:flex;gap:8px;margin-top:28px}
+.identity-toggle button{background:transparent;border:1px solid rgba(225,201,142,.4);color:#c7d8d6;padding:10px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.identity-toggle button[aria-pressed="true"]{background:var(--gold2);border-color:var(--gold2);color:var(--deep)}
+.identity-detail{margin-top:18px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(255,255,255,.045);font:italic 17px/1.6 var(--serif);color:#e9e1cc;min-height:84px}
+.themes{background:#f7f3e9}
+.theme-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
+.theme-questions{border-top:1px solid var(--line)}
+.theme-question{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:16px;font:italic 19px/1.45 var(--serif)}
+.theme-question b{font:10px var(--sans);color:#a28651;padding-top:5px}
+.acts{background:#0b2d3e;color:var(--ice);position:relative;overflow:hidden}
+.acts .section-title{color:var(--ice)}
+.acts .section-lead{color:#b7cbca}
+.acts:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.1);border-radius:50%;right:-210px;top:130px;box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
+.act-list{margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;z-index:1}
+.act-card{border-top:1px solid rgba(225,201,142,.5);padding:22px 16px 20px;background:linear-gradient(180deg,rgba(255,255,255,.055),transparent);min-height:300px}
+.act-num{font:italic 34px var(--serif);color:var(--gold2)}
+.act-card h3{font:italic 22px var(--serif);margin:13px 0 12px;color:#f1e9d7}
+.act-card p{font-size:11px;line-height:1.8;color:#b2c7c7}
+.act-card small{display:block;margin-top:18px;color:var(--gold2);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.scenarios{background:#e9e3d6}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.scenario{background:#f8f5ed;border:1px solid rgba(16,43,58,.13);padding:27px;min-height:290px}
+.scenario-number{font:italic 13px var(--serif);color:#9a7a43}
+.scenario h3{font:italic 25px var(--serif);margin:17px 0 12px}
+.scenario p{font-size:12px;line-height:1.85;color:#687573}
+.scenario .dilemma{border-top:1px solid var(--line);margin-top:21px;padding-top:15px;font:italic 15px/1.5 var(--serif);color:#234655}
+.visual-journey{background:#f7f3e9}
+.visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.visual-card{min-height:250px;padding:28px;position:relative;overflow:hidden}
+.visual-card:nth-child(1){background:linear-gradient(145deg,#d5e8e6,#8fb9c1);color:#173b4a}
+.visual-card:nth-child(2){background:linear-gradient(145deg,#172839,#071621);color:#e0e8e3}
+.visual-card:nth-child(3){background:linear-gradient(145deg,#dce8df,#f3f0e4);color:#274b4e}
+.visual-index{font:italic 42px var(--serif);opacity:.55}
+.visual-card h3{font:italic 26px var(--serif);margin:38px 0 8px}
+.visual-card p{font-size:12px;line-height:1.8;max-width:270px;opacity:.8}
+.feature-band{background:var(--deep);color:var(--ice)}
+.feature-band .section-title{color:var(--ice)}
+.feature-band .section-lead{color:#afc6c6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(225,201,142,.25);border-left:1px solid rgba(225,201,142,.25)}
+.feature{padding:24px;border-right:1px solid rgba(225,201,142,.25);border-bottom:1px solid rgba(225,201,142,.25);min-height:178px}
+.feature .n{font:italic 27px var(--serif);color:var(--gold2)}
+.feature h3{font:italic 20px var(--serif);margin:13px 0 7px}
+.feature p{font-size:11px;line-height:1.8;color:#adc2c1;margin:0}
+.quiz-note{font-size:11px;color:#d1c5a8;margin-top:28px;border-left:2px solid var(--gold);padding:12px 16px;background:rgba(255,255,255,.04)}
+.development{background:var(--paper)}
+.dev-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:42px}
+.dev-step{padding-top:18px;border-top:2px solid var(--gold);min-height:170px}
+.dev-step span{font:italic 27px var(--serif);color:#9e7d45}
+.dev-step h3{font:italic 18px var(--serif);margin:12px 0 8px}
+.dev-step p{font-size:11px;line-height:1.8;color:#6c7975}
+.priority-box{margin-top:38px;background:#eee7d9;padding:27px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.priority-box h3{font:italic 22px var(--serif);margin:0 0 10px}
+.priority-box p{font-size:12px;line-height:1.8;color:#66736f;margin:0}
+.final{background:radial-gradient(ellipse at 50% 0%,#1a4c5d,#071d2b 70%);color:var(--ice);text-align:center;padding:115px 26px 90px;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.15);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
+.final .container{position:relative;z-index:1}
+.final h2{font:normal clamp(42px,7vw,78px)/1.05 var(--serif);max-width:900px;margin:20px auto}
+.final p{max-width:640px;margin:20px auto 30px;color:#b8cccc;font-size:14px;line-height:1.9}
+.final-question{font:italic clamp(21px,3vw,30px) var(--serif);color:var(--gold2);margin-top:32px}
+.companion{background:#e9e3d6;padding:35px 26px}
+.companion-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.companion p{color:#66736f;font-size:12px;margin:5px 0 0}
+.companion h3{font:italic 23px var(--serif);margin:0}
+.companion a{white-space:nowrap}
+footer{background:#061722;color:#8fa9ab;padding:28px 26px}
+.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10px;letter-spacing:.08em}
+.footer-title{font:italic 16px var(--serif);color:#e1d3b2}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:920px){
+ .nav-links{gap:12px;font-size:9px}.hero-inner{grid-template-columns:1fr .8fr}.stage-arch{width:300px}.act-list{grid-template-columns:repeat(3,1fr)}.act-card{min-height:240px}
+}
+@media(max-width:700px){
+ .nav-wrap{min-height:66px;padding:0 18px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#071d2b;padding:16px 22px 22px;flex-direction:column;align-items:stretch;gap:3px;border-bottom:1px solid rgba(225,201,142,.2)}.nav-links.open{display:flex}.nav-links a{padding:11px 4px}
+ .hero{min-height:auto}.hero-inner{grid-template-columns:1fr;padding:76px 22px 92px;gap:12px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-art{min-height:330px;margin-top:8px}.stage-arch{width:250px}.hero-orbit{width:330px;height:330px}.hero-note{right:8px}.hero-foot{padding:13px 20px;font-size:8px}
+ section{padding:72px 21px}.overview-grid,.theme-layout{grid-template-columns:1fr;gap:35px}.pullquote{min-height:250px}.world-grid,.scenario-grid,.visual-grid{grid-template-columns:1fr}.world-card{min-height:150px}.dual-cards{grid-template-columns:1fr}.identity-card{min-height:280px}.act-list{grid-template-columns:1fr 1fr}.act-card{min-height:230px}.features{grid-template-columns:1fr 1fr}.feature{min-height:160px;padding:18px}.dev-steps{grid-template-columns:1fr 1fr;gap:22px}.priority-box{grid-template-columns:1fr;gap:20px}.companion-inner{align-items:flex-start;flex-direction:column}.companion a{white-space:normal}.final{padding:88px 21px 76px}
+}
+@media(max-width:420px){.act-list{grid-template-columns:1fr}.act-card{min-height:0}.features{grid-template-columns:1fr}.fact-row{grid-template-columns:105px 1fr}.hero-foot span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="nav-wrap">
+  <a class="brand" href="#top" aria-label="Furina: Behind the Curtain home">
+   <span class="brand-mark">F</span><span><span class="brand-name">Furina: Behind the Curtain</span><span class="brand-sub">A Vibe Coding Gallery Project</span></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle navigation">MENU</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#overview">Project</a><a href="#fontaine">Fontaine</a><a href="#furina">Furina</a><a href="#theme">Themes</a><a href="#acts">Five Acts</a><a href="#features">Features</a><a class="nav-cta" href="#experience">The Experience</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">Vibe Coding Gallery · Midterm Project</div>
+   <h1>FURINA:<em>BEHIND THE<br>CURTAIN</em></h1>
+   <div class="hero-tag">Every Performance Has a Secret.</div>
+   <p class="hero-copy">A project introduction to an interactive fantasy storytelling experience inspired by Fontaine and Furina from <em>Genshin Impact</em>. Step beyond the spectacle and explore the story's questions of identity, responsibility, loneliness, sacrifice and freedom.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#overview">Discover the Project <span>↓</span></a>
+    <a class="btn btn-outline" href="#acts">Explore the Five Acts</a>
+   </div>
+  </div>
+  <div class="hero-art" aria-label="Theatre-inspired illustration made with CSS">
+   <div class="hero-orbit"></div><div class="stage-arch"><div class="stage-inner"><div class="stage-moon"></div><div class="stage-water"></div><div class="stage-caption">The curtain is waiting<small>Fontaine · The Stage</small></div></div></div>
+   <div class="hero-note">A story about the person behind the performance</div>
+  </div>
+ </div>
+ <div class="hero-foot"><span>Genshin Impact · Fontaine · Furina de Fontaine</span><span>Project Overview · 01 / 05</span></div>
+</section>
+
+<section class="overview" id="overview">
+ <div class="container overview-grid">
+  <div class="reveal">
+   <div class="section-kicker">01 · Project Overview</div>
+   <h2 class="section-title">More than a character introduction.</h2>
+   <p class="section-lead">The project is designed to transform a character's story into an experience visitors can explore, question and reflect on.</p>
+   <div class="overview-copy">
+    <p>Rather than creating a conventional fan website that simply presents the game's story, characters and background information, <strong>Furina: Behind the Curtain</strong> reinterprets Furina's journey through theatrical storytelling, character exploration, decision-making scenarios, a reveal sequence and a personality quiz.</p>
+    <p>Visitors begin in a glamorous world of performance and public attention. As they move through the experience, the atmosphere shifts toward a more personal and emotional space — revealing the contrast between the identity shown to the world and the person hidden behind it.</p>
+   </div>
+   <div class="project-facts">
+    <div class="fact-row"><span>Project format</span><strong>Interactive fantasy storytelling website</strong></div>
+    <div class="fact-row"><span>Fantasy setting</span><strong>Genshin Impact · Fontaine</strong></div>
+    <div class="fact-row"><span>Featured character</span><strong>Furina de Fontaine</strong></div>
+    <div class="fact-row"><span>Development</span><strong>AI-assisted Vibe Coding</strong></div>
+    <div class="fact-row"><span>Central theme</span><strong>Public identity and personal identity</strong></div>
+   </div>
+  </div>
+  <aside class="pullquote reveal"><div><p>“The world may see the character you play. But who are you when the curtain falls?”</p></div><small>The central question of the project</small></aside>
+ </div>
+</section>
+
+<section class="world" id="fontaine">
+ <div class="container reveal">
+  <div class="section-kicker">02 · The Fantasy Setting</div>
+  <h2 class="section-title">Why Fontaine?</h2>
+  <p class="section-lead">Fontaine's theatrical and judicial identity offers a natural setting for a story about performance, public judgement and the truth behind appearances.</p>
+  <div class="world-grid">
+   <article class="world-card"><div class="world-icon">✦</div><h3>Theatre & Opera</h3><p>Performance, spectacle and an audience create the visual and narrative language of the project.</p></article>
+   <article class="world-card"><div class="world-icon">⚖</div><h3>Justice & Institutions</h3><p>Public judgement and legal institutions connect the setting to questions of truth, responsibility and expectation.</p></article>
+   <article class="world-card"><div class="world-icon">◇</div><h3>French-inspired Culture</h3><p>Elegant architecture and cultural references shape the project's theatrical visual identity.</p></article>
+   <article class="world-card"><div class="world-icon">≈</div><h3>Water & Exploration</h3><p>Water imagery and underwater exploration offer a distinctive atmosphere for the fantasy setting.</p></article>
+   <article class="world-card"><div class="world-icon">⌁</div><h3>Technology & Innovation</h3><p>Fontaine's technological character adds another layer to its identity as a fantasy nation.</p></article>
+   <article class="world-card"><div class="world-icon">✧</div><h3>Social Conflict</h3><p>Dramatic and political tensions make Fontaine a compelling backdrop for stories about people and society.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="character" id="furina">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">03 · The Featured Character</div>
+   <h2 class="section-title">Two sides of Furina.</h2>
+   <p class="section-lead">The character is introduced not through a conventional biography, but through the tension between her public image and her hidden emotional reality.</p>
+  </div>
+  <div class="dual-cards reveal">
+   <article class="identity-card" data-mark="I">
+    <div class="identity-top">The public identity</div><h3>The Performer</h3>
+    <p>Confident, charismatic and theatrical. She appears comfortable at the centre of attention, where every gesture becomes part of the performance.</p>
+    <div class="identity-tags"><span>Confidence</span><span>Charisma</span><span>Fame</span><span>Public attention</span></div>
+   </article>
+   <article class="identity-card private" data-mark="II">
+    <div class="identity-top">The private reality</div><h3>The Person</h3>
+    <p>Behind the public image is a more complicated emotional reality: vulnerability, fear, loneliness, exhaustion and the desire to live freely.</p>
+    <div class="identity-tags"><span>Vulnerability</span><span>Loneliness</span><span>Fear</span><span>Freedom</span></div>
+   </article>
+  </div>
+  <div class="identity-toggle reveal" role="group" aria-label="Explore the two sides of Furina">
+   <button type="button" class="identity-tab" data-side="public" aria-pressed="true">The audience sees</button>
+   <button type="button" class="identity-tab" data-side="private" aria-pressed="false">Behind the performance</button>
+  </div>
+  <div class="identity-detail reveal" id="identityDetail" aria-live="polite">The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.</div>
+ </div>
+</section>
+
+<section class="themes" id="theme">
+ <div class="container theme-layout">
+  <div class="reveal">
+   <div class="section-kicker">04 · The Main Theme</div>
+   <h2 class="section-title">Who are we behind the mask?</h2>
+   <p class="section-lead">The story uses Furina's experience to explore how people can be shaped by the roles they occupy and the expectations placed upon them.</p>
+   <p class="section-lead">A person may appear confident in public while feeling uncertain in private. Responsibility can give life meaning, but it can also become a burden when personal freedom disappears.</p>
+  </div>
+  <div class="theme-questions reveal">
+   <div class="theme-question"><b>01</b><span>Is the person we show to others the same as the person we truly are?</span></div>
+   <div class="theme-question"><b>02</b><span>What happens when society expects us to become someone we are not?</span></div>
+   <div class="theme-question"><b>03</b><span>How much responsibility should someone carry for other people?</span></div>
+   <div class="theme-question"><b>04</b><span>Can someone sacrifice their own identity for a greater purpose?</span></div>
+   <div class="theme-question"><b>05</b><span>Who are we when nobody is watching?</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="acts" id="acts">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">05 · The Visitor's Journey</div>
+   <h2 class="section-title">A story told in five acts.</h2>
+   <p class="section-lead">The experience gradually moves from a bright public spectacle toward a quieter, more reflective understanding of identity.</p>
+  </div>
+  <div class="act-list">
+   <article class="act-card reveal"><div class="act-num">I</div><h3>The Stage</h3><p>Enter Fontaine and discover its theatrical world of performance, justice and public attention.</p><small>Introduction · Atmosphere</small></article>
+   <article class="act-card reveal"><div class="act-num">II</div><h3>The Role</h3><p>Explore the contrast between Furina's public persona and the private person behind it.</p><small>Character cards · Identity</small></article>
+   <article class="act-card reveal"><div class="act-num">III</div><h3>The Trial</h3><p>Face difficult situations involving responsibility, expectations, honesty and freedom.</p><small>Three decision scenarios</small></article>
+   <article class="act-card reveal"><div class="act-num">IV</div><h3>Behind the Mask</h3><p>Uncover the meaning behind the performance as the visual atmosphere changes.</p><small>Reveal · Emotional centre</small></article>
+   <article class="act-card reveal"><div class="act-num">V</div><h3>Who Are You?</h3><p>Complete a personality quiz and reflect on the roles you play in your own life.</p><small>Six questions · Final reflection</small></article>
+  </div>
+ </div>
+</section>
+
+<section class="scenarios" id="experience">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">06 · Decision-Making Scenarios</div>
+   <h2 class="section-title">Choices without easy answers.</h2>
+   <p class="section-lead">The three scenarios are original interpretations inspired by the themes of Furina's story. Each presents a situation, three possible choices, an outcome and a short reflection.</p>
+  </div>
+  <div class="scenario-grid">
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 01</div><h3>The Public Performance</h3><p>You are expected to reassure an entire nation, but privately you are uncertain and afraid of what may happen.</p><div class="dilemma">Maintain the performance, reveal the truth, or step away to deal with the problem privately?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 02</div><h3>The Lonely Stage</h3><p>People admire you and depend on you, but years of responsibility have left little room to live according to your own wishes.</p><div class="dilemma">Continue the responsibility, seek someone you trust, or choose your own life?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 03</div><h3>The Final Decision</h3><p>The performance is ending. The familiar public identity can be protected, or the truth can be revealed and a different life begun.</p><div class="dilemma">Protect the image, reveal everything, or start again?</div></article>
+  </div>
+ </div>
+</section>
+
+<section class="visual-journey">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">07 · Visual Direction</div>
+   <h2 class="section-title">The atmosphere changes with the story.</h2>
+   <p class="section-lead">Colour, lighting and visual space are intended to mirror the journey from public performance to hidden truth and finally to freedom.</p>
+  </div>
+  <div class="visual-grid">
+   <article class="visual-card reveal"><div class="visual-index">01</div><h3>The Public Image</h3><p>Bright blue, white and pale gold. Elegant, luxurious, confident and theatrical.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">02</div><h3>The Hidden Truth</h3><p>Dark blue, black, subtle water imagery, quiet space and dramatic shadows.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">03</div><h3>The Possibility of Freedom</h3><p>Calmer colours, softer light and a more spacious, peaceful and reflective mood.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="feature-band" id="features">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">08 · Website Features</div>
+   <h2 class="section-title">The experience is built around interaction.</h2>
+   <p class="section-lead">The proposal prioritises a small number of meaningful features that help visitors follow the story and take part in it.</p>
+  </div>
+  <div class="features">
+   <article class="feature reveal"><div class="n">01</div><h3>Interactive Story Navigation</h3><p>Move through the five acts with a clear sense of progress and direction.</p></article>
+   <article class="feature reveal"><div class="n">02</div><h3>Character Identity Cards</h3><p>Explore Furina's public identity and private emotional reality.</p></article>
+   <article class="feature reveal"><div class="n">03</div><h3>Decision Scenarios</h3><p>Choose between difficult responses and read their outcomes and reflections.</p></article>
+   <article class="feature reveal"><div class="n">04</div><h3>The Reveal Interaction</h3><p>Shift from a glamorous public image into a quieter space behind the curtain.</p></article>
+   <article class="feature reveal"><div class="n">05</div><h3>Personality Quiz</h3><p>Answer six questions and discover one of four character archetypes.</p></article>
+   <article class="feature reveal"><div class="n">06</div><h3>Final Reflection & Restart</h3><p>Connect the story's questions to personal identity, then replay the experience.</p></article>
+  </div>
+  <div class="quiz-note reveal">The personality quiz is designed for entertainment and reflection. It is not a psychological assessment.</div>
+ </div>
+</section>
+
+<section class="development">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">09 · Development Approach</div>
+   <h2 class="section-title">Built in stages, tested as it grows.</h2>
+   <p class="section-lead">The Vibe Coding plan develops the foundation first, then adds narrative, interactions and visual polish. Functionality comes before decoration.</p>
+  </div>
+  <div class="dev-steps">
+   <article class="dev-step reveal"><span>01</span><h3>Website Foundation</h3><p>Homepage, navigation, responsive layout, typography and colour system.</p></article>
+   <article class="dev-step reveal"><span>02</span><h3>Narrative Development</h3><p>Build the five acts and ensure that the story flows logically.</p></article>
+   <article class="dev-step reveal"><span>03</span><h3>Interactive Features</h3><p>Character cards, scenarios, reveal, quiz, scoring and results.</p></article>
+   <article class="dev-step reveal"><span>04</span><h3>Visual Enhancement</h3><p>Transitions, water effects, particles, animation and optional sound.</p></article>
+   <article class="dev-step reveal"><span>05</span><h3>Testing</h3><p>Check buttons, outcomes, quiz scoring, navigation, readability and mobile layouts.</p></article>
+  </div>
+  <div class="priority-box reveal">
+   <div><h3>First: complete the essentials</h3><p>The proposal prioritises the homepage, story navigation, character introduction, decision scenarios, reveal interaction, quiz, results, restart and responsive design.</p></div>
+   <div><h3>Then: add optional depth</h3><p>Music, water effects, a Fontaine map, Easter eggs, extra characters, multiple endings and advanced animations are considered only after the core experience works.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="container reveal">
+  <div class="section-kicker">The Final Creative Direction</div>
+  <h2>The show is over.<br>What comes next?</h2>
+  <p>Visitors enter Fontaine as an audience member, explore a public identity, make decisions under pressure, uncover hidden truths and consider their own character. The experience begins with the glamour of theatre, reveals the person behind the performance, and ends with a question about identity and freedom.</p>
+  <div class="final-question">“Who are you, when nobody is watching?”</div>
+  <div style="margin-top:34px"><a class="btn btn-primary" href="#top">Return to the beginning ↑</a></div>
+ </div>
+</section>
+
+<div class="companion">
+ <div class="companion-inner">
+  <div><h3>A separate interactive build</h3><p>The 3D Fontaine exploration prototype is a companion piece. This page is the project introduction and proposal showcase.</p></div>
+  <a class="btn btn-outline" style="color:#173b4a;border-color:#9d804e" href="./furina-3d/?v=20261208">Open the 3D prototype ↗</a>
+ </div>
+</div>
+</main>
+<footer><div class="footer-inner"><span class="footer-title">Furina: Behind the Curtain</span><span>VIBE CODING GALLERY · MIDTERM PROJECT</span><span>Inspired by Genshin Impact · Fontaine · Furina de Fontaine</span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(open));
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+ navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}));
+const detail=document.getElementById('identityDetail');
+const tabText={
+ public:'The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.',
+ private:'But the stage cannot reveal everything. Behind the performance is a person who may be afraid, uncertain and tired of pretending.'
+};
+document.querySelectorAll('.identity-tab').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.identity-tab').forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+  detail.textContent=tabText[btn.dataset.side];
+ });
+});
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+</body>
+</html>
