@@ -92,6 +92,81 @@
  #memory{top:70px}
  #archiveOpen{top:128px}
 }
+
+/* Dialogue and controller refinement */
+#dialogue{
+ z-index:40;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(820px,calc(100% - 48px));
+ max-height:min(46vh,390px);overflow:hidden;padding:22px 28px 18px;
+ border:1px solid rgba(241,215,154,.68);border-radius:8px 22px 8px 22px;
+ background:linear-gradient(115deg,rgba(3,16,29,.98),rgba(12,43,61,.98));
+ box-shadow:0 22px 75px rgba(0,0,0,.72),inset 0 0 36px rgba(129,201,214,.06);
+ backdrop-filter:blur(18px);
+}
+.dialogue-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.dialogue-kicker{font:9px Arial,sans-serif;letter-spacing:2.6px;color:#a9d7df;text-transform:uppercase;margin-bottom:7px}
+.speaker{font:italic 25px Georgia,serif;color:var(--gold);margin:0}
+.dialogue-count{flex:none;border:1px solid rgba(241,215,154,.28);border-radius:999px;padding:7px 10px;color:#d4c49f;font:10px Arial;letter-spacing:1.2px}
+.dialogue-divider{height:1px;background:linear-gradient(90deg,rgba(241,215,154,.6),rgba(241,215,154,0));margin:14px 0 15px}
+.dialogue-text{font:16px/1.9 Arial,sans-serif;color:#f0f5f3;min-height:70px;max-height:min(27vh,230px);overflow-y:auto;padding-right:8px;white-space:pre-line;overscroll-behavior:contain}
+.dialogue-text::-webkit-scrollbar{width:5px}.dialogue-text::-webkit-scrollbar-thumb{background:rgba(241,215,154,.42);border-radius:8px}
+.dialogue-next{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.dialogue-hint{font:9px Arial,sans-serif;letter-spacing:1.5px;color:#a9c1c9;text-transform:uppercase}
+.dialogue-next button{border:1px solid var(--gold);border-radius:999px;padding:11px 17px;background:var(--gold);color:#102638;font:bold 10px Arial;letter-spacing:1.3px}
+.dialogue-next button:hover{background:transparent;color:var(--gold)}
+#choicebox{z-index:40;max-height:min(76vh,680px);overflow-y:auto;border-radius:8px 22px 8px 22px;box-shadow:0 22px 75px rgba(0,0,0,.72);backdrop-filter:blur(18px)}
+#controls{
+ position:absolute;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom));
+ display:none;align-items:flex-end;justify-content:space-between;gap:18px;
+ z-index:16;pointer-events:none;font-family:Arial,sans-serif;
+ user-select:none;-webkit-user-select:none;
+}
+.stick-zone{width:150px;height:150px;position:relative;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.stick-base{width:126px;height:126px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 38% 30%,rgba(153,209,218,.25),rgba(5,24,40,.8) 68%);
+ border:1px solid rgba(222,238,238,.55);box-shadow:0 12px 35px rgba(0,0,0,.42),inset 0 0 18px rgba(194,230,234,.1);
+}
+.stick-base:before{content:"";position:absolute;inset:16px;border:1px dashed rgba(231,215,174,.27);border-radius:50%}
+.stick-base:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(241,215,154,.5);transform:translate(-50%,-50%)}
+.stick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+ transform:translate(-50%,-50%);background:linear-gradient(145deg,rgba(236,246,244,.96),rgba(116,163,177,.9));
+ border:2px solid rgba(241,215,154,.8);box-shadow:0 5px 20px rgba(0,0,0,.55),inset 0 2px 7px rgba(255,255,255,.65);pointer-events:none
+}
+.stick-caption{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font:9px Arial;letter-spacing:2px;color:#f0dfb5;text-shadow:0 2px 8px #000}
+.right-controls{display:flex;align-items:flex-end;gap:13px;pointer-events:auto}
+.run-touch,.actionbtn{display:grid;place-content:center;text-align:center;border:1px solid rgba(241,215,154,.63);color:#f5e6c4;background:linear-gradient(145deg,rgba(17,51,69,.94),rgba(3,17,30,.94));backdrop-filter:blur(12px);box-shadow:0 9px 27px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.run-touch{width:62px;height:62px;border-radius:50%;font:9px/1.4 Arial;letter-spacing:1px}
+.actionbtn{width:82px;height:82px;border-radius:50%;font:bold 12px/1.25 Arial;letter-spacing:1px}
+.actionbtn span{font-size:9px;color:#c8dbe0}
+.run-touch:active,.actionbtn:active{background:linear-gradient(145deg,#b18e55,#70502d);color:white;transform:scale(.96)}
+#controllerStatus{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom));right:20px;font-size:9px}
+#help{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom))}
+.dialogue-open #controls,.choice-open #controls{display:none!important}
+.dialogue-open #help,.choice-open #help{display:none!important}
+@media(max-width:700px){
+ #dialogue{left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));transform:none;width:auto;
+  max-height:min(52vh,440px);padding:18px 19px 15px}
+ .speaker{font-size:23px}
+ .dialogue-text{font-size:16px;line-height:1.9;min-height:80px;max-height:31vh}
+ .dialogue-next{margin-top:12px}
+ .dialogue-hint{font-size:8px;letter-spacing:1px}
+ .dialogue-next button{padding:12px 15px;font-size:10px}
+ #choicebox{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;width:auto;max-height:76vh;padding:17px}
+ #controls{left:10px;right:10px;bottom:calc(11px + env(safe-area-inset-bottom));gap:8px}
+ .stick-zone{width:132px;height:132px}
+ .stick-base{width:112px;height:112px}
+ .stick-knob{width:51px;height:51px}
+ .right-controls{gap:9px}
+ .run-touch{width:54px;height:54px;font-size:8px}
+ .actionbtn{width:69px;height:69px;font-size:11px}
+ #controllerStatus{right:10px;bottom:calc(151px + env(safe-area-inset-bottom));font-size:8px;padding:7px 9px}
+ #memory{top:70px}#archiveOpen{top:128px}
+ #help{display:none}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #controls{bottom:8px}.stick-zone{width:108px;height:108px}.stick-base{width:94px;height:94px}
+ #dialogue{max-height:58vh}.dialogue-text{max-height:34vh}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -104,11 +179,22 @@
  <div class="objective"><small id="missionCounter">MISSION 01 OF 03</small><div id="objectiveTitle">Speak with Marcel</div><em id="objectiveDesc">The stage technician may remember what remained after the performance.</em></div>
  <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>\n <button id="archiveOpen">✦ MEMORY ARCHIVE</button>
  <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
- <div id="dialogue"><div class="speaker" id="speaker">???</div><div class="dialogue-text" id="dialogueText"></div><div class="dialogue-next"><button id="dialogueContinue">CONTINUE　▼</button></div></div>
+ <div id="dialogue" role="dialog" aria-live="polite">
+ <div class="dialogue-top"><div><div class="dialogue-kicker">FONTAINE · STORY CONVERSATION</div><div class="speaker" id="speaker">???</div></div><div class="dialogue-count" id="dialogueCount">01 / 01</div></div>
+ <div class="dialogue-divider"></div>
+ <div class="dialogue-text" id="dialogueText"></div>
+ <div class="dialogue-next"><span class="dialogue-hint">TAP CONTINUE · GAMEPAD A</span><button id="dialogueContinue">CONTINUE　↓</button></div>
+</div>
  <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
- <div id="controls">
-  <div class="movegrid"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
-  <div class="actions"><button class="actionbtn" id="touchInteract">TALK</button></div>
+ <div id="controls" aria-label="Touch game controller">
+  <div id="leftStick" class="stick-zone" aria-label="Movement joystick">
+   <div id="stickBase" class="stick-base"><div id="stickKnob" class="stick-knob"></div></div>
+   <span class="stick-caption">MOVE</span>
+  </div>
+  <div class="right-controls">
+   <button class="run-touch" id="runButton">HOLD<br>RUN</button>
+   <button class="actionbtn" id="touchInteract">TALK<br><span>USE</span></button>
+  </div>
  </div>
  <div id="help">WASD / LEFT STICK MOVE · RIGHT STICK LOOK<br>E / A INTERACT · SHIFT RUN</div><div id="controllerStatus">CONTROLLER · NOT CONNECTED</div>
  <div id="toast"></div>
@@ -242,20 +328,20 @@ const pool=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),mats.water);pool.rota
 /* particles */
 const particleGeo=new THREE.BufferGeometry(),particleCount=320,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*120;positions[i*3+1]=Math.random()*22+1;positions[i*3+2]=(Math.random()-.5)*120}particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd5f4f3,size:.13,transparent:true,opacity:.48}));scene.add(particles);
 /* controls */
-const keys={},touch={forward:false,back:false,left:false,right:false};let gamepadMoveX=0,gamepadMoveY=0,gamepadLookX=0,gamepadLookY=0,gamepadWasConnected=false,gamepadPrevButtons=[];let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false,missionIndex=0,missionPhase='talk',backstageEntered=false;
+const keys={},touch={forward:false,back:false,left:false,right:false};let virtualMoveX=0,virtualMoveY=0,virtualRun=false,gamepadMoveX=0,gamepadMoveY=0,gamepadLookX=0,gamepadLookY=0,gamepadRun=false,gamepadWasConnected=false,gamepadPrevButtons=[],choiceCursor=0;let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false,missionIndex=0,missionPhase='talk',backstageEntered=false;
 const missions=[{npc:'Marcel',memory:'script',title:'The Lost Script',talkObjective:'Speak with Marcel',talkDesc:'The stage technician may remember what remained after the performance.',findObjective:'Recover the script page',findDesc:'A loose page was left on the outdoor stage.',reminder:'The script page is waiting on the outdoor stage.'},{npc:'Claudine',memory:'ticket',title:'The Unclaimed Ticket',talkObjective:'Speak with Claudine',talkDesc:'The café owner remembers the night of Furina’s final performance.',findObjective:'Find the old theatre ticket',findDesc:'Look beside the fountain on the western side of the plaza.',reminder:'Look beside the western fountain for the old ticket.'},{npc:'Luc',memory:'ornament',title:'The Blue Keepsake',talkObjective:'Speak with Luc',talkDesc:'The young visitor noticed something near the Opera Epiclese entrance.',findObjective:'Find the blue ornament',findDesc:'Search the path just before the Opera Epiclese entrance.',reminder:'The blue ornament is on the path near the opera entrance.'}];
-function gamepadPressed(pad,index){return !!pad&&!!pad.buttons[index]?.pressed;}function pollGamepad(dt){const pads=navigator.getGamepads?navigator.getGamepads():[];const pad=Array.from(pads||[]).find(p=>p&&p.connected);const status=$('controllerStatus');if(!pad){gamepadMoveX=gamepadMoveY=gamepadLookX=gamepadLookY=0;if(gamepadWasConnected){status.textContent='CONTROLLER · DISCONNECTED';status.classList.remove('connected');gamepadWasConnected=false;}return;}if(!gamepadWasConnected){status.textContent='CONTROLLER · CONNECTED';status.classList.add('connected');gamepadWasConnected=true;}const dead=.18,axis=v=>Math.abs(v)<dead?0:v;gamepadMoveX=axis(pad.axes[0]||0);gamepadMoveY=axis(pad.axes[1]||0);gamepadLookX=axis(pad.axes[2]||0);gamepadLookY=axis(pad.axes[3]||0);const pressed=pad.buttons.map(b=>!!b.pressed),edge=i=>pressed[i]&&!gamepadPrevButtons[i];if(edge(0)){if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen){const first=$('choiceList').querySelector('button');if(first)first.click();}else interact();}if(edge(1)&&$('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue();}if(edge(2)&&!choiceOpen&&$('dialogue').style.display!=='block')interact();gamepadPrevButtons=pressed;}
+function gamepadPressed(pad,index){return !!pad&&!!pad.buttons[index]?.pressed;}function pollGamepad(dt){const pads=navigator.getGamepads?navigator.getGamepads():[];const pad=Array.from(pads||[]).find(p=>p&&p.connected);const status=$('controllerStatus');if(!pad){gamepadMoveX=gamepadMoveY=gamepadLookX=gamepadLookY=0;gamepadRun=false;gamepadPrevButtons=[];if(gamepadWasConnected){status.textContent='CONTROLLER · DISCONNECTED';status.classList.remove('connected');gamepadWasConnected=false;}return;}if(!gamepadWasConnected){status.textContent='CONTROLLER · CONNECTED';status.classList.add('connected');gamepadWasConnected=true;}const dead=.16,axis=v=>Math.abs(v)<dead?0:(Math.sign(v)*((Math.abs(v)-dead)/(1-dead)));gamepadMoveX=axis(pad.axes[0]||0);gamepadMoveY=axis(pad.axes[1]||0);gamepadLookX=axis(pad.axes[2]||0);gamepadLookY=axis(pad.axes[3]||0);gamepadRun=!!(pad.buttons[7]?.pressed||pad.buttons[6]?.pressed);const pressed=pad.buttons.map(b=>!!b.pressed),edge=i=>pressed[i]&&!gamepadPrevButtons[i];if(edge(12)&&choiceOpen)moveChoice(-1);if(edge(13)&&choiceOpen)moveChoice(1);if(edge(0)){if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact();}if(edge(1)){if($('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue();}else if(choiceOpen)closeChoice();}if(edge(2)&&!choiceOpen&&$('dialogue').style.display!=='block')interact();gamepadPrevButtons=pressed;}
 addEventListener('gamepadconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · CONNECTED';s.classList.add('connected');gamepadWasConnected=true;});addEventListener('gamepaddisconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · DISCONNECTED';s.classList.remove('connected');gamepadWasConnected=false;gamepadPrevButtons=[];});
 addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key))e.preventDefault();keys[key]=true;if(key==='e'&&!e.repeat)interact();if(e.key==='Escape'&&$('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});addEventListener('blur',()=>{Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false)});
 let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!started||$('dialogue').style.display==='block'||choiceOpen)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*(e.pointerType==='touch'?.006:.004);pitch=Math.max(-.08,Math.min(.72,pitch+dy*.003))});const stopLook=()=>{dragging=false};renderer.domElement.addEventListener('pointerup',stopLook);renderer.domElement.addEventListener('pointercancel',stopLook);renderer.domElement.addEventListener('lostpointercapture',stopLook);
-const movePointers=new Map();document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();movePointers.set(e.pointerId,k);touch[k]=true});});function releaseMovePointer(e){const k=movePointers.get(e.pointerId);if(k){movePointers.delete(e.pointerId);touch[k]=[...movePointers.values()].includes(k);}}window.addEventListener('pointerup',releaseMovePointer);window.addEventListener('pointercancel',releaseMovePointer);window.addEventListener('blur',()=>{movePointers.clear();Object.keys(touch).forEach(k=>touch[k]=false);dragging=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){movePointers.clear();Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false}});
-$('touchInteract').addEventListener('click',interact);$('dialogueContinue').addEventListener('click',nextDialogue);
+let stickPointerId=null;const leftStick=$('leftStick'),stickBase=$('stickBase'),stickKnob=$('stickKnob');function updateStick(e){const r=stickBase.getBoundingClientRect(),max=r.width*.34;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const length=Math.hypot(dx,dy);if(length>max){dx=dx/length*max;dy=dy/length*max;}virtualMoveX=dx/max;virtualMoveY=dy/max;stickKnob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';}function resetStick(){stickPointerId=null;virtualMoveX=virtualMoveY=0;stickKnob.style.transform='translate(-50%,-50%)';}leftStick.addEventListener('pointerdown',e=>{e.preventDefault();stickPointerId=e.pointerId;try{leftStick.setPointerCapture(e.pointerId)}catch(_){}updateStick(e)});leftStick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointerId)updateStick(e)});leftStick.addEventListener('pointerup',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('pointercancel',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('lostpointercapture',resetStick);const runButton=$('runButton');runButton.addEventListener('pointerdown',e=>{e.preventDefault();virtualRun=true;try{runButton.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>runButton.addEventListener(ev,()=>virtualRun=false));window.addEventListener('blur',()=>{resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false}});
+$('touchInteract').addEventListener('click',()=>{if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact()});$('dialogueContinue').addEventListener('click',nextDialogue);
 function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function openDialogue(name,lines,after){dialogueQueue=lines;dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';showLine()}
-let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　▼'}
+function openDialogue(name,lines,after){dialogueQueue=Array.isArray(lines)?lines:[String(lines||'')];dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';document.body.classList.add('dialogue-open');document.body.classList.remove('choice-open');showLine()}
+let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueCount').textContent=String(dialogueIndex+1).padStart(2,'0')+' / '+String(dialogueQueue.length).padStart(2,'0');$('dialogueText').scrollTop=0;$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　↓'}
 function nextDialogue(){if(dialogueIndex<dialogueQueue.length-1){dialogueIndex++;showLine()}else{closeDialogue();if(dialogueAfter){const f=dialogueAfter;dialogueAfter=null;f()}}}
-function closeDialogue(){$('dialogue').style.display='none'}
-function openChoice(title,opts){choiceOpen=true;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{choiceOpen=false;$('choicebox').style.display='none';storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block'}
+function closeDialogue(){$('dialogue').style.display='none';document.body.classList.remove('dialogue-open');}
+function moveChoice(delta){const items=$('choiceList').querySelectorAll('.choice');if(!items.length)return;choiceCursor=(choiceCursor+delta+items.length)%items.length;items.forEach((b,i)=>{b.classList.toggle('selected',i===choiceCursor);b.setAttribute('aria-pressed',i===choiceCursor?'true':'false')});items[choiceCursor].scrollIntoView({block:'nearest'});}function activateChoice(){const items=$('choiceList').querySelectorAll('.choice');if(items[choiceCursor])items[choiceCursor].click()}function closeChoice(){$('choicebox').style.display='none';choiceOpen=false;document.body.classList.remove('choice-open')}function openChoice(title,opts){choiceOpen=true;choiceCursor=0;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{closeChoice();storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block';document.body.classList.add('choice-open');moveChoice(0)}
 function applyChoice(value){toast(value==='truth'?'You chose to be honest.':'You chose a quiet beginning.');storyChoice=value==='truth'?'truth':'quiet';setObjective('The performance is over','Your story is ready to conclude.');setTimeout(finishStory,1500);}
 function setObjective(title,desc){$('objectiveTitle').textContent=title;$('objectiveDesc').textContent=desc}
 function updateMissionUI(){if(missionIndex<missions.length){const m=missions[missionIndex];const number=String(missionIndex+1).padStart(2,'0');$('chapter').textContent='Mission '+number+' · '+m.title;$('missionCounter').textContent='MISSION '+number+' OF 03 · '+m.title.toUpperCase();if(missionPhase==='talk')setObjective(m.talkObjective,m.talkDesc);else setObjective(m.findObjective,m.findDesc);}else{$('chapter').textContent='All three missions complete';$('missionCounter').textContent='03 OF 03 · COMPLETE';setObjective('Return to the backstage entrance','You have recovered all three memories. The backstage door is now unlocked.');}}
@@ -284,7 +370,7 @@ $('archiveContinue').addEventListener('click',()=>{$('archivePanel').style.displ
 function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
 function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
 const PLAYER_RADIUS=.48;function isBlocked(x,z){if(backstageEntered)return false;for(const b of buildingColliders){if(x>b.minX-PLAYER_RADIUS&&x<b.maxX+PLAYER_RADIUS&&z>b.minZ-PLAYER_RADIUS&&z<b.maxZ+PLAYER_RADIUS)return true;}return Math.hypot(x,z+54)<16.2+PLAYER_RADIUS;}
-function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending){Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false);return;}const forward=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);const strafe=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const combinedForward=forward-gamepadMoveY,combinedStrafe=strafe+gamepadMoveX;if(Math.abs(combinedForward)<.01&&Math.abs(combinedStrafe)<.01)return;const inputLength=Math.hypot(combinedForward,combinedStrafe);if(inputLength<.08)return;const f=combinedForward/inputLength,side=combinedStrafe/inputLength;const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw),rightX=Math.cos(yaw),rightZ=-Math.sin(yaw);const moveX=forwardX*f+rightX*side,moveZ=forwardZ*f+rightZ*side;const speed=(keys.shift?9:5.5);const dx=moveX*speed*dt,dz=moveZ*speed*dt;const nextX=THREE.MathUtils.clamp(player.position.x+dx,-31,31),nextZ=THREE.MathUtils.clamp(player.position.z+dz,-78,33);if(!isBlocked(nextX,player.position.z))player.position.x=nextX;if(!isBlocked(player.position.x,nextZ))player.position.z=nextZ;player.rotation.y=Math.atan2(moveX,moveZ);player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}
+function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending){Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false);return;}const forward=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);const strafe=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const combinedForward=forward-gamepadMoveY-virtualMoveY,combinedStrafe=strafe+gamepadMoveX+virtualMoveX;if(Math.abs(combinedForward)<.01&&Math.abs(combinedStrafe)<.01)return;const inputLength=Math.hypot(combinedForward,combinedStrafe);if(inputLength<.08)return;const f=combinedForward/inputLength,side=combinedStrafe/inputLength;const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw),rightX=Math.cos(yaw),rightZ=-Math.sin(yaw);const moveX=forwardX*f+rightX*side,moveZ=forwardZ*f+rightZ*side;const speed=(keys.shift||gamepadRun||virtualRun?9:5.5);const dx=moveX*speed*dt,dz=moveZ*speed*dt;const nextX=THREE.MathUtils.clamp(player.position.x+dx,-31,31),nextZ=THREE.MathUtils.clamp(player.position.z+dz,-78,33);if(!isBlocked(nextX,player.position.z))player.position.x=nextX;if(!isBlocked(player.position.x,nextZ))player.position.z=nextZ;player.rotation.y=Math.atan2(moveX,moveZ);player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}
 function updateCamera(dt){yaw-=gamepadLookX*dt*2.5;pitch=THREE.MathUtils.clamp(pitch+gamepadLookY*dt*1.6,-.08,.72);const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
 function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){pollGamepad(dt);movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;for(const a of characterAnims){a.body.position.y=.025+Math.sin(t*1.45+a.phase)*.035;a.group.rotation.y+=Math.sin(t*.45+a.phase)*.0007;a.marker.rotation.y=t*.8+a.phase;}particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
