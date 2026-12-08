@@ -1,13 +1,19 @@
-# Social Work Theory Study Lab
+# Furina: Behind the Curtain — 3D Exploration Game
 
-A browser-based practice site based on ten uploaded Social Work Theory slide decks.
+A small browser-based 3D story adventure inspired by Fontaine and Furina.
 
-## Included
-- 93 essay / long-answer prompts across all ten topics.
-- 134 Chinese-English terms with bidirectional recall.
-- Self-rating: known, unsure, unknown; weak-term review filter.
-- Matching exercises connecting terms to definitions with shuffled distractors.
-- Topic selection, random rounds, in-round question avoidance, answer notes, progress tracking, and JSON export.
+## Play
 
-## Publish with GitHub Pages
-In repository Settings → Pages, select Deploy from a branch, choose `main` and `/ (root)`, then save.
+The GitHub Pages site is the game: https://zzyrjr8drv-pixel.github.io/unique-id-website/
+
+## Gameplay
+
+- Explore a walkable, Fontaine-inspired 3D district.
+- Move with WASD or the arrow keys; drag the mouse to look around.
+- Talk to characters and discover three hidden memories.
+- Unlock the backstage area and reach the final story decision.
+- On mobile, use the on-screen movement and interaction controls.
+
+## Technical notes
+
+Built with Three.js and procedural 3D geometry. The game loads Three.js from jsDelivr, so an internet connection is required. This is an early prototype with a compact environment and stylized placeholder characters, not a full-scale commercial game.
