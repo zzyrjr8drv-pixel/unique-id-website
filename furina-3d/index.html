@@ -20,6 +20,44 @@
 #help{position:absolute;right:20px;bottom:20px;color:#d4e4e4aa;font:10px/1.7 Arial;text-align:right;pointer-events:none}
 #toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic 24px Georgia;color:#f3e2b8;text-shadow:0 2px 15px #000;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;white-space:normal;width:85%}#toast.show{opacity:1}
 @media(max-width:700px){.movegrid{grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px}.top-hud{top:12px;left:12px;right:12px}.objective{top:65px;left:12px;max-width:225px;padding:9px 11px}.objective div{font-size:14px}.objective em{font-size:10px}#memory{top:65px;right:12px;font-size:9px;padding:8px}.interact-hint{bottom:145px}#controls{left:12px;bottom:13px}.movegrid{grid-template-columns:39px 39px 39px;grid-template-rows:39px 39px}.actions{margin-left:5px}.actionbtn{width:48px;height:48px}#help{right:10px;bottom:12px;font-size:8px;max-width:110px}#dialogue{bottom:12px;padding:15px}.dialogue-text{font-size:12px}.speaker{font-size:18px}}
+
+/* cinematic interface */
+:root{--gold:#f1d79a;--glass:rgba(5,20,34,.82);--line:rgba(235,211,153,.38)}
+#hud{font-family:Arial,sans-serif}
+.top-hud{top:20px;left:22px;right:22px;align-items:center}
+.gamebrand{font-size:25px;letter-spacing:.2px}
+.chapter{font-size:10px;letter-spacing:2.4px}
+.objective{top:88px;left:22px;width:min(350px,calc(100vw - 44px));max-width:none;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px 15px 15px 3px;background:linear-gradient(110deg,rgba(4,20,35,.92),rgba(10,42,58,.72));box-shadow:0 12px 36px #0005}
+.objective small{font-size:9px;letter-spacing:2.5px}
+.objective div{font-size:18px}
+.objective em{font-size:12px;line-height:1.6}
+#memory{top:88px;right:22px;border:1px solid var(--line);border-radius:13px;background:var(--glass);box-shadow:0 12px 36px #0005;padding:12px 15px;font-size:10px}
+#memoryCount{font-size:15px;letter-spacing:4px}
+#archiveOpen{position:absolute;right:22px;top:145px;pointer-events:auto;border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:rgba(6,25,41,.82);color:#f4e6c3;font:10px Arial;letter-spacing:1.5px;cursor:pointer;opacity:.0;transform:translateY(-5px);transition:.3s}
+#archiveOpen.unlocked{opacity:1;transform:none}
+#archiveOpen:hover{background:#9b7943;color:#101e2b}
+#archivePanel{position:absolute;inset:0;z-index:16;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,rgba(39,91,112,.94),rgba(2,9,17,.97) 72%);pointer-events:auto}
+.archive-inner{width:min(880px,100%);max-height:min(88vh,850px);overflow:auto;border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,34,51,.97),rgba(3,14,25,.98));box-shadow:0 30px 100px #0009;padding:clamp(20px,4vw,42px);border-radius:5px 24px 5px 24px}
+.archive-kicker{font:10px Arial;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.archive-inner h2{font:italic clamp(30px,5vw,50px) Georgia;color:#f3e8d1;margin:12px 0}
+.archive-lead{font:14px/1.8 Arial;color:#c6d9df;max-width:680px}
+.memory-records{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.memory-record{border:1px solid #e8d19a35;background:linear-gradient(160deg,#183c50aa,#081a2a);padding:17px;border-radius:4px 15px 4px 15px}
+.memory-record .number{font:10px Arial;letter-spacing:2px;color:var(--gold)}
+.memory-record h3{font:italic 21px Georgia;color:#f0e2c3;margin:12px 0}
+.memory-record p{font:12px/1.75 Arial;color:#c0d1d5;margin:0}
+.archive-note{border-left:2px solid var(--gold);padding:12px 16px;background:#e9d19a0b;color:#d9e4e3;font:italic 16px/1.7 Georgia}
+.archive-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
+.archive-actions button{border:1px solid var(--gold);padding:13px 18px;background:#e5c98d;color:#142738;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.archive-actions button.secondary{background:transparent;color:#f1dfb8}
+#dialogue{border-radius:5px 18px 5px 18px;background:linear-gradient(115deg,rgba(4,17,30,.97),rgba(12,42,59,.96));border:1px solid var(--line);padding:22px 26px;backdrop-filter:blur(14px)}
+.speaker{font-size:23px}
+.dialogue-text{font-size:14px;line-height:1.85}
+#choicebox{border-radius:5px 18px 5px 18px;backdrop-filter:blur(16px)}
+.choice{border-radius:8px;line-height:1.5;padding:14px}
+.interact-hint{border-radius:999px;background:rgba(4,20,34,.9);box-shadow:0 6px 25px #0006}
+#toast{font-size:clamp(22px,4vw,32px);letter-spacing:.3px;text-shadow:0 3px 25px #000}
+@media(max-width:700px){.top-hud{top:12px;left:12px;right:12px}.gamebrand{font-size:19px}.objective{top:70px;left:12px;width:min(255px,calc(100vw - 24px));padding:10px 12px}.objective div{font-size:15px}.objective em{font-size:10px}#memory{top:70px;right:12px;padding:9px 10px;font-size:8px}#archiveOpen{top:128px;right:12px;padding:8px 12px;font-size:9px}.memory-records{grid-template-columns:1fr}.archive-inner{max-height:90vh;padding:20px}.archive-inner h2{font-size:32px}.archive-lead{font-size:12px}#dialogue{bottom:12px;padding:17px 18px}.dialogue-text{font-size:13px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -30,7 +68,7 @@
 <div id="hud">
  <div class="top-hud"><div><div class="gamebrand">Furina: Behind the Curtain</div><div class="chapter" id="chapter">Act I · The Stage</div></div><div style="font:9px Arial;color:#d9e9e9;letter-spacing:2px">FONTAINE · 01</div></div>
  <div class="objective"><small id="missionCounter">MISSION 01 OF 03</small><div id="objectiveTitle">Speak with Marcel</div><em id="objectiveDesc">The stage technician may remember what remained after the performance.</em></div>
- <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>
+ <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>\n <button id="archiveOpen">✦ MEMORY ARCHIVE</button>
  <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
  <div id="dialogue"><div class="speaker" id="speaker">???</div><div class="dialogue-text" id="dialogueText"></div><div class="dialogue-next"><button id="dialogueContinue">CONTINUE　▼</button></div></div>
  <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
@@ -42,6 +80,18 @@
  <div id="toast"></div>
 </div>
 <div id="fade"></div>
+<div id="archivePanel"><div class="archive-inner">
+ <div class="archive-kicker">A recovered story · Fontaine</div>
+ <h2>The things the stage forgot</h2>
+ <p class="archive-lead">The three objects were never valuable because of what they were made of. They mattered because each one held a different part of a life that the audience never saw. Read the fragments again, and the performance begins to look different.</p>
+ <div class="memory-records">
+  <article class="memory-record"><div class="number">FRAGMENT 01 · THE SCRIPT</div><h3>The words between the lines</h3><p>The page is creased where a thumb repeatedly held it. On the back, a few lines have been crossed out and rewritten. The public script speaks of confidence, spectacle and an unshakable star. The notes in the margin are smaller: remember to smile; do not let them see you hesitate; keep going, no matter how tired you are. It is not a record of a perfect performance. It is a record of someone learning how to survive one.</p></article>
+  <article class="memory-record"><div class="number">FRAGMENT 02 · THE TICKET</div><h3>A seat left empty</h3><p>The ticket is worn at the edges, but its seat number is still visible. Someone kept it long after the theatre emptied. Perhaps it was saved as proof that the night really happened; perhaps it was a reminder of all the evenings that followed, when the city celebrated a heroine while one person returned to a quiet room. Applause can fill a hall. It cannot answer when the doors close.</p></article>
+  <article class="memory-record"><div class="number">FRAGMENT 03 · THE KEEPSAKE</div><h3>Something small, kept close</h3><p>The blue ornament catches the light like a piece of the sea. It is not a trophy, and it carries no official title. It is simply something chosen, held onto, and kept beyond the end of the show. Maybe that is what makes it precious: it belongs to a person, not to a role. A life can begin again through small things that nobody else needs to understand.</p></article>
+ </div>
+ <div class="archive-note">Three objects. Three witnesses. One question remains: when the world stops asking for a performance, what does Furina want for herself?</div>
+ <div class="archive-actions"><button class="secondary" id="archiveClose">Return to Fontaine</button><button id="archiveContinue">Continue to the backstage</button></div>
+</div></div>
 <div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -81,14 +131,69 @@ function lamp(x,z){cyl(.12,.2,4,mats.dark,x,2,z);cyl(.55,.42,.35,mats.gold,x,4.1
 for(let x of [-31,31])for(let z of [-31,-12,12,31])lamp(x,z);
 function tree(x,z){cyl(.28,.4,3,mats.roof,x,1.5,z);const crown=sphere(2.2,new THREE.MeshStandardMaterial({color:0x568d83,roughness:1}),x,4,z);crown.scale.set(1,1.25,1);crown.castShadow=true}
 for(let x of [-31,31])for(let z of [-26,-12,13,28])tree(x,z);
-/* stage plaza: a small outdoor performance platform */
+/* stage plaza: a small outdoor performance platform, dressed for the night after the show */
+
 cyl(10,10,.8,mats.gold,0,.45,13,32);cyl(9.5,9.5,.6,mats.pale,0,1.1,13,32);box(16,.25,2,mats.gold,0,1.45,4);for(let x of [-7,7]){cyl(.3,.3,7,mats.gold,x,4.8,4);sphere(.6,mats.gold,x,8.4,4)}
+// Velvet curtains, proscenium arch, footlights and empty audience benches.
+const velvet=new THREE.MeshStandardMaterial({color:0x672f4c,roughness:.9});
+box(1.2,7,.6,velvet,-8.5,4.6,4.5);box(1.2,7,.6,velvet,8.5,4.6,4.5);
+box(18,1.1,.65,velvet,0,8.3,4.5);
+for(let x=-7;x<=7;x+=2){const foot=new THREE.PointLight(0xffc77f,.48,8);foot.position.set(x,1.8,5.1);scene.add(foot);sphere(.11,new THREE.MeshStandardMaterial({color:0xffd99b,emissive:0xffa34a,emissiveIntensity:1.5}),x,1.8,5.1);}
+for(let row=0;row<2;row++)for(let x=-6;x<=6;x+=2.5){box(1.8,.35,1,mats.dark,x,.25+row*.4,20+row*2);box(1.65,.28,.75,mats.blue,x,.55+row*.4,20+row*2);}
+const spotA=new THREE.SpotLight(0xe7f7ff,2.2,32,Math.PI/7,.55,1);spotA.position.set(-6,13,7);spotA.target.position.set(0,1,13);scene.add(spotA,spotA.target);
+const spotB=new THREE.SpotLight(0xffd8a0,1.7,28,Math.PI/8,.6,1);spotB.position.set(7,12,8);spotB.target.position.set(0,1,13);scene.add(spotB,spotB.target);
 /* avatar: a stylised traveller silhouette */
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
 const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
 const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
 /* NPC helpers */
-const interactables=[];const memoryObjects={};function npc(name,x,z,color,role,lines){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(.38,.48,1.2,new THREE.MeshStandardMaterial({color}),0,1.1,0,12,g);sphere(.29,skinMat,0,1.95,0,g);sphere(.33,new THREE.MeshStandardMaterial({color:0x29394c}),0,2.13,-.06,g).scale.y=.55;const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.035,8,32),mats.gold);ring.rotation.x=Math.PI/2;ring.position.y=.08;g.add(ring);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.7}));marker.position.y=3;g.add(marker);interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});return g}
+const interactables=[];const memoryObjects={};const characterAnims=[];
+function limb(parent,a,b,r1,r2,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,delta.length(),10),mat);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function makeCharacter(name,x,z,palette,role,lines,isPlayer=false){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const cloth=new THREE.MeshStandardMaterial({color:palette.coat,roughness:.72}),trim=new THREE.MeshStandardMaterial({color:palette.trim,metalness:.25,roughness:.45}),hairMat=new THREE.MeshStandardMaterial({color:palette.hair,roughness:.85}),skin=new THREE.MeshStandardMaterial({color:palette.skin||0xe6c4a7,roughness:.8}),trousers=new THREE.MeshStandardMaterial({color:palette.trousers||0x273c4b,roughness:.9});
+ const body=new THREE.Group();body.position.y=.02;g.add(body);
+ const torso=cyl(.31,.46,1.05,cloth,0,1.18,0,16,body);
+ const chest=box(.54,.48,.12,trim,0,1.28,.29,body);chest.material=trim;
+ cyl(.12,.15,.22,skin,0,1.77,0,12,body);
+ sphere(.29,skin,0,2.04,0,body);
+ const hair=sphere(.315,hairMat,0,2.22,-.055,body);hair.scale.set(1,.66,1.04);
+ sphere(.16,hairMat,-.22,2.08,.05,body);sphere(.16,hairMat,.22,2.08,.05,body);
+ // eyes, nose, and a readable face silhouette
+ const eyeMat=new THREE.MeshStandardMaterial({color:0x263746,roughness:.5});
+ sphere(.035,eyeMat,-.105,2.055,.258,body);sphere(.035,eyeMat,.105,2.055,.258,body);
+ const nose=sphere(.025,skin,0,1.99,.286,body);nose.scale.set(.7,1,.7);
+ // layered coat tails and waist details
+ const skirt=box(.72,.55,.34,cloth,0,.69,-.015,body);skirt.rotation.z=.025;
+ for(const side of [-1,1]){
+  box(.08,.62,.38,trim,side*.28,.62,-.05,body);
+  const shoulder=sphere(.15,cloth,side*.43,1.48,0,body);shoulder.scale.set(1,.9,1);
+  limb(body,[side*.43,1.43,0],[side*.53,.92,.04],.12,.09,cloth);
+  sphere(.095,skin,side*.53,.88,.04,body);
+  limb(body,[side*.19,.42,0],[side*.2,.08,.015],.14,.105,trousers);
+  box(.24,.12,.38,mats.dark,side*.2,.07,.07,body);
+ }
+ // collar, brooch and soft fabric details
+ const collar=box(.32,.1,.23,mats.white,0,1.72,.08,body);
+ sphere(.075,trim,0,1.56,.32,body);
+ const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.13),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.65}));
+ marker.position.set(0,2.82,0);g.add(marker);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.62,.018,8,36),new THREE.MeshBasicMaterial({color:0xe9d29a,transparent:true,opacity:.5}));
+ halo.rotation.x=Math.PI/2;halo.position.y=.05;g.add(halo);
+ const anim={group:g,body,marker,phase:Math.random()*6,limbs:body.children.filter(o=>o.isMesh)};characterAnims.push(anim);
+ if(!isPlayer)interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});
+ return {group:g,body,marker};
+}
+const playerPalette={coat:0xe9e8df,trim:0x7da9b7,hair:0x293b52,trousers:0x314d62};
+const avatar=makeCharacter('Traveller',0,27,playerPalette,'',[],true);
+const player=avatar.group,torso=avatar.body.children[0],head=avatar.body.children[3];
+const npcPalettes={
+ Marcel:{coat:0x536e7d,trim:0xc5a66d,hair:0x37404b,trousers:0x293d4b},
+ Claudine:{coat:0x9a6d78,trim:0xe7c98c,hair:0x493545,trousers:0x493947},
+ Luc:{coat:0x667c9a,trim:0x9dd4dc,hair:0x354c70,trousers:0x34445d}
+};
+function npc(name,x,z,color,role,lines){return makeCharacter(name,x,z,npcPalettes[name]||{coat:color,trim:0xd5b36c,hair:0x29394c},role,lines,false).group;}
+
 npc('Marcel',-13,-4,0x6b8792,'Stage technician',['The opera house is closed tonight. Strange, isn’t it? For years, the whole city seemed to revolve around one person.','Furina? She always knew how to command a stage. But I sometimes wondered what happened after the audience went home.','A loose page from the old script was left on the outdoor stage. Perhaps you can find it.']);
 npc('Claudine',15,8,0x9a6d78,'A café owner',['People still talk about her performances. Some remember the spectacle. Others remember the person.','I used to see her sitting by the canal after dark. No cameras, no audience. Just someone enjoying a little quiet.','There is an old ticket near the western fountain. It was left here on the night of her final performance.']);
 npc('Luc',-13,14,0x667c9a,'A young visitor',['I never understood why everyone expected her to smile all the time.','If someone makes you laugh, does that mean you know them?','I saw a small blue ornament near the opera house entrance. Maybe it belongs to her.']);
@@ -135,15 +240,18 @@ function interact(){
  if(t.kind==='memory'){const mission=missions[missionIndex];if(!mission||missionPhase!=='collect'||t.memory!==mission.memory){toast('Speak to the person who can identify this memory first.');return;}collect(t.memory,t.name);return;}
  if(t.kind==='door'){if(missionIndex<missions.length){openDialogue('The backstage door',['The entrance is still locked. Complete all three missions and recover the three memories before returning here.']);}else{enterBackstage()}}
 }
-function collect(id,label){if(memories.has(id))return;memories.add(id);const item=memoryObjects[id];if(item)item.mesh.visible=false;updateMemory();toast('Memory recovered: '+label);missionIndex=Math.min(missionIndex+1,missions.length);missionPhase='talk';updateMissionUI();if(missionIndex===missions.length){openDialogue('The third memory returns',['The three fragments finally fit together: a script, a ticket, and a keepsake. They tell the story of a performer who carried a promise long after the applause faded.','All three missions are complete. The backstage entrance is now open.']);}}
+function collect(id,label){if(memories.has(id))return;memories.add(id);const item=memoryObjects[id];if(item)item.mesh.visible=false;updateMemory();toast('Memory recovered: '+label);missionIndex=Math.min(missionIndex+1,missions.length);missionPhase='talk';updateMissionUI();if(missionIndex===missions.length){$('archiveOpen').classList.add('unlocked');setTimeout(()=>{$('archivePanel').style.display='flex';},900);openDialogue('The final fragment returns',['The blue keepsake fits into the story. The three memories do not describe three grand achievements. They describe the cost of being watched, the quiet after applause, and the small things that remain when a role finally ends.','A new record has been added to your Memory Archive. Read the fragments before entering the backstage room.']);}}
 function enterBackstage(){ $('fade').classList.add('on');setTimeout(()=>{backstageEntered=true;player.position.set(0,0,-44);scene.fog.density=.018;scene.background.set(0x071522);sun.intensity=.65;scene.traverse(o=>{if(o.isMesh&&o.material===mats.water)o.material=mats.dark});$('chapter').textContent='Act IV · Behind the Mask';setObjective('Discover the truth','The stage is empty. What remains when nobody is watching?');$('fade').classList.remove('on');openDialogue('The empty theatre',['The applause is gone. The lights have dimmed. You stand where thousands once watched Furina perform.','The memories reveal no simple answer. They reveal years of responsibility, loneliness, sacrifice, and the fear of disappointing an entire nation.','For so long, the world knew the performer. But what did it know about the person?'],()=>{openChoice('If Furina could choose what comes next…',[{label:'Let the world finally see the person behind the mask.',value:'truth'},{label:'Keep the memories private and let her begin again quietly.',value:'quiet'}])})},1300)}
+$('archiveOpen').addEventListener('click',()=>{$('archivePanel').style.display='flex';});
+$('archiveClose').addEventListener('click',()=>{$('archivePanel').style.display='none';});
+$('archiveContinue').addEventListener('click',()=>{$('archivePanel').style.display='none';if(missionIndex===missions.length&&!backstageEntered){openDialogue('The backstage entrance',['The three fragments are now part of the story. The door is no longer just an entrance. It is the place where the performance can finally be put down.']);}});
 function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
 function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
 const PLAYER_RADIUS=.48;function isBlocked(x,z){if(backstageEntered)return false;for(const b of buildingColliders){if(x>b.minX-PLAYER_RADIUS&&x<b.maxX+PLAYER_RADIUS&&z>b.minZ-PLAYER_RADIUS&&z<b.maxZ+PLAYER_RADIUS)return true;}return Math.hypot(x,z+54)<16.2+PLAYER_RADIUS;}
 function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending){Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false);return;}const forward=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);const strafe=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);if(!forward&&!strafe)return;const inputLength=Math.hypot(forward,strafe);const f=forward/inputLength,side=strafe/inputLength;const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw),rightX=Math.cos(yaw),rightZ=-Math.sin(yaw);const moveX=forwardX*f+rightX*side,moveZ=forwardZ*f+rightZ*side;const speed=(keys.shift?9:5.5);const dx=moveX*speed*dt,dz=moveZ*speed*dt;const nextX=THREE.MathUtils.clamp(player.position.x+dx,-31,31),nextZ=THREE.MathUtils.clamp(player.position.z+dz,-78,33);if(!isBlocked(nextX,player.position.z))player.position.x=nextX;if(!isBlocked(player.position.x,nextZ))player.position.z=nextZ;player.rotation.y=Math.atan2(moveX,moveZ);player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}
 function updateCamera(dt){const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
 function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;for(const a of characterAnims){a.body.position.y=.025+Math.sin(t*1.45+a.phase)*.035;a.group.rotation.y+=Math.sin(t*.45+a.phase)*.0007;a.marker.rotation.y=t*.8+a.phase;}particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
 camera.position.set(0,6,38);camera.lookAt(0,1,20);animate();
 $('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0;$('intro').style.pointerEvents='none';$('hud').style.display='block';if(innerWidth<800)$('controls').style.display='flex';updateMissionUI();toast('Mission 1 begins: find Marcel.');});
 $('restart').addEventListener('click',()=>location.reload());
