@@ -1,28 +1,27 @@
-# Furina: Behind the Curtain — 3D Game
+# Furina: Behind the Curtain — Project Showcase
 
-This repository is now dedicated to the standalone Fontaine exploration game.
+The main site introduces the Vibe Coding Gallery midterm proposal. It presents the concept, Fontaine setting, Furina's public and private identities, the central theme, five-act visitor journey, proposed interactions, visual direction, and staged development plan.
 
-## Play the game
+## Main project introduction
 
 https://zzyrjr8drv-pixel.github.io/unique-id-website/
 
-## Features
+## Separate 3D companion prototype
 
-- Explore a walkable, Fontaine-inspired 3D district.
-- Third-person movement and camera controls.
-- Talk to NPCs and discover three hidden memories.
-- Unlock the backstage area and reach the final story decision.
-- Mobile movement and interaction controls.
+https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
 
-## Controls
+The 3D exploration prototype is a separate companion experience. It is not the main project-introduction website.
 
-- WASD or arrow keys: move
-- Mouse drag: look around
-- E: interact
-- Shift: run
+## Proposal outline reflected in the site
 
-## Technical notes
+- Project overview and objectives
+- Genshin Impact, Fontaine and Furina
+- Public identity versus private reality
+- The central question: Who are we behind the mask?
+- Five acts: The Stage, The Role, The Trial, Behind the Mask, Who Are You?
+- Three decision scenarios
+- Reveal interaction and personality quiz concept
+- Visual progression and website features
+- Vibe Coding development strategy and feature priorities
 
-Built with Three.js and procedural 3D geometry. The game loads Three.js from jsDelivr, so an internet connection is required. This is an early prototype with a compact environment and stylized placeholder characters, not a full-scale commercial game.
-
-The project introduction website is intended to be hosted separately in its own GitHub repository and Pages URL.
+The project is an AI-assisted Vibe Coding Gallery midterm concept inspired by Genshin Impact. The personality quiz is intended for entertainment and reflection, not psychological assessment.
