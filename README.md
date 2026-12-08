@@ -1,27 +1,24 @@
-# Furina: Behind the Curtain — Project Showcase
+# Furina: Behind the Curtain — 3D Exploration Game
 
-The main site introduces the Vibe Coding Gallery midterm proposal. It presents the concept, Fontaine setting, Furina's public and private identities, the central theme, five-act visitor journey, proposed interactions, visual direction, and staged development plan.
+A browser-based, Fontaine-inspired 3D story adventure.
 
-## Main project introduction
+## Play
 
-https://zzyrjr8drv-pixel.github.io/unique-id-website/
+**Start the game:** https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
 
-## Separate 3D companion prototype
+## Missions
 
-https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
+1. **The Lost Script** — speak with Marcel, then recover the page left on the outdoor stage.
+2. **The Unclaimed Ticket** — speak with Claudine, then find the ticket beside the western fountain.
+3. **The Blue Keepsake** — speak with Luc, then recover the ornament on the path to the Opera Epiclese.
 
-The 3D exploration prototype is a separate companion experience. It is not the main project-introduction website.
+After completing all three missions, return to the backstage entrance to continue the story and make the final choice.
 
-## Proposal outline reflected in the site
+## Controls
 
-- Project overview and objectives
-- Genshin Impact, Fontaine and Furina
-- Public identity versus private reality
-- The central question: Who are we behind the mask?
-- Five acts: The Stage, The Role, The Trial, Behind the Mask, Who Are You?
-- Three decision scenarios
-- Reveal interaction and personality quiz concept
-- Visual progression and website features
-- Vibe Coding development strategy and feature priorities
+- Desktop: WASD or arrow keys to move, mouse drag to look around, E to interact, Shift to run.
+- Mobile: use the on-screen direction buttons, drag the scene to look around, and tap TALK to interact.
 
-The project is an AI-assisted Vibe Coding Gallery midterm concept inspired by Genshin Impact. The personality quiz is intended for entertainment and reflection, not psychological assessment.
+## Technical notes
+
+Built with Three.js and procedural 3D geometry. Three.js is loaded from jsDelivr, so an internet connection is required. This is an early prototype with a compact environment and stylised placeholder characters, not a full-scale commercial game.
