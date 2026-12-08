@@ -1,21 +1,27 @@
-# Furina: Behind the Curtain — 3D Exploration Game
+# Furina: Behind the Curtain — Project Showcase
 
-A small browser-based 3D story adventure inspired by Fontaine and Furina.
+The main site introduces the Vibe Coding Gallery midterm proposal. It presents the concept, Fontaine setting, Furina's public and private identities, the central theme, five-act visitor journey, proposed interactions, visual direction, and staged development plan.
 
-## Play
+## Main project introduction
 
-**Start the game:** https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
+https://zzyrjr8drv-pixel.github.io/unique-id-website/
 
-The project homepage also redirects to the game.
+## Separate 3D companion prototype
 
-## Gameplay
+https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
 
-- Explore a walkable, Fontaine-inspired 3D district.
-- Move with WASD or the arrow keys; drag the mouse to look around.
-- Talk to characters and discover three hidden memories.
-- Unlock the backstage area and reach the final story decision.
-- On mobile, use the on-screen movement and interaction controls.
+The 3D exploration prototype is a separate companion experience. It is not the main project-introduction website.
 
-## Technical notes
+## Proposal outline reflected in the site
 
-Built with Three.js and procedural 3D geometry. The game loads Three.js from jsDelivr, so an internet connection is required. This is an early prototype with a compact environment and stylized placeholder characters, not a full-scale commercial game.
+- Project overview and objectives
+- Genshin Impact, Fontaine and Furina
+- Public identity versus private reality
+- The central question: Who are we behind the mask?
+- Five acts: The Stage, The Role, The Trial, Behind the Mask, Who Are You?
+- Three decision scenarios
+- Reveal interaction and personality quiz concept
+- Visual progression and website features
+- Vibe Coding development strategy and feature priorities
+
+The project is an AI-assisted Vibe Coding Gallery midterm concept inspired by Genshin Impact. The personality quiz is intended for entertainment and reflection, not psychological assessment.
