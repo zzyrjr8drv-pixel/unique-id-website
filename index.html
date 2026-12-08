@@ -168,7 +168,6 @@
  #dialogue{max-height:58vh}.dialogue-text{max-height:34vh}
 }
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div id="game"></div>
@@ -214,7 +213,22 @@
 </div></div>
 <div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
 <script type="module">
-import * as THREE from 'three';
+(async()=>{
+ let THREE=null,lastImportError=null;
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js',
+  'https://esm.sh/three@0.160.0'
+ ];
+ for(const url of sources){try{THREE=await import(url);break;}catch(error){lastImportError=error;}}
+ const loading=document.getElementById('loading');
+ if(!THREE){
+  const box=loading?.querySelector('.loadbox');
+  if(box)box.innerHTML='<h1>Fontaine</h1><p style="letter-spacing:1px;line-height:1.8;max-width:290px;margin:18px auto">The 3D engine could not load. Check your connection, then tap below to retry.</p><button class="goldbtn" onclick="location.reload()">RETRY</button><p style="font-size:9px;letter-spacing:1px;margin-top:16px">If this keeps happening, open the game in Safari.</p>';
+  console.error('Unable to load Three.js from all configured CDNs.',lastImportError);
+  return;
+ }
+ try{
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
@@ -379,6 +393,14 @@ $('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0
 $('restart').addEventListener('click',()=>location.reload());
 $('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+ }catch(error){
+  console.error('Fontaine game startup failed:',error);
+  const loading=document.getElementById('loading');
+  const box=loading?.querySelector('.loadbox');
+  if(box)box.innerHTML='<h1>Fontaine</h1><p style="letter-spacing:1px;line-height:1.8;max-width:290px;margin:18px auto">The stage could not be prepared. Please retry.</p><button class="goldbtn" onclick="location.reload()">RETRY</button>';
+ }
+})();
 </script>
 </body>
 </html>
