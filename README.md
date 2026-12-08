@@ -4,7 +4,10 @@ A browser-based, Fontaine-inspired 3D story adventure.
 
 ## Play
 
-**Start the game:** https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
+**Open and start the game:** https://zzyrjr8drv-pixel.github.io/unique-id-website/
+
+The homepage now opens the 3D game directly. The original project introduction is preserved at:
+https://zzyrjr8drv-pixel.github.io/unique-id-website/project.html
 
 ## Missions
 
