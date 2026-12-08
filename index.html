@@ -168,6 +168,7 @@
  #dialogue{max-height:58vh}.dialogue-text{max-height:34vh}
 }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div id="game"></div>
@@ -212,47 +213,8 @@
  <div class="archive-actions"><button class="secondary" id="archiveClose">Return to Fontaine</button><button id="archiveContinue">Continue to the backstage</button></div>
 </div></div>
 <div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
-<script>
-(function(){
- let handled=false;
- function showStartupFailure(){
-  if(handled)return;
-  handled=true;
-  const loading=document.getElementById('loading');
-  const box=loading&&loading.querySelector('.loadbox');
-  if(!box)return;
-  box.innerHTML='<h1>Fontaine</h1><p style="letter-spacing:1px;line-height:1.8;max-width:290px;margin:18px auto">The game could not finish starting. Please check your connection and try again.</p><button class="goldbtn" onclick="location.reload()">TRY AGAIN</button>';
- }
- window.addEventListener('error',function(event){
-  if(event.target===window)showStartupFailure();
- },true);
- window.setTimeout(function(){
-  const loading=document.getElementById('loading');
-  if(loading&&loading.style.display!=='none'&&loading.style.opacity!=='0')showStartupFailure();
- },22000);
-})();
-</script>
 <script type="module">
-(async()=>{
- let THREE=null,lastImportError=null;
- const sources=[
-  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
-  'https://unpkg.com/three@0.160.0/build/three.module.js',
-  'https://esm.sh/three@0.160.0'
- ];
- const loadFrom=url=>new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>reject(new Error('CDN timed out: '+url)),8000);
-  import(url).then(module=>{clearTimeout(timer);resolve(module);},error=>{clearTimeout(timer);reject(error);});
- });
- try{THREE=await Promise.any(sources.map(loadFrom));}catch(error){lastImportError=error;}
- const loading=document.getElementById('loading');
- if(!THREE){
-  const box=loading?.querySelector('.loadbox');
-  if(box)box.innerHTML='<h1>Fontaine</h1><p style="letter-spacing:1px;line-height:1.8;max-width:290px;margin:18px auto">The 3D engine could not load. Check your connection, then tap below to retry.</p><button class="goldbtn" onclick="location.reload()">RETRY</button><p style="font-size:9px;letter-spacing:1px;margin-top:16px">If this keeps happening, open the game in Safari.</p>';
-  console.error('Unable to load Three.js from all configured CDNs.',lastImportError);
-  return;
- }
- try{
+import * as THREE from 'three';
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
@@ -300,7 +262,10 @@ for(let x=-7;x<=7;x+=2){const foot=new THREE.PointLight(0xffc77f,.48,8);foot.pos
 for(let row=0;row<2;row++)for(let x=-6;x<=6;x+=2.5){box(1.8,.35,1,mats.dark,x,.25+row*.4,20+row*2);box(1.65,.28,.75,mats.blue,x,.55+row*.4,20+row*2);}
 const spotA=new THREE.SpotLight(0xe7f7ff,2.2,32,Math.PI/7,.55,1);spotA.position.set(-6,13,7);spotA.target.position.set(0,1,13);scene.add(spotA,spotA.target);
 const spotB=new THREE.SpotLight(0xffd8a0,1.7,28,Math.PI/8,.6,1);spotB.position.set(7,12,8);spotB.target.position.set(0,1,13);scene.add(spotB,spotB.target);
-/* Player avatar is built once by makeCharacter() below. */
+/* avatar: a stylised traveller silhouette */
+const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
+const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
+const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
 /* NPC helpers */
 const interactables=[];const memoryObjects={};const characterAnims=[];
 function limb(parent,a,b,r1,r2,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,delta.length(),10),mat);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
@@ -414,14 +379,6 @@ $('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0
 $('restart').addEventListener('click',()=>location.reload());
 $('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-
- }catch(error){
-  console.error('Fontaine game startup failed:',error);
-  const loading=document.getElementById('loading');
-  const box=loading?.querySelector('.loadbox');
-  if(box)box.innerHTML='<h1>Fontaine</h1><p style="letter-spacing:1px;line-height:1.8;max-width:290px;margin:18px auto">The stage could not be prepared. Please retry.</p><button class="goldbtn" onclick="location.reload()">RETRY</button>';
- }
-})();
 </script>
 </body>
 </html>
