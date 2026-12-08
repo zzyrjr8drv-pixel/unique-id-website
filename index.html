@@ -220,7 +220,11 @@
   'https://unpkg.com/three@0.160.0/build/three.module.js',
   'https://esm.sh/three@0.160.0'
  ];
- for(const url of sources){try{THREE=await import(url);break;}catch(error){lastImportError=error;}}
+ const loadFrom=url=>new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(new Error('CDN timed out: '+url)),8000);
+  import(url).then(module=>{clearTimeout(timer);resolve(module);},error=>{clearTimeout(timer);reject(error);});
+ });
+ try{THREE=await Promise.any(sources.map(loadFrom));}catch(error){lastImportError=error;}
  const loading=document.getElementById('loading');
  if(!THREE){
   const box=loading?.querySelector('.loadbox');
