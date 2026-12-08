@@ -2,501 +2,146 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#071827">
-<meta name="description" content="Explore Fontaine, meet Furina, and uncover the memories behind the curtain in a small 3D story game.">
-<title>Furina: Behind the Curtain — Fontaine Exploration</title>
+<title>Furina: Behind the Curtain — Fontaine</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-:root{--gold:#dfc58b;--ice:#eaf7f8;--muted:#aec5cf;--night:#061522;--blue:#163d55;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061522;color:var(--ice);font-family:var(--sans);touch-action:none}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}#gameView{position:fixed;inset:0;background:linear-gradient(#0b2b44,#071827)}#gameView canvas{display:block;width:100%;height:100%;outline:none}
-#vignette{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 42%,#03101a88 100%),linear-gradient(0deg,#03111b66,transparent 28%,transparent 78%,#03111b66)}
-#hud{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}.top-left{position:absolute;top:calc(18px + env(safe-area-inset-top));left:calc(20px + env(safe-area-inset-left));max-width:min(370px,calc(100vw - 40px));padding:13px 17px;border-left:2px solid var(--gold);background:linear-gradient(90deg,#061522d9,#06152275);backdrop-filter:blur(8px)}.overline{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}#objective{font:500 23px/1.05 var(--serif);margin-top:4px}#progress{font-size:10px;color:#a8c4cd;margin-top:6px;letter-spacing:.05em}
-.top-right{position:absolute;top:calc(20px + env(safe-area-inset-top));right:calc(20px + env(safe-area-inset-right));text-align:right;color:#d5e5e9;font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000}.top-right span{color:var(--gold)}
-#centerPrompt{position:absolute;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 17px;background:#061522d9;border:1px solid #dfc58b99;color:#fff;letter-spacing:.1em;font-size:10px;text-transform:uppercase;white-space:nowrap;display:none;backdrop-filter:blur(8px)}#centerPrompt kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-right:7px;border:1px solid var(--gold);color:var(--gold);font:600 11px var(--sans)}
-#dialogue{position:fixed;z-index:10;left:50%;bottom:calc(25px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 34px));background:linear-gradient(120deg,#071b2beF,#06121fee);border:1px solid #dfc58b8c;box-shadow:0 15px 55px #0009;padding:22px 25px 18px;display:none;backdrop-filter:blur(12px);touch-action:auto}#dialogue.show{display:block;animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translate(-50%,15px)}to{opacity:1;transform:translate(-50%,0)}}.dialogue-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:8px}.dialogue-name{font:600 27px var(--serif);color:var(--gold)}.dialogue-tag{font-size:9px;color:#9bb8c2;letter-spacing:.15em;text-transform:uppercase}#dialogueText{font-size:13px;line-height:1.85;color:#e0ebed;max-width:680px;margin:0 0 14px}.dialogue-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.dialogue-hint{font-size:9px;color:#89a8b4;letter-spacing:.1em;text-transform:uppercase}.gold-btn{background:var(--gold);color:#0a1b29;border:1px solid var(--gold);padding:10px 17px;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.gold-btn:hover{background:transparent;color:var(--gold)}
-#startScreen,#endingScreen,#loadingScreen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(0deg,#03111bdc,#0618277a 52%,#061827bb);touch-action:auto}#startScreen .panel,#endingScreen .panel{max-width:680px;padding:clamp(25px,5vw,50px);border:1px solid #dfc58b70;background:linear-gradient(145deg,#071a2be6,#061522dc);box-shadow:0 25px 100px #0009;backdrop-filter:blur(8px)}.eyebrow{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(48px,9vw,96px)/.83 var(--serif);letter-spacing:.025em;margin:22px 0 18px}h1 em{display:block;font-weight:400;color:#a5e4ed}.tagline{font:italic clamp(19px,3vw,27px) var(--serif);color:#e6d7b2;margin-bottom:22px}.intro{max-width:550px;margin:0 auto 28px;color:#c4d6dc;font-size:13px;line-height:1.9}.launch{padding:14px 25px;background:var(--gold);border:1px solid var(--gold);color:#0b2130;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700}.launch:hover{background:transparent;color:var(--gold)}.controls-copy{margin-top:18px;color:#86a6b3;font-size:9px;letter-spacing:.12em;line-height:1.8;text-transform:uppercase}
-#loadingScreen{z-index:30;background:#061522;flex-direction:column;gap:12px}.loader{width:38px;height:38px;border:2px solid #dfc58b44;border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#loadingText{color:#acc7d0;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-#touchControls{display:none;position:fixed;inset:0;z-index:7;pointer-events:none}.stick-base{position:absolute;left:24px;bottom:calc(29px + env(safe-area-inset-bottom));width:116px;height:116px;border:1px solid #eaf7f866;border-radius:50%;background:#06152255;pointer-events:auto;touch-action:none;backdrop-filter:blur(3px)}.stick-knob{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#dceff0a6;border:1px solid #fff;box-shadow:0 3px 14px #0008;pointer-events:none}.touch-action{position:absolute;right:26px;bottom:calc(42px + env(safe-area-inset-bottom));width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;background:#071a2bc9;color:var(--gold);font:600 10px var(--sans);letter-spacing:.1em;pointer-events:auto;touch-action:manipulation;backdrop-filter:blur(4px)}.touch-action:active{background:#dfc58b;color:#061522}
-#notice{position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 22px var(--serif);color:var(--gold);text-shadow:0 2px 15px #000;opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;width:80%;}#notice.show{opacity:1}
-@media(pointer:coarse),(max-width:800px){#touchControls{display:block}.top-right{top:calc(17px + env(safe-area-inset-top));right:14px;font-size:8px}.top-left{top:calc(14px + env(safe-area-inset-top));left:12px;padding:10px 12px;max-width:60vw}#objective{font-size:20px}#progress{font-size:9px}#centerPrompt{bottom:calc(155px + env(safe-area-inset-bottom));font-size:9px}#dialogue{bottom:calc(16px + env(safe-area-inset-bottom));padding:16px 17px 14px}.dialogue-name{font-size:24px}#dialogueText{font-size:12px;line-height:1.7}.dialogue-hint{display:none}.controls-copy{max-width:270px;margin-left:auto;margin-right:auto}}
-@media(pointer:fine){#touchControls{display:none!important}}\n@media(hover:none) and (orientation:landscape){.stick-base{width:98px;height:98px;bottom:18px}.stick-knob{left:27px;top:27px}.touch-action{width:65px;height:65px;bottom:25px}#centerPrompt{bottom:100px}}
+:root{--gold:#e8cc8d;--ice:#eaf7f8;--muted:#a9c5cf;--navy:#071827}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071827;color:var(--ice);font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;touch-action:none}
+#game{position:fixed;inset:0}#loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse,#245c76,#071827 72%);transition:opacity .8s}.loadbox{text-align:center}.loadbox h1{font:italic 52px Georgia;color:var(--gold);margin:0 0 8px}.loadbox p{font:11px Arial;letter-spacing:3px;color:#c0d9df;text-transform:uppercase}.loadline{height:2px;width:190px;background:#ffffff25;margin:24px auto;overflow:hidden}.loadline i{display:block;height:100%;width:0;background:var(--gold);animation:load 1.5s ease forwards}@keyframes load{to{width:100%}}
+#intro{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#061827b5,#06182745),radial-gradient(ellipse at 50% 60%,#4d9fb577,transparent 60%);padding:24px;transition:opacity .8s}.intro-inner{max-width:680px;text-shadow:0 4px 24px #000}.eyebrow{font:10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.intro-inner h1{font:italic clamp(45px,9vw,88px)/.9 Georgia;margin:20px 0;color:#f3f3e9}.intro-inner h1 span{display:block;color:#a9e7ef}.intro-inner p{max-width:510px;margin:0 auto 28px;color:#d2e5e8;font:14px/1.8 Arial}.goldbtn{border:1px solid var(--gold);background:#dfc487;color:#102638;padding:14px 25px;letter-spacing:2px;text-transform:uppercase;font:bold 10px Arial;cursor:pointer}.goldbtn:hover{background:transparent;color:var(--gold)}
+#hud{position:absolute;inset:0;pointer-events:none;display:none;font-family:Arial,sans-serif}.top-hud{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start}.gamebrand{font:italic 22px Georgia;color:#f1e5c6;text-shadow:0 2px 9px #000}.chapter{font:9px Arial;letter-spacing:2px;color:#d7c99f;text-transform:uppercase;margin-top:4px}.objective{position:absolute;top:76px;left:20px;background:#061827b9;border-left:2px solid var(--gold);padding:12px 16px;max-width:290px;backdrop-filter:blur(8px)}.objective small{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.objective div{font:16px Georgia;margin-top:5px}.objective em{font:11px/1.5 Arial;color:#b6cbd0;display:block;margin-top:4px}.interact-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:9px 16px;background:#071827c9;border:1px solid #e8cc8d88;color:#f7e8c4;font:11px Arial;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}.interact-hint.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%);opacity:.65}
+#dialogue{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));background:linear-gradient(110deg,#071827f2,#102e42f2);border:1px solid #d7c18a99;padding:20px 24px 18px;display:none;pointer-events:auto;box-shadow:0 12px 50px #0009}.speaker{font:italic 20px Georgia;color:var(--gold);margin-bottom:8px}.dialogue-text{font:14px/1.7 Arial;color:#e0ebea;min-height:42px}.dialogue-next{display:flex;justify-content:flex-end;margin-top:10px}.dialogue-next button{background:none;border:0;color:var(--gold);font:10px Arial;letter-spacing:2px;cursor:pointer}
+#choicebox{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(650px,calc(100% - 32px));padding:18px;background:#071827f5;border:1px solid #e8cc8d99;display:none;pointer-events:auto}.choice-title{font:italic 22px Georgia;color:var(--gold);margin-bottom:13px}.choice{display:block;width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff2a;color:#e8f1ef;padding:12px;margin:7px 0;font:13px Arial;cursor:pointer}.choice:hover{border-color:var(--gold);background:#e8cc8d18}
+#memory{position:absolute;right:20px;top:82px;padding:10px 13px;background:#061827b9;border:1px solid #d4c18a55;color:#e9dfc3;font:10px Arial;letter-spacing:1px}.memorydots{color:var(--gold);margin-left:8px}
+#fade{position:absolute;inset:0;background:#020912;opacity:0;pointer-events:none;transition:opacity 1.3s;z-index:8}#fade.on{opacity:1}
+#ending{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse,#12384aee,#030b13f7 75%)}#ending .endinner{max-width:620px}#ending h2{font:italic clamp(42px,7vw,68px) Georgia;color:var(--gold);margin:18px 0}#ending p{font:14px/1.9 Arial;color:#d1e0df}#ending .sub{font:10px Arial;letter-spacing:3px;color:#9bcbd2;text-transform:uppercase}
+#controls{position:absolute;bottom:18px;left:18px;display:none;gap:8px;pointer-events:auto;font-family:Arial}.movegrid{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:4px}.movegrid button,.actionbtn{border:1px solid #d5e9ed66;background:#07182799;color:#fff;border-radius:8px;font-size:17px;backdrop-filter:blur(6px);touch-action:none}.movegrid button:nth-child(1){grid-column:2}.movegrid button:nth-child(2){grid-column:1;grid-row:2}.movegrid button:nth-child(3){grid-column:2;grid-row:2}.movegrid button:nth-child(4){grid-column:3;grid-row:2}.actions{display:flex;align-items:flex-end;gap:7px;margin-left:12px}.actionbtn{width:55px;height:55px;border-radius:50%;font-size:10px;letter-spacing:1px;color:var(--gold)}
+#help{position:absolute;right:20px;bottom:20px;color:#d4e4e4aa;font:10px/1.7 Arial;text-align:right;pointer-events:none}
+#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic 24px Georgia;color:#f3e2b8;text-shadow:0 2px 15px #000;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;white-space:normal;width:85%}#toast.show{opacity:1}
+@media(max-width:700px){.top-hud{top:12px;left:12px;right:12px}.objective{top:65px;left:12px;max-width:225px;padding:9px 11px}.objective div{font-size:14px}.objective em{font-size:10px}#memory{top:65px;right:12px;font-size:9px;padding:8px}.interact-hint{bottom:145px}#controls{left:12px;bottom:13px}.movegrid{grid-template-columns:39px 39px 39px;grid-template-rows:39px 39px}.actions{margin-left:5px}.actionbtn{width:48px;height:48px}#help{right:10px;bottom:12px;font-size:8px;max-width:110px}#dialogue{bottom:12px;padding:15px}.dialogue-text{font-size:12px}.speaker{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="gameView"></div><div id="vignette"></div>
+<div id="game"></div>
+<div id="loading"><div class="loadbox"><h1>Fontaine</h1><p>Preparing the stage</p><div class="loadline"><i></i></div></div></div>
+<div id="intro" style="opacity:0;pointer-events:none"><div class="intro-inner"><div class="eyebrow">A small 3D story adventure</div><h1>FURINA <span>BEHIND THE CURTAIN</span></h1><p>Tonight, the theatre is quiet. The audience has gone home, but the city still remembers the performance. Walk through Fontaine, speak to its people, and discover what remains when the applause ends.</p><button class="goldbtn" id="begin">Enter Fontaine</button><div style="font:10px Arial;color:#b5cbd0;margin-top:16px;letter-spacing:1px">WASD / ARROW KEYS TO MOVE · MOUSE TO LOOK · E TO INTERACT</div></div></div>
 <div id="hud">
- <div class="top-left"><div class="overline">Your journey · Fontaine</div><div id="objective">Find Furina</div><div id="progress">The theatre square is quiet tonight.</div></div>
- <div class="top-right">Fontaine <span>✦</span> Blue hour</div>
- <div id="centerPrompt"></div>
+ <div class="top-hud"><div><div class="gamebrand">Furina: Behind the Curtain</div><div class="chapter" id="chapter">Act I · The Stage</div></div><div style="font:9px Arial;color:#d9e9e9;letter-spacing:2px">FONT AINE · 01</div></div>
+ <div class="objective"><small>Current objective</small><div id="objectiveTitle">Explore the plaza</div><em id="objectiveDesc">Find someone who remembers the performance.</em></div>
+ <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>
+ <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
+ <div id="dialogue"><div class="speaker" id="speaker">???</div><div class="dialogue-text" id="dialogueText"></div><div class="dialogue-next"><button id="dialogueContinue">CONTINUE　▼</button></div></div>
+ <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
+ <div id="controls">
+  <div class="movegrid"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+  <div class="actions"><button class="actionbtn" id="touchInteract">TALK</button></div>
+ </div>
+ <div id="help">WASD MOVE · MOUSE LOOK<br>E INTERACT · SHIFT RUN</div>
+ <div id="toast"></div>
 </div>
-<div id="dialogue" role="dialog" aria-modal="true" aria-labelledby="dialogueName">
- <div class="dialogue-head"><div class="dialogue-name" id="dialogueName">Furina</div><div class="dialogue-tag" id="dialogueTag">A quiet conversation</div></div>
- <p id="dialogueText"></p>
- <div class="dialogue-bottom"><span class="dialogue-hint">Take your time. The city is listening.</span><button class="gold-btn" id="dialogueNext" type="button">Continue →</button></div>
-</div>
-<div id="touchControls"><div class="stick-base" id="stickBase"><div class="stick-knob" id="stickKnob"></div></div><button class="touch-action" id="touchAction" type="button">LOOK / USE</button></div>
-<div id="notice"></div>
-<div id="startScreen"><div class="panel"><div class="eyebrow">A small 3D exploration story</div><h1>FURINA <em>BEHIND THE CURTAIN</em></h1><div class="tagline">Every performance has a secret.</div><p class="intro">The opera house has closed, but someone is still waiting in the square. Walk through Fontaine, discover the memories hidden around the city, and follow Furina into the quiet theatre beyond the applause.</p><button class="launch" id="startBtn" type="button">Enter Fontaine</button><div class="controls-copy">W A S D / ARROW KEYS TO WALK · DRAG TO LOOK AROUND<br>PRESS E TO TALK OR INSPECT · MOBILE: JOYSTICK + ACTION BUTTON</div></div></div>
-<div id="endingScreen" style="display:none"><div class="panel"><div class="eyebrow">The final scene</div><h1 style="font-size:clamp(42px,7vw,76px)">WHEN THE <em>CURTAIN FALLS</em></h1><div class="tagline">For the first time, the theatre is quiet.</div><p class="intro" id="endingText"></p><button class="launch" id="restartBtn" type="button">Explore Fontaine again</button></div></div>
-<div id="loadingScreen"><div class="loader"></div><div id="loadingText">Preparing Fontaine…</div></div>
+<div id="fade"></div>
+<div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
 <script type="module">
 import * as THREE from 'three';
-
-const view=document.getElementById('gameView');
-const loading=document.getElementById('loadingScreen');
-const loadingText=document.getElementById('loadingText');
-const hud=document.getElementById('hud');
-const dialogue=document.getElementById('dialogue');
-const prompt=document.getElementById('centerPrompt');
-const notice=document.getElementById('notice');
-let scene,camera,renderer,clock;
-let player,furina;
-let cameraYaw=0,cameraPitch=0.18;
-let insideTheatre=false,hasMetFurina=false,doorUnlocked=false,hasSpokenBackstage=false,finished=false;
-const memories=[false,false,false];
-const memoryObjects=[];
-const keys={};
-const obstacles=[];
-const waterMeshes=[];
-const interactables=[];
-let currentTarget=null;
-let dialogueCallback=null;
-let joystick={x:0,y:0,active:false,pointerId:null};
-let toastTimer=null;
-
-const mat=(color,roughness=0.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const M={
- stone:mat(0x9eb6bd),lightStone:mat(0xd8d9ce),warmStone:mat(0xbabcae),darkStone:mat(0x3b5666),
- navy:mat(0x0e2b45),deepBlue:mat(0x102b50),blue:mat(0x397f9b),cyan:mat(0x8bdbe7,0.35,0.1),
- gold:mat(0xd8bb78,0.42,0.5),goldDark:mat(0x9b7742,0.5,0.45),water:mat(0x167a9a,0.25,0.3),
- glass:new THREE.MeshStandardMaterial({color:0x61c5d7,roughness:0.2,metalness:0.15,transparent:true,opacity:0.65}),
- wood:mat(0x493c3d),red:mat(0x6d263d),red2:mat(0x8c3a4f),green:mat(0x456e62),
- leaf:mat(0x3a7568),leaf2:mat(0x5d8d7a),black:mat(0x101b28),white:mat(0xe9e8e1)
-};
-
-function addMesh(geometry,material,parent=scene,x=0,y=0,z=0){
- const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
-}
-function box(parent,x,y,z,w,h,d,material){
- return addMesh(new THREE.BoxGeometry(w,h,d),material,parent,x,y,z);
-}
-function cylinder(parent,x,y,z,rTop,rBottom,h,material,segments=16){
- return addMesh(new THREE.CylinderGeometry(rTop,rBottom,h,segments),material,parent,x,y,z);
-}
-function sphere(parent,x,y,z,r,material,segments=16){
- return addMesh(new THREE.SphereGeometry(r,segments,12),material,parent,x,y,z);
-}
-function torus(parent,x,y,z,r,tube,material,rx=Math.PI/2){
- const m=addMesh(new THREE.TorusGeometry(r,tube,8,40),material,parent,x,y,z);m.rotation.x=rx;return m;
-}
-function makePlayer(){
- const g=new THREE.Group();
- const coat=mat(0x163d59),trim=mat(0xd9bd82,0.5,0.4),hair=mat(0x164b6e),skin=mat(0xe4c6b1),boots=mat(0x202c3b);
- cylinder(g,0,1.13,0,0.34,0.46,1.05,coat,12);
- sphere(g,0,1.85,0,0.29,skin,14);
- sphere(g,0,2.06,-0.035,0.31,hair,14);
- sphere(g,-0.24,1.91,-0.02,0.18,hair,10);sphere(g,0.23,1.91,-0.02,0.18,hair,10);
- box(g,0,1.54,-0.32,0.38,0.18,0.035,trim);
- const armMat=coat;
- const leftArm=cylinder(g,-0.42,1.35,0,0.11,0.13,0.68,armMat,10);
- const rightArm=cylinder(g,0.42,1.35,0,0.11,0.13,0.68,armMat,10);
- leftArm.rotation.z=-0.12;rightArm.rotation.z=0.12;
- cylinder(g,-0.17,0.39,0.01,0.14,0.15,0.65,boots,10);
- cylinder(g,0.17,0.39,0.01,0.14,0.15,0.65,boots,10);
- box(g,0,0.82,0.27,0.64,0.85,0.07,mat(0x1d5471));
- const collar=torus(g,0,1.68,0,0.24,0.045,trim,0);
- g.position.set(0,0,18);
- scene.add(g);return g;
-}
-function makeFurina(){
- const g=new THREE.Group();
- const coat=mat(0x172d62),blue=mat(0x3e8fb4),hair=mat(0x9cc9dc),hairShade=mat(0x3e83a8),skin=mat(0xf0d3c3),gold=mat(0xe0c487,0.45,0.45);
- cylinder(g,0,1.18,0,0.36,0.44,1.16,coat,14);
- box(g,0,0.83,0.13,0.72,0.82,0.12,blue);
- sphere(g,0,1.98,0,0.29,skin,16);
- sphere(g,0,2.2,-0.04,0.34,hair,16);
- sphere(g,-0.24,1.98,-0.02,0.2,hairShade,12);
- sphere(g,0.24,1.98,-0.02,0.2,hairShade,12);
- // A small theatrical top hat and feather make the silhouette readable.
- cylinder(g,0,2.53,0,0.22,0.34,0.13,coat,12);
- cylinder(g,0,2.64,0,0.23,0.23,0.21,blue,12);
- const feather=addMesh(new THREE.ConeGeometry(0.065,0.52,7),hair,g,0.22,2.75,0);
- feather.rotation.z=-0.5;
- torus(g,0,1.74,0,0.25,0.035,gold,0);
- const arm1=cylinder(g,-0.44,1.39,0,0.11,0.13,0.73,coat,10);
- const arm2=cylinder(g,0.44,1.39,0,0.11,0.13,0.73,coat,10);
- arm1.rotation.z=-0.1;arm2.rotation.z=0.1;
- cylinder(g,-0.17,0.4,0.01,0.13,0.15,0.7,mat(0x1b2946),10);
- cylinder(g,0.17,0.4,0.01,0.13,0.15,0.7,mat(0x1b2946),10);
- // cape panels
- const cape=box(g,0,1.12,0.34,0.75,1.1,0.06,mat(0x203e79));cape.rotation.x=-0.1;
- g.position.set(-7,0,7);scene.add(g);return g;
-}
-function createWater(x,z,width,depth){
- const geo=new THREE.PlaneGeometry(width,depth,24,48);
- const mesh=addMesh(geo,new THREE.MeshStandardMaterial({color:0x176a89,roughness:0.22,metalness:0.25,transparent:true,opacity:0.86}),scene,x,0.05,z);
- mesh.rotation.x=-Math.PI/2;mesh.userData.wave=true;waterMeshes.push(mesh);
- const edge=mat(0x9daeb0);
- box(scene,x-width/2-0.25,0.24,z,0.5,0.48,depth,edge);
- box(scene,x+width/2+0.25,0.24,z,0.5,0.48,depth,edge);
- for(let i=0;i<12;i++){
-  const zz=z-depth/2+4+i*7;
-  const shimmer=addMesh(new THREE.BoxGeometry(width*0.55,0.025,0.055),new THREE.MeshBasicMaterial({color:0xa5e9ee,transparent:true,opacity:0.14}),scene,x,0.09,zz);
- }
-}
-function addLamp(x,z){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- cylinder(g,0,1.5,0,0.07,0.1,3, M.darkStone,8);
- box(g,0,3.02,0,0.62,0.12,0.62,M.goldDark);
- const glass=sphere(g,0,3.42,0,0.34,M.glass,12);
- cylinder(g,0,3.79,0,0.02,0.3,0.35,M.goldDark,8);
- const light=new THREE.PointLight(0x8bdbe7,1.1,11,2);light.position.set(x,3.35,z);scene.add(light);
-}
-function addTree(x,z,scale=1){
- const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);
- cylinder(g,0,1.1,0,0.24,0.35,2.2,mat(0x6a5945),9);
- const a=sphere(g,0,3,0,1.35,M.leaf,10);a.scale.set(1,1.25,1);
- sphere(g,-0.65,2.65,0.15,0.82,M.leaf2,9);sphere(g,0.66,2.8,-0.1,0.86,M.green,9);
- box(g,0,0.18,0,2.3,0.36,2.3,M.warmStone);
-}
-function addBench(x,z,rot=0){
- const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
- box(g,0,0.68,0,2.4,0.18,0.7,M.wood);box(g,0,1.12,-0.27,2.4,0.9,0.16,M.wood);
- for(const x0 of [-0.9,0.9]){box(g,x0,0.34,0,0.16,0.68,0.16,M.goldDark);}
-}
-function createFountain(){
- const g=new THREE.Group();g.position.set(0,0,7);scene.add(g);
- cylinder(g,0,0.25,0,4.2,4.4,0.5,M.lightStone,40);
- torus(g,0,0.53,0,3.85,0.18,M.goldDark);
- cylinder(g,0,0.88,0,2.9,3.25,0.48,M.stone,32);
- cylinder(g,0,1.15,0,2.75,2.75,0.08,M.water,32);
- cylinder(g,0,1.65,0,0.42,0.62,1.1,M.lightStone,16);
- sphere(g,0,2.45,0,0.42,M.cyan,16);
- const jet=cylinder(g,0,2.85,0,0.055,0.08,0.9,M.glass,10);
- const light=new THREE.PointLight(0x59cde5,1.4,12,2);light.position.set(0,3,7);scene.add(light);
- torus(g,0,1.4,0,1.3,0.035,M.gold);
- obstacles.push({x:0,z:7,r:3.2});
-}
-function addBuilding(x,z,w,d,h,bodyColor,roofColor){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- box(g,0,h/2,0,w,h,d,bodyColor);
- box(g,0,h+0.25,0,w+0.8,0.5,d+0.8,roofColor);
- for(let i=-1;i<=1;i++){
-  box(g,i*w*0.28,h*0.56,d/2+0.04,w*0.13,h*0.45,0.1,M.darkStone);
-  box(g,i*w*0.28,h*0.56,d/2+0.11,w*0.105,h*0.4,0.03,M.glass);
- }
- const roof=addMesh(new THREE.ConeGeometry(w*0.72,2.3,4),roofColor,g,0,h+1.45,0);roof.rotation.y=Math.PI/4;
-}
-function buildOperaHouse(){
- // broad stone steps and facade
- for(let i=0;i<4;i++)box(scene,0,0.18+i*0.12,-26.2-i*0.72,25-i*1.3,0.36,1.3,M.lightStone);
- const z=-31.2;
- box(scene,-10.5,7.2,z,17,14.4,1.3,M.lightStone);
- box(scene,10.5,7.2,z,17,14.4,1.3,M.lightStone);
- box(scene,0,12.5,z,5.9,4.2,1.3,M.lightStone);
- box(scene,0,1.9,z-0.04,5.5,3.8,0.35,M.wood);
- box(scene,0,1.9,z-0.25,4.6,3.3,0.08,M.goldDark);
- for(const x of [-16,-11,-6,6,11,16]){
-  cylinder(scene,x,7.2,z+1.1,0.48,0.59,13.1,M.white,18);
-  cylinder(scene,x,0.52,z+1.1,0.75,0.75,0.35,M.goldDark,18);
-  cylinder(scene,x,13.75,z+1.1,0.77,0.77,0.3,M.goldDark,18);
- }
- // triangular pediment
- const shape=new THREE.Shape();shape.moveTo(-20,0);shape.lineTo(20,0);shape.lineTo(0,7);shape.closePath();
- const ped=addMesh(new THREE.ShapeGeometry(shape),M.white,scene,0,14.5,z);
- box(scene,0,14.52,z+0.12,41,0.35,0.5,M.goldDark);
- // rose window
- torus(scene,0,11.25,z+0.88,1.65,0.12,M.goldDark);
- sphere(scene,0,11.25,z+0.82,1.32,M.glass,20);
- // interior, open roof for camera view
- box(scene,0,-0.05,-49,28,0.35,37,M.warmStone);
- box(scene,-14.2,5,-49,0.5,10,37,M.darkStone);
- box(scene,14.2,5,-49,0.5,10,37,M.darkStone);
- box(scene,0,5,-67,28,10,0.5,M.darkStone);
- // gilded wall panels
- for(const x of [-11,-8,8,11])box(scene,x,5.2,-66.65,1.7,6.7,0.12,M.goldDark);
- // stage and curtain
- box(scene,0,0.68,-60,21,1.25,7,M.wood);
- box(scene,0,1.35,-63.4,20,0.2,0.45,M.goldDark);
- box(scene,0,5.5,-64.8,19,8,0.5,M.red);
- for(let x=-9;x<=9;x+=1.1){box(scene,x,5.6,-64.45,0.48,7.8,0.16,(Math.round(x)%2===0?M.red2:M.red));}
- box(scene,-9.7,5.4,-64.2,1.2,8.8,0.5,M.goldDark);box(scene,9.7,5.4,-64.2,1.2,8.8,0.5,M.goldDark);
- // seats in rows
- for(let row=0;row<3;row++)for(let col=-4;col<=4;col++){
-  const x=col*2.2,z0=-43-row*4;
-  box(scene,x,0.65,z0,1.5,0.5,1.5,M.red);
-  box(scene,x,1.05,z0-0.57,1.5,0.9,0.25,M.red2);
-  box(scene,x,0.32,z0,1.4,0.16,1.35,M.goldDark);
- }
- // side balconies and gold rails
- for(const x of [-12.5,12.5]){
-  box(scene,x,4.8,-52,2.4,0.35,20,M.wood);
-  box(scene,x,5.3,-52,2.4,0.1,20,M.goldDark);
-  for(let z0=-61;z0<=-43;z0+=2)box(scene,x,5.7,z0,0.12,0.75,0.12,M.goldDark);
- }
- // makeup mirror, dressing chair and luminous stage marker
- box(scene,-9,1.1,-58,2.4,0.25,1.2,M.wood);
- box(scene,-9,2.4,-58.4,1.7,2.4,0.15,M.goldDark);
- box(scene,-9,2.4,-58.27,1.35,2.05,0.08,M.glass);
- sphere(scene,-9,3.1,-58.15,0.12,M.cyan,10);
- const mirrorLight=new THREE.PointLight(0x7edbe9,1.6,10,2);mirrorLight.position.set(-9,3,-57);scene.add(mirrorLight);
- // chandelier points
- for(const x of [-7,0,7]){
-  const l=new THREE.PointLight(0xffd99a,1.1,16,2);l.position.set(x,8,-50);scene.add(l);
-  cylinder(scene,x,8.9,-50,0.06,0.06,1.3,M.goldDark,8);
- }
-}
-function createLampRow(){
- for(const p of [[-20,14],[20,14],[-20,-12],[20,-12],[-18,-23],[18,-23],[-21,1],[21,1]])addLamp(p[0],p[1]);
-}
-function makeMemoryMarker(x,z,index,title){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- torus(g,0,0.13,0,0.72,0.045,M.gold);
- const gem=addMesh(new THREE.OctahedronGeometry(0.48,0),M.cyan,g,0,1.05,0);
- const core=sphere(g,0,1.05,0,0.19,M.white,10);
- const glow=new THREE.PointLight(0x69d8f0,1.25,8,2);glow.position.set(0,1.2,0);g.add(glow);
- const small=addMesh(new THREE.TorusGeometry(0.95,0.018,6,32),new THREE.MeshBasicMaterial({color:0x9be8f1,transparent:true,opacity:0.7}),g,0,0.5,0);
- small.rotation.x=Math.PI/2;
- memoryObjects[index]={group:g,gem,small};
- interactables.push({kind:'memory',index,title,position:new THREE.Vector3(x,0,z)});
-}
-function addFurinaMarker(){
- const halo=torus(scene,-7,3.4,7,0.7,0.045,M.gold);
- halo.rotation.x=Math.PI/2;
- const light=new THREE.PointLight(0x85deed,0.8,7,2);light.position.set(-7,2.8,7);scene.add(light);
- furina.userData.halo=halo;
-}
-function buildWorld(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x91b8c6);scene.fog=new THREE.Fog(0x9dbdc6,48,125);
- camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,220);
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
- view.appendChild(renderer.domElement);clock=new THREE.Clock();
- const hemi=new THREE.HemisphereLight(0xd8edf1,0x334556,2.0);scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xffe3bd,2.2);sun.position.set(-25,38,24);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;scene.add(sun);
- const moon=new THREE.DirectionalLight(0x7ac7e8,0.8);moon.position.set(20,18,-30);scene.add(moon);
- // plaza base and waterways
- box(scene,0,-0.35,0,56,0.7,100,M.lightStone);
- createWater(-29,-15,8,82);createWater(29,-15,8,82);
- // promenade tiles
- const tileMat=[M.warmStone,M.lightStone,M.stone];
- for(let x=-24;x<=24;x+=4)for(let z=-25;z<=23;z+=4){
-  const t=box(scene,x,0.015,z,3.92,0.04,3.92,tileMat[(Math.abs(x/4+z/4))%3]);
- }
- // ornamental walkway bands
- for(const x of [-22,22])box(scene,x,0.06,-1,0.12,0.06,48,M.goldDark);
- for(const z of [-22,22])box(scene,0,0.06,z,44,0.06,0.12,M.goldDark);
- createFountain();
- addBench(-10,13,Math.PI/2);addBench(10,13,-Math.PI/2);addBench(-18,-3,Math.PI/2);addBench(18,8,-Math.PI/2);
- addTree(-17,15,1);addTree(17,17,1.05);addTree(-19,-17,0.9);addTree(19,-18,0.95);
- addBuilding(-18,-5,7,9,8,M.lightStone,M.red);addBuilding(18,-4,7,9,9,M.lightStone,M.blue);
- addBuilding(-17,-20,8,7,7,M.warmStone,M.deepBlue);addBuilding(17,-20,8,7,7,M.warmStone,M.red);
- createLampRow();
- // canal-side rails
- for(const x of [-24,24]){box(scene,x,0.65,-13,0.3,1.3,74,M.goldDark);for(let z=-48;z<=20;z+=3)box(scene,x,0.7,z,0.1,1.4,0.1,M.gold);}
- buildOperaHouse();
- // theatre entrance side lamps
- addLamp(-7,-25);addLamp(7,-25);
- player=makePlayer();
- furina=makeFurina();addFurinaMarker();
- makeMemoryMarker(0,2,0,'A quiet fountain');
- makeMemoryMarker(13,-5,1,'A public poster');
- makeMemoryMarker(-13,-14,2,'A forgotten script');
- // stage interaction marker
- const stageRing=torus(scene,0,1.45,-58,1.45,0.06,M.cyan);stageRing.position.y=1.46;
- const stageGlow=new THREE.PointLight(0x67d6e8,1.35,11,2);stageGlow.position.set(0,2,-58);scene.add(stageGlow);
- interactables.push({kind:'stage',title:'The spotlight',position:new THREE.Vector3(0,0,-58)});
- // doorway visual panels open when unlocked
- const doorLeft=box(scene,-1.42,2,-31.05,2.65,4.1,0.28,M.wood);
- const doorRight=box(scene,1.42,2,-31.05,2.65,4.1,0.28,M.wood);
- interactables.push({kind:'door',title:'The opera house entrance',position:new THREE.Vector3(0,0,-25.3),doors:[doorLeft,doorRight]});
- scene.userData.doorObjects=[doorLeft,doorRight];
- interactables.push({kind:'furina',title:'Furina',getPosition:()=>furina.position});
- camera.position.set(0,7,28);camera.lookAt(0,1.5,10);
-}
-function distance2D(a,b){return Math.hypot(a.x-b.x,a.z-b.z);}
-function setObjective(main,sub){document.getElementById('objective').textContent=main;document.getElementById('progress').textContent=sub;}
-function showDialogue(name,tag,text,callback){
- document.getElementById('dialogueName').textContent=name;document.getElementById('dialogueTag').textContent=tag;document.getElementById('dialogueText').textContent=text;dialogueCallback=callback||null;dialogue.classList.add('show');prompt.style.display='none';
-}
-function closeDialogue(){dialogue.classList.remove('show');const cb=dialogueCallback;dialogueCallback=null;if(cb)cb();}
-document.getElementById('dialogueNext').addEventListener('click',closeDialogue);
-function showNotice(text){notice.textContent=text;notice.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>notice.classList.remove('show'),1700);}
-function getEligibleTargets(){
- const list=[];
- if(!insideTheatre){
-  if(!hasMetFurina||memories.every(Boolean))list.push(interactables.find(x=>x.kind==='furina'));
-  if(hasMetFurina)interactables.filter(x=>x.kind==='memory'&&!memories[x.index]).forEach(x=>list.push(x));
-  if(doorUnlocked)list.push(interactables.find(x=>x.kind==='door'));
- }else{
-  if(!hasSpokenBackstage)list.push(interactables.find(x=>x.kind==='furina'));
-  if(hasSpokenBackstage&&!finished)list.push(interactables.find(x=>x.kind==='stage'));
- }
- return list.filter(Boolean);
-}
-function nearestTarget(){
- let best=null,bestD=4.2;
- for(const item of getEligibleTargets()){
-  const p=item.getPosition?item.getPosition():item.position;
-  const d=distance2D(player.position,p);
-  if(d<bestD){best=item;bestD=d;}
- }
- return best;
-}
-function renderPrompt(){
- currentTarget=nearestTarget();
- if(!currentTarget||dialogue.classList.contains('show')){prompt.style.display='none';return;}
- const labels={furina:'Talk to Furina',memory:'Discover memory',door:'Enter the opera house',stage:'Step into the spotlight'};
- prompt.innerHTML='<kbd>E</kbd>'+labels[currentTarget.kind];prompt.style.display='block';
-}
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x536575,2.1));
+const sun=new THREE.DirectionalLight(0xffe7bd,2.3);sun.position.set(-30,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;scene.add(sun);
+const mats={stone:new THREE.MeshStandardMaterial({color:0xb9c7c5,roughness:.82}),pale:new THREE.MeshStandardMaterial({color:0xe1e6dd,roughness:.75}),blue:new THREE.MeshStandardMaterial({color:0x4b8295,roughness:.55}),roof:new THREE.MeshStandardMaterial({color:0x244c65,roughness:.68}),gold:new THREE.MeshStandardMaterial({color:0xd5b36c,metalness:.55,roughness:.35}),dark:new THREE.MeshStandardMaterial({color:0x173447,roughness:.8}),water:new THREE.MeshStandardMaterial({color:0x329ab5,roughness:.18,metalness:.25,transparent:true,opacity:.88}),grass:new THREE.MeshStandardMaterial({color:0x638b79,roughness:1}),white:new THREE.MeshStandardMaterial({color:0xf0eee2,roughness:.7})};
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,seg=16,parent=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function sphere(r,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function building(x,z,w,d,h,style=0){const wall=style===1?mats.pale:mats.stone;box(w,h,d,wall,x,h/2,z);box(w+1,.35,d+1,mats.gold,x,h,z);const roof=cyl(0,w*.74,2.8,mats.roof,x,h+1.35,z,4);roof.rotation.y=Math.PI/4;for(let i=-1;i<=1;i++){box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z-d/2-.03);box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z+d/2+.03)}box(w*.3,h*.46,.12,mats.dark,x,h*.35,z-d/2-.12);box(w*.3,h*.46,.12,mats.dark,x,h*.35,z+d/2+.12);for(let j=0;j<Math.floor(w/5);j++){box(.16,h*.82,.16,mats.gold,x-w*.38+j*4,h*.45,z-d/2-.15);}}
+/* Ground and walkable city island */
+box(170,1,170,mats.grass,0,-.8,0);
+box(72,.35,66,mats.stone,0,-.25,0);
+box(22,.42,66,mats.water,-47,-.45,0);box(22,.42,66,mats.water,47,-.45,0);box(116,.42,16,mats.water,0,-.45,42);
+box(22,.5,13,mats.pale,0,-.05,40);
+box(26,.28,34,mats.pale,0,-.05,0);
+box(18,.32,18,mats.pale,0,-.02,-20);
+for(let i=-2;i<=2;i++){box(2,.12,66,mats.pale,i*7,-.02,0);box(72,.12,2,mats.pale,0,-.02,i*7)}
+/* canalside rails and bridges */
+for(let x of [-58,-36,36,58])for(let z=-28;z<32;z+=7){cyl(.18,.18,1.2,mats.gold,x,.65,z,8);box( .2,.2,7,mats.gold,x,.95,z+3.5)}
+for(let z of [-35,35]){box(22,.5,7,mats.pale,0,0,z);for(let x=-10;x<=10;x+=5)cyl(.15,.15,1.1,mats.gold,x,.7,z,8)}
+/* Fontaine-inspired civic architecture */
+building(-20,-26,18,16,17,1);building(20,-26,18,16,17,0);building(-20,25,18,15,14,0);building(20,25,18,15,14,1);
+building(-61,-26,15,18,22,0);building(61,-26,15,18,22,1);building(-61,25,15,18,19,1);building(61,25,15,18,19,0);
+/* Opera house on the north end */
+cyl(18,20,1.8,mats.pale,0,.7,-54,32);cyl(15,15,10,mats.white,0,6,-54,32);cyl(17,17,1,mats.gold,0,11,-54,32);const dome=sphere(15,mats.blue,0,15,-54);dome.scale.y=.68;box(5,9,1,mats.dark,0,5,-38);box(8,1,1,mats.gold,0,10,-38);for(let i=-5;i<=5;i++){cyl(.22,.22,8,mats.gold,i*2.5,5,-37,10);}
+/* fountains */
+function fountain(x,z){cyl(5,5,.7,mats.pale,x,.4,z,32);cyl(3.8,3.8,.3,mats.water,x,.82,z,32);cyl(1.2,1.5,2,mats.gold,x,1.8,z,16);sphere(.7,mats.water,x,3.1,z);for(let i=0;i<8;i++){let a=i*Math.PI/4;const s=sphere(.13,mats.water,x+Math.cos(a)*2.6,1.8,z+Math.sin(a)*2.6);s.userData.float=true;}}
+fountain(-23,0);fountain(23,0);
+/* lamps and trees */
+function lamp(x,z){cyl(.12,.2,4,mats.dark,x,2,z);cyl(.55,.42,.35,mats.gold,x,4.1,z);const l=sphere(.34,new THREE.MeshStandardMaterial({color:0xffe2a1,emissive:0xffc45a,emissiveIntensity:1.4}),x,4.55,z);const light=new THREE.PointLight(0xffd58a,1.2,11);light.position.set(x,4.5,z);scene.add(light);}
+for(let x of [-31,31])for(let z of [-31,-12,12,31])lamp(x,z);
+function tree(x,z){cyl(.28,.4,3,mats.roof,x,1.5,z);const crown=sphere(2.2,new THREE.MeshStandardMaterial({color:0x568d83,roughness:1}),x,4,z);crown.scale.set(1,1.25,1);crown.castShadow=true}
+for(let x of [-31,31])for(let z of [-26,-12,13,28])tree(x,z);
+/* stage plaza: a small outdoor performance platform */
+cyl(10,10,.8,mats.gold,0,.45,13,32);cyl(9.5,9.5,.6,mats.pale,0,1.1,13,32);box(16,.25,2,mats.gold,0,1.45,4);for(let x of [-7,7]){cyl(.3,.3,7,mats.gold,x,4.8,4);sphere(.6,mats.gold,x,8.4,4)}
+/* avatar: a stylised traveller silhouette */
+const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
+const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
+const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
+/* NPC helpers */
+const interactables=[];function npc(name,x,z,color,role,lines){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(.38,.48,1.2,new THREE.MeshStandardMaterial({color}),0,1.1,0,12,g);sphere(.29,skinMat,0,1.95,0,g);sphere(.33,new THREE.MeshStandardMaterial({color:0x29394c}),0,2.13,-.06,g).scale.y=.55;const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.035,8,32),mats.gold);ring.rotation.x=Math.PI/2;ring.position.y=.08;g.add(ring);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.7}));marker.position.y=3;g.add(marker);interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});return g}
+npc('Marcel',-13,-4,0x6b8792,'Stage technician',['The opera house is closed tonight. Strange, isn’t it? For years, the whole city seemed to revolve around one person.','Furina? She always knew how to command a stage. But I sometimes wondered what happened after the audience went home.','I found something backstage. It looks like a page from an old script. You should take a look.']);
+npc('Claudine',15,8,0x9a6d78,'A café owner',['People still talk about her performances. Some remember the spectacle. Others remember the person.','I used to see her sitting by the canal after dark. No cameras, no audience. Just someone enjoying a little quiet.','There is a ticket near the fountain. It was left here on the night of her final performance.']);
+npc('Luc',-13,27,0x667c9a,'A young visitor',['I never understood why everyone expected her to smile all the time.','If someone makes you laugh, does that mean you know them?','I saw a small blue ornament near the opera house entrance. Maybe it belongs to her.']);
+/* collectable memory objects */
+function memoryObject(x,y,z,kind,label){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);let obj;if(kind==='script'){obj=box(.75,.95,.12,new THREE.MeshStandardMaterial({color:0xe7d8b5}),0,0,0,g);for(let i=0;i<3;i++)box(.45,.025,.02,mats.gold,0,.2-i*.2,.08,g)}else if(kind==='ticket'){obj=box(.9,.5,.08,new THREE.MeshStandardMaterial({color:0x83b9c5}),0,0,0,g);obj.rotation.z=.08}else{obj=sphere(.38,new THREE.MeshStandardMaterial({color:0x78cbd5,metalness:.25,roughness:.2,emissive:0x1c7188,emissiveIntensity:.4}),0,0,0,g);const tor=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),mats.gold);g.add(tor)}const glow=new THREE.PointLight(0x8beaff,1.4,5);glow.position.y=1;g.add(glow);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.15),new THREE.MeshBasicMaterial({color:0xc5f6ff}));marker.position.y=1.15;g.add(marker);interactables.push({mesh:g,marker,name:label,kind:'memory',memory:kind});}
+memoryObject(0,1.9,-36,'script','A page from the script');
+memoryObject(-19,1.8,1,'ticket','An old theatre ticket');
+memoryObject(0,1.9,-68,'ornament','A blue ornament');
+/* backstage door and reflection point */
+const door=box(5,8,.5,mats.dark,0,4,-37);box(5.5,.25,.8,mats.gold,0,8,-37);const doorMark=sphere(.22,mats.gold,0,4,-36.6);interactables.push({mesh:door,marker:doorMark,name:'The backstage entrance',kind:'door'});
+const pool=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),mats.water);pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,31);scene.add(pool);
+/* particles */
+const particleGeo=new THREE.BufferGeometry(),particleCount=320,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*120;positions[i*3+1]=Math.random()*22+1;positions[i*3+2]=(Math.random()-.5)*120}particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd5f4f3,size:.13,transparent:true,opacity:.48}));scene.add(particles);
+/* controls */
+const keys={},touch={forward:false,back:false,left:false,right:false};let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape'){closeDialogue()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!started)return;dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!started||$('dialogue').style.display==='block')return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.05,Math.min(.65,pitch+dy*.003))});renderer.domElement.addEventListener('pointerup',()=>dragging=false);
+document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>touch[k]=false))});
+$('touchInteract').addEventListener('click',interact);$('dialogueContinue').addEventListener('click',nextDialogue);
+function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function openDialogue(name,lines,after){dialogueQueue=lines;dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';showLine()}
+let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　▼'}
+function nextDialogue(){if(dialogueIndex<dialogueQueue.length-1){dialogueIndex++;showLine()}else{closeDialogue();if(dialogueAfter){const f=dialogueAfter;dialogueAfter=null;f()}}}
+function closeDialogue(){$('dialogue').style.display='none'}
+function openChoice(title,opts){choiceOpen=true;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{choiceOpen=false;$('choicebox').style.display='none';storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block'}
+function applyChoice(value){toast(value==='truth'?'You chose to be honest.':'The memory stays with you.');if(value==='truth')storyChoice='truth';else storyChoice='mask';setObjective('Find the final memory','The old theatre holds one last secret.');}
+function setObjective(title,desc){$('objectiveTitle').textContent=title;$('objectiveDesc').textContent=desc}
+function updateMemory(){const chars=['○','○','○'];[0,1,2].forEach(i=>{if(memories.size>i)chars[i]='●'});$('memoryCount').textContent=chars.join(' ')}
 function interact(){
- if(dialogue.classList.contains('show'))return;
- const target=nearestTarget();if(!target)return;
- if(target.kind==='furina')talkToFurina();
- if(target.kind==='memory')discoverMemory(target.index);
- if(target.kind==='door')enterTheatre();
- if(target.kind==='stage')finishStory();
-}
-function talkToFurina(){
- if(!insideTheatre&&!hasMetFurina){
-  showDialogue('Furina','A voice beside the fountain','Oh! You startled me. The theatre is closed, you know. No audience, no applause… just the sound of water. I suppose that is rather peaceful.\n\nI used to think the most frightening thing was forgetting my lines. Now I wonder what happens when there is no script at all.',()=>{
-   hasMetFurina=true;setObjective('Find the three memories','Explore the square. Look for the blue echoes of Furina’s past.');showNotice('A quiet story begins…');
-  });return;
+ if(!started||ending||$('dialogue').style.display==='block'||choiceOpen)return;
+ if(!currentTarget){toast('There is nothing nearby to interact with.');return}
+ const t=currentTarget;
+ if(t.kind==='npc'){
+  if(t.name==='Marcel'&&!memories.has('script')){openDialogue(t.name,t.lines,()=>{collect('script','A page from the script');});return}
+  if(t.name==='Claudine'&&!memories.has('ticket')){openDialogue(t.name,t.lines,()=>{collect('ticket','An old theatre ticket');});return}
+  if(t.name==='Luc'&&!memories.has('ornament')){openDialogue(t.name,t.lines,()=>{collect('ornament','A blue ornament');});return}
+  openDialogue(t.name,t.lines.slice(0,2));return;
  }
- if(!insideTheatre&&hasMetFurina&&!memories.every(Boolean)){
-  showDialogue('Furina','A small request','There are memories scattered around this square. Little things I left behind when I was still playing my part. Would you find them? I would like to remember the city as it was… before the final curtain.',()=>{});
-  return;
- }
- if(!insideTheatre&&memories.every(Boolean)&&!doorUnlocked){
-  showDialogue('Furina','The final invitation','You found them. The fountain, the poster, the script… They are ordinary things, really. Perhaps that is why I kept them.\n\nThere is one place I have not visited since the last performance. Come with me. The theatre is still here, even when the audience has gone.',()=>{
-   doorUnlocked=true;furina.position.set(-7,0,-54);furina.rotation.y=0;
-   const doors=scene.userData.doorObjects;doors[0].visible=false;doors[1].visible=false;
-   setObjective('Enter the opera house','The doors are open. Walk towards the stage.');showNotice('The theatre doors have opened.');
-  });return;
- }
- if(insideTheatre&&!hasSpokenBackstage){
-  showDialogue('Furina','Backstage, at last','It feels smaller without the lights. I spent so long imagining what everyone in the audience thought of me. I forgot there was a person standing here, too.\n\nI do not know what comes after this. But I think I would like to find out without pretending.',()=>{
-   hasSpokenBackstage=true;setObjective('Step into the spotlight','Walk to the centre of the stage. One last moment remains.');showNotice('The stage is waiting for you.');
-  });return;
- }
+ if(t.kind==='memory'){collect(t.memory,t.name);return}
+ if(t.kind==='door'){if(memories.size<3){openDialogue('The backstage door',['The door is locked. Three memories seem to belong together. Perhaps the people in the plaza can help you find them.']);}else{enterBackstage()}}
 }
-function discoverMemory(i){
- if(memories[i])return;
- memories[i]=true;const o=memoryObjects[i];o.group.visible=false;
- const texts=[
-  ['The fountain remembers','A little note is tucked between the stones: “I used to come here after every performance. The water never asked me to smile. It simply kept flowing.”'],
-  ['A face on every poster','The poster is faded at the edges. Her name is printed in enormous letters, surrounded by golden stars. On the back, in a much smaller hand: “I hope someone remembers the person, not only the name.”'],
-  ['The forgotten script','A torn page lies beneath the old theatre wall. The final line has been crossed out and rewritten: “When the curtain falls, I want to choose my own words.”']
- ];
- showDialogue(texts[i][0],'Memory discovered',texts[i][1],()=>{
-  const count=memories.filter(Boolean).length;
-  if(count===3)setObjective('Return to Furina','All three memories are found. She is waiting near the fountain.');
-  else setObjective('Find the three memories',count+' of 3 memories discovered. Keep exploring the square.');
- });
-}
-function enterTheatre(){
- if(!doorUnlocked)return;
- insideTheatre=true;player.position.set(0,0,-37);player.rotation.y=0;cameraYaw=0;
- setObjective('Find Furina backstage','The empty opera house stretches ahead. Follow the warm lights.');
- showNotice('The world grows quiet behind the doors.');
-}
-function finishStory(){
- if(finished)return;finished=true;
- showDialogue('Furina','The final performance','The stage is quiet. No applause, no judgement, no role to maintain. Just a person standing beneath the lights, wondering what tomorrow might look like.\n\n“Thank you for walking with me. I think… I am ready to leave the stage now.”',()=>{
-  document.getElementById('endingText').textContent='You explored the square, gathered the memories, and followed Furina into the theatre. The world does not end when the performance does. Outside, Fontaine is still moving: the water flows, the lights are on, and a new day is waiting. This time, the next story does not have to be written by an audience.';
-  document.getElementById('endingScreen').style.display='flex';hud.style.display='none';document.getElementById('touchControls').style.display='none';prompt.style.display='none';
- });
-}
-function setMovement(e,down){
- const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','e',' '].includes(k))e.preventDefault();
- keys[k]=down;if(down&&k==='e')interact();
-}
-window.addEventListener('keydown',e=>setMovement(e,true),{passive:false});
-window.addEventListener('keyup',e=>setMovement(e,false));
-window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
-const stickBase=document.getElementById('stickBase'),stickKnob=document.getElementById('stickKnob');
-function resetStick(){joystick.x=0;joystick.y=0;joystick.active=false;joystick.pointerId=null;stickKnob.style.transform='translate(0px,0px)';}
-stickBase.addEventListener('pointerdown',e=>{e.preventDefault();joystick.active=true;joystick.pointerId=e.pointerId;stickBase.setPointerCapture(e.pointerId);updateStick(e);});
-stickBase.addEventListener('pointermove',e=>{if(joystick.active&&e.pointerId===joystick.pointerId)updateStick(e);});
-stickBase.addEventListener('pointerup',resetStick);stickBase.addEventListener('pointercancel',resetStick);
-function updateStick(e){const r=stickBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max;dy=dy/len*max;}joystick.x=dx/max;joystick.y=dy/max;stickKnob.style.transform='translate('+dx+'px,'+dy+'px)';}
-document.getElementById('touchAction').addEventListener('click',interact);
-// Drag on the world to orbit the camera. The joystick itself handles movement.
-let looking=false,lastX=0,lastY=0;
-rendererPointerSetup();
-function rendererPointerSetup(){
- const el=view;
- el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;looking=true;lastX=e.clientX;lastY=e.clientY;});
- window.addEventListener('pointerup',()=>looking=false);
- window.addEventListener('pointermove',e=>{if(!looking)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;cameraYaw-=dx*0.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*0.002,-0.12,0.62);});
- el.addEventListener('contextmenu',e=>e.preventDefault());
-}
-function updatePlayer(dt){
- let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joystick.y;
- let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joystick.x;
- const len=Math.hypot(forward,side);if(len>1){forward/=len;side/=len;}
- const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw);
- const dx=fx*forward+rx*side,dz=fz*forward+rz*side;
- const moving=Math.hypot(dx,dz)>0.05;
- if(moving){
-  const speed=insideTheatre?5.1:6.0;
-  let nx=player.position.x+dx*speed*dt,nz=player.position.z+dz*speed*dt;
-  if(insideTheatre){nx=THREE.MathUtils.clamp(nx,-12.5,12.5);nz=THREE.MathUtils.clamp(nz,-64,-35.5);}
-  else{nx=THREE.MathUtils.clamp(nx,-22.4,22.4);nz=THREE.MathUtils.clamp(nz,-26,23);}
-  let blocked=false;
-  if(!insideTheatre)for(const ob of obstacles){if(Math.hypot(nx-ob.x,nz-ob.z)<ob.r+0.55){blocked=true;break;}}
-  if(!blocked){player.position.x=nx;player.position.z=nz;}
-  player.rotation.y=Math.atan2(-dx,-dz);
-  const bob=Math.sin(clock.elapsedTime*11)*0.045;player.position.y=Math.abs(bob);
-  player.children[6].rotation.x=Math.sin(clock.elapsedTime*10)*0.08;
- }else{player.position.y=THREE.MathUtils.lerp(player.position.y,0,0.15);}
-}
-function updateCamera(dt){
- const distance=insideTheatre?7.2:8.5;
- const desired=new THREE.Vector3(
-  player.position.x+Math.sin(cameraYaw)*distance,
-  player.position.y+4.2+cameraPitch*6,
-  player.position.z+Math.cos(cameraYaw)*distance
- );
- camera.position.lerp(desired,1-Math.pow(0.001,dt));
- const target=new THREE.Vector3(player.position.x,player.position.y+1.25,player.position.z);
- camera.lookAt(target);
-}
-function animateWater(t){
- for(const mesh of waterMeshes){
-  const p=mesh.geometry.attributes.position;
-  for(let i=0;i<p.count;i++){
-   const x=p.getX(i),y=p.getY(i);
-   p.setZ(i,Math.sin(x*0.6+t*1.3)*0.055+Math.cos(y*0.38+t)*0.045);
-  }
-  p.needsUpdate=true;mesh.geometry.computeVertexNormals();
- }
-}
-function animate(){
- requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),0.035);
- updatePlayer(dt);updateCamera(dt);animateWater(clock.elapsedTime);
- if(furina){furina.position.y=Math.sin(clock.elapsedTime*1.5)*0.035;}
- if(furina&&furina.userData.halo){furina.userData.halo.position.set(furina.position.x,3.35+Math.sin(clock.elapsedTime*1.7)*0.12,furina.position.z);furina.userData.halo.rotation.z=clock.elapsedTime*0.35;}
- if(memoryObjects.length)memoryObjects.forEach((o,i)=>{if(o&&o.group.visible){o.gem.rotation.y+=dt*0.8;o.gem.rotation.x+=dt*0.35;o.small.rotation.z+=dt*0.4;o.group.position.y=0.12+Math.sin(clock.elapsedTime*2+i)*0.12;}});
- if(!dialogue.classList.contains('show'))renderPrompt();
- renderer.render(scene,camera);
-}
-function resize(){if(!camera||!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));}
-window.addEventListener('resize',resize);
-function startGame(){document.getElementById('startScreen').style.display='none';hud.style.display='block';document.getElementById('touchControls').style.display='block';setObjective('Find Furina','She is standing near the fountain in the town square.');showNotice('Fontaine · Blue hour');}
-document.getElementById('startBtn').addEventListener('click',startGame);
-document.getElementById('restartBtn').addEventListener('click',()=>location.reload());
-try{
- buildWorld();
- animate();
- loading.style.display='none';
-}catch(err){
- console.error(err);loadingText.textContent='The 3D world could not start. Please reload or try a modern browser.';
-}
+function collect(id,label){if(memories.has(id))return;memories.add(id);updateMemory();toast('Memory recovered: '+label);interactables.forEach(t=>{if(t.memory===id){t.mesh.visible=false}});if(memories.size===1)setObjective('Find the other memories','Listen to the people around the plaza.');if(memories.size===2)setObjective('One last memory','The opera house is waiting.');if(memories.size===3){setObjective('Return to the opera house','The backstage door can now be opened.');openDialogue('A memory returns',['The fragments begin to form a story. A performance. A promise. A person who was never allowed to stop playing her part.']);}}
+function enterBackstage(){ $('fade').classList.add('on');setTimeout(()=>{player.position.set(0,0,-44);scene.fog.density=.018;scene.background.set(0x071522);sun.intensity=.65;scene.traverse(o=>{if(o.isMesh&&o.material===mats.water)o.material=mats.dark});$('chapter').textContent='Act IV · Behind the Mask';setObjective('Discover the truth','The stage is empty. What remains when nobody is watching?');$('fade').classList.remove('on');openDialogue('The empty theatre',['The applause is gone. The lights have dimmed. You stand where thousands once watched Furina perform.','The memories reveal no simple answer. They reveal years of responsibility, loneliness, sacrifice, and the fear of disappointing an entire nation.','For so long, the world knew the performer. But what did it know about the person?'],()=>{openChoice('If Furina could choose what comes next…',[{label:'Let the world finally see the person behind the mask.',value:'truth'},{label:'Keep the memories private and let her begin again quietly.',value:'quiet'}])})},1300)}
+function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
+function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
+function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending)return;let f=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);let side=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const v=new THREE.Vector3(side,0,-f);if(v.lengthSq()>0){v.normalize();const speed=(keys.shift?9:5.5);const angle=Math.atan2(v.x,v.z)+yaw;player.position.x+=Math.sin(angle)*speed*dt;player.position.z+=Math.cos(angle)*speed*dt;player.rotation.y=angle;player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}player.position.x=THREE.MathUtils.clamp(player.position.x,-31,31);player.position.z=THREE.MathUtils.clamp(player.position.z,-33,33);if(player.position.z<-37&&Math.abs(player.position.x)<3&&memories.size===3){player.position.z=-37}}
+function updateCamera(dt){const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
+function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
+camera.position.set(0,6,38);camera.lookAt(0,1,20);animate();
+$('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0;$('intro').style.pointerEvents='none';$('hud').style.display='block';if(innerWidth<800)$('controls').style.display='flex';setObjective('Explore the plaza','Find someone who remembers Furina’s final performance.');toast('Fontaine awaits. Explore freely.');});
+$('restart').addEventListener('click',()=>location.reload());
+$('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body>
 </html>
