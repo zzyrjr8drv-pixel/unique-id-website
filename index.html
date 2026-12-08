@@ -1,13 +1,384 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#071827">
-<meta http-equiv="refresh" content="0;url=./furina-3d/">
-<title>Furina: Behind the Curtain</title>
+<title>Furina: Behind the Curtain — Fontaine</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#173b51,#061421 68%,#020811);color:#eef4f2;font-family:Georgia,serif;text-align:center;padding:24px}.card{max-width:620px;padding:44px 28px;border:1px solid #c7ae7a88;background:#071827d9;box-shadow:0 20px 70px #0008;border-radius:8px 24px}p{font:14px/1.8 Arial;color:#c5d8da}a{display:inline-block;margin-top:18px;padding:14px 24px;border:1px solid #e6cb91;background:#d8bd82;color:#13283a;text-decoration:none;font:bold 12px Arial;letter-spacing:2px;border-radius:999px}small{display:block;margin-top:20px;color:#9bb7bf;font:11px Arial}
+:root{--gold:#e8cc8d;--ice:#eaf7f8;--muted:#a9c5cf;--navy:#071827}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071827;color:var(--ice);font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;touch-action:none}
+#game{position:fixed;inset:0}#loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse,#245c76,#071827 72%);transition:opacity .8s}.loadbox{text-align:center}.loadbox h1{font:italic 52px Georgia;color:var(--gold);margin:0 0 8px}.loadbox p{font:11px Arial;letter-spacing:3px;color:#c0d9df;text-transform:uppercase}.loadline{height:2px;width:190px;background:#ffffff25;margin:24px auto;overflow:hidden}.loadline i{display:block;height:100%;width:0;background:var(--gold);animation:load 1.5s ease forwards}@keyframes load{to{width:100%}}
+#intro{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#061827b5,#06182745),radial-gradient(ellipse at 50% 60%,#4d9fb577,transparent 60%);padding:24px;transition:opacity .8s}.intro-inner{max-width:680px;text-shadow:0 4px 24px #000}.eyebrow{font:10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.intro-inner h1{font:italic clamp(45px,9vw,88px)/.9 Georgia;margin:20px 0;color:#f3f3e9}.intro-inner h1 span{display:block;color:#a9e7ef}.intro-inner p{max-width:510px;margin:0 auto 28px;color:#d2e5e8;font:14px/1.8 Arial}.goldbtn{border:1px solid var(--gold);background:#dfc487;color:#102638;padding:14px 25px;letter-spacing:2px;text-transform:uppercase;font:bold 10px Arial;cursor:pointer}.goldbtn:hover{background:transparent;color:var(--gold)}
+#hud{position:absolute;inset:0;pointer-events:none;display:none;font-family:Arial,sans-serif}.top-hud{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start}.gamebrand{font:italic 22px Georgia;color:#f1e5c6;text-shadow:0 2px 9px #000}.chapter{font:9px Arial;letter-spacing:2px;color:#d7c99f;text-transform:uppercase;margin-top:4px}.objective{position:absolute;top:76px;left:20px;background:#061827b9;border-left:2px solid var(--gold);padding:12px 16px;max-width:320px;backdrop-filter:blur(8px)}.objective small{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.objective div{font:16px Georgia;margin-top:5px}.objective em{font:11px/1.5 Arial;color:#b6cbd0;display:block;margin-top:4px}.interact-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:9px 16px;background:#071827c9;border:1px solid #e8cc8d88;color:#f7e8c4;font:11px Arial;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}.interact-hint.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%);opacity:.65}
+#dialogue{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));background:linear-gradient(110deg,#071827f2,#102e42f2);border:1px solid #d7c18a99;padding:20px 24px 18px;display:none;pointer-events:auto;box-shadow:0 12px 50px #0009}.speaker{font:italic 20px Georgia;color:var(--gold);margin-bottom:8px}.dialogue-text{font:14px/1.7 Arial;color:#e0ebea;min-height:42px}.dialogue-next{display:flex;justify-content:flex-end;margin-top:10px}.dialogue-next button{background:none;border:0;color:var(--gold);font:10px Arial;letter-spacing:2px;cursor:pointer}
+#choicebox{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(650px,calc(100% - 32px));padding:18px;background:#071827f5;border:1px solid #e8cc8d99;display:none;pointer-events:auto}.choice-title{font:italic 22px Georgia;color:var(--gold);margin-bottom:13px}.choice{display:block;width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff2a;color:#e8f1ef;padding:12px;margin:7px 0;font:13px Arial;cursor:pointer}.choice:hover,.choice.selected{border-color:var(--gold);background:#e8cc8d24;box-shadow:inset 3px 0 0 var(--gold)}
+#memory{position:absolute;right:20px;top:82px;padding:10px 13px;background:#061827b9;border:1px solid #d4c18a55;color:#e9dfc3;font:10px Arial;letter-spacing:1px}.memorydots{color:var(--gold);margin-left:8px}
+#fade{position:absolute;inset:0;background:#020912;opacity:0;pointer-events:none;transition:opacity 1.3s;z-index:8}#fade.on{opacity:1}
+#ending{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse,#12384aee,#030b13f7 75%)}#ending .endinner{max-width:620px}#ending h2{font:italic clamp(42px,7vw,68px) Georgia;color:var(--gold);margin:18px 0}#ending p{font:14px/1.9 Arial;color:#d1e0df}#ending .sub{font:10px Arial;letter-spacing:3px;color:#9bcbd2;text-transform:uppercase}
+#controls{position:absolute;bottom:18px;left:18px;display:none;gap:8px;pointer-events:auto;font-family:Arial;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}.movegrid{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:5px}.movegrid button,.actionbtn{border:1px solid #d5e9ed88;background:#071827c9;color:#fff;border-radius:10px;font-size:19px;backdrop-filter:blur(6px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.movegrid button:active{background:#e8cc8d55;border-color:var(--gold)}.movegrid button:nth-child(1){grid-column:2}.movegrid button:nth-child(2){grid-column:1;grid-row:2}.movegrid button:nth-child(3){grid-column:2;grid-row:2}.movegrid button:nth-child(4){grid-column:3;grid-row:2}.actions{display:flex;align-items:flex-end;gap:7px;margin-left:12px}.actionbtn{width:55px;height:55px;border-radius:50%;font-size:10px;letter-spacing:1px;color:var(--gold)}
+#help{position:absolute;right:20px;bottom:20px;color:#d4e4e4aa;font:10px/1.7 Arial;text-align:right;pointer-events:none}
+#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic 24px Georgia;color:#f3e2b8;text-shadow:0 2px 15px #000;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;white-space:normal;width:85%}#toast.show{opacity:1}
+@media(max-width:700px){.movegrid{grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px}.top-hud{top:12px;left:12px;right:12px}.objective{top:65px;left:12px;max-width:225px;padding:9px 11px}.objective div{font-size:14px}.objective em{font-size:10px}#memory{top:65px;right:12px;font-size:9px;padding:8px}.interact-hint{bottom:145px}#controls{left:12px;bottom:13px}.movegrid{grid-template-columns:39px 39px 39px;grid-template-rows:39px 39px}.actions{margin-left:5px}.actionbtn{width:48px;height:48px}#help{right:10px;bottom:12px;font-size:8px;max-width:110px}#dialogue{bottom:12px;padding:15px}.dialogue-text{font-size:12px}.speaker{font-size:18px}}
+
+/* cinematic interface */
+:root{--gold:#f1d79a;--glass:rgba(5,20,34,.82);--line:rgba(235,211,153,.38)}
+#hud{font-family:Arial,sans-serif}
+.top-hud{top:20px;left:22px;right:22px;align-items:center}
+.gamebrand{font-size:25px;letter-spacing:.2px}
+.chapter{font-size:10px;letter-spacing:2.4px}
+.objective{top:88px;left:22px;width:min(350px,calc(100vw - 44px));max-width:none;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px 15px 15px 3px;background:linear-gradient(110deg,rgba(4,20,35,.92),rgba(10,42,58,.72));box-shadow:0 12px 36px #0005}
+.objective small{font-size:9px;letter-spacing:2.5px}
+.objective div{font-size:18px}
+.objective em{font-size:12px;line-height:1.6}
+#memory{top:88px;right:22px;border:1px solid var(--line);border-radius:13px;background:var(--glass);box-shadow:0 12px 36px #0005;padding:12px 15px;font-size:10px}
+#memoryCount{font-size:15px;letter-spacing:4px}
+#archiveOpen{position:absolute;right:22px;top:145px;pointer-events:auto;border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:rgba(6,25,41,.82);color:#f4e6c3;font:10px Arial;letter-spacing:1.5px;cursor:pointer;opacity:.0;transform:translateY(-5px);transition:.3s}
+#archiveOpen.unlocked{opacity:1;transform:none}
+#archiveOpen:hover{background:#9b7943;color:#101e2b}
+#archivePanel{position:absolute;inset:0;z-index:16;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,rgba(39,91,112,.94),rgba(2,9,17,.97) 72%);pointer-events:auto}
+.archive-inner{width:min(880px,100%);max-height:min(88vh,850px);overflow:auto;border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,34,51,.97),rgba(3,14,25,.98));box-shadow:0 30px 100px #0009;padding:clamp(20px,4vw,42px);border-radius:5px 24px 5px 24px}
+.archive-kicker{font:10px Arial;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.archive-inner h2{font:italic clamp(30px,5vw,50px) Georgia;color:#f3e8d1;margin:12px 0}
+.archive-lead{font:14px/1.8 Arial;color:#c6d9df;max-width:680px}
+.memory-records{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.memory-record{border:1px solid #e8d19a35;background:linear-gradient(160deg,#183c50aa,#081a2a);padding:17px;border-radius:4px 15px 4px 15px}
+.memory-record .number{font:10px Arial;letter-spacing:2px;color:var(--gold)}
+.memory-record h3{font:italic 21px Georgia;color:#f0e2c3;margin:12px 0}
+.memory-record p{font:12px/1.75 Arial;color:#c0d1d5;margin:0}
+.archive-note{border-left:2px solid var(--gold);padding:12px 16px;background:#e9d19a0b;color:#d9e4e3;font:italic 16px/1.7 Georgia}
+.archive-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
+.archive-actions button{border:1px solid var(--gold);padding:13px 18px;background:#e5c98d;color:#142738;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.archive-actions button.secondary{background:transparent;color:#f1dfb8}
+#dialogue{border-radius:5px 18px 5px 18px;background:linear-gradient(115deg,rgba(4,17,30,.97),rgba(12,42,59,.96));border:1px solid var(--line);padding:22px 26px;backdrop-filter:blur(14px)}
+.speaker{font-size:23px}
+.dialogue-text{font-size:14px;line-height:1.85}
+#choicebox{border-radius:5px 18px 5px 18px;backdrop-filter:blur(16px)}
+.choice{border-radius:8px;line-height:1.5;padding:14px}
+.interact-hint{border-radius:999px;background:rgba(4,20,34,.9);box-shadow:0 6px 25px #0006}
+#toast{font-size:clamp(22px,4vw,32px);letter-spacing:.3px;text-shadow:0 3px 25px #000}
+@media(max-width:700px){.top-hud{top:12px;left:12px;right:12px}.gamebrand{font-size:19px}.objective{top:70px;left:12px;width:min(255px,calc(100vw - 24px));padding:10px 12px}.objective div{font-size:15px}.objective em{font-size:10px}#memory{top:70px;right:12px;padding:9px 10px;font-size:8px}#archiveOpen{top:128px;right:12px;padding:8px 12px;font-size:9px}.memory-records{grid-template-columns:1fr}.archive-inner{max-height:90vh;padding:20px}.archive-inner h2{font-size:32px}.archive-lead{font-size:12px}#dialogue{bottom:12px;padding:17px 18px}.dialogue-text{font-size:13px}}
+
+/* Readable dialogue layout: keep the story clear of movement controls. */
+#dialogue{bottom:26px;left:50%;width:min(820px,calc(100% - 300px));max-height:min(42vh,340px);overflow:auto;padding:25px 30px 20px;background:linear-gradient(120deg,rgba(4,17,30,.97),rgba(12,42,59,.97));border:1px solid rgba(241,215,154,.68);border-radius:8px 22px 8px 22px;box-shadow:0 18px 65px #000b;backdrop-filter:blur(18px);z-index:9}
+.speaker{font-size:25px;margin-bottom:12px}
+.dialogue-text{font-size:clamp(15px,1.4vw,18px);line-height:1.9;min-height:55px;white-space:normal}
+.dialogue-next{margin-top:15px}
+.dialogue-next button{font-size:11px;padding:10px 4px}
+#choicebox{bottom:26px;left:50%;width:min(720px,calc(100% - 300px));max-height:48vh;overflow:auto;z-index:9;border-radius:8px 22px 8px 22px;backdrop-filter:blur(18px);box-shadow:0 18px 65px #000b}
+#controls{bottom:16px;left:16px;gap:10px;align-items:flex-end}
+.movegrid{grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:6px}
+.movegrid button{font-size:21px;border-radius:14px;background:rgba(5,22,37,.86);box-shadow:0 5px 18px #0005}
+.actions{margin-left:4px}
+.actionbtn{width:62px;height:62px;background:rgba(5,22,37,.9);font-size:11px}
+#controllerStatus{position:absolute;right:22px;bottom:20px;padding:9px 13px;border:1px solid #d9c38a55;border-radius:999px;background:rgba(4,19,32,.75);color:#c9d9dc;font:9px Arial;letter-spacing:1px;pointer-events:none}
+#controllerStatus.connected{border-color:#9bd7b988;color:#c4f0d2}
+#help{bottom:58px}
+@media(max-width:700px){
+ #dialogue{left:12px;right:12px;bottom:148px;transform:none;width:auto;max-height:min(38vh,300px);padding:16px 18px 13px;border-radius:7px 17px 7px 17px}
+ .speaker{font-size:21px;margin-bottom:7px}
+ .dialogue-text{font-size:14px;line-height:1.75;min-height:40px}
+ .dialogue-next{margin-top:8px}
+ #choicebox{left:12px;right:12px;bottom:145px;transform:none;width:auto;max-height:40vh;padding:14px}
+ .choice-title{font-size:20px}
+ .choice{font-size:13px;padding:12px}
+ #controls{left:12px;bottom:12px;gap:5px}
+ .movegrid{grid-template-columns:43px 43px 43px;grid-template-rows:43px 43px;gap:4px}
+ .movegrid button{font-size:18px;border-radius:12px}
+ .actions{margin-left:2px}
+ .actionbtn{width:49px;height:49px;font-size:9px}
+ #help{display:none}
+ #controllerStatus{right:12px;bottom:12px;font-size:8px;padding:7px 9px}
+ #memory{top:70px}
+ #archiveOpen{top:128px}
+}
+
+/* Dialogue and controller refinement */
+#dialogue{
+ z-index:40;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(820px,calc(100% - 48px));
+ max-height:min(46vh,390px);overflow:hidden;padding:22px 28px 18px;
+ border:1px solid rgba(241,215,154,.68);border-radius:8px 22px 8px 22px;
+ background:linear-gradient(115deg,rgba(3,16,29,.98),rgba(12,43,61,.98));
+ box-shadow:0 22px 75px rgba(0,0,0,.72),inset 0 0 36px rgba(129,201,214,.06);
+ backdrop-filter:blur(18px);
+}
+.dialogue-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.dialogue-kicker{font:9px Arial,sans-serif;letter-spacing:2.6px;color:#a9d7df;text-transform:uppercase;margin-bottom:7px}
+.speaker{font:italic 25px Georgia,serif;color:var(--gold);margin:0}
+.dialogue-count{flex:none;border:1px solid rgba(241,215,154,.28);border-radius:999px;padding:7px 10px;color:#d4c49f;font:10px Arial;letter-spacing:1.2px}
+.dialogue-divider{height:1px;background:linear-gradient(90deg,rgba(241,215,154,.6),rgba(241,215,154,0));margin:14px 0 15px}
+.dialogue-text{font:16px/1.9 Arial,sans-serif;color:#f0f5f3;min-height:70px;max-height:min(27vh,230px);overflow-y:auto;padding-right:8px;white-space:pre-line;overscroll-behavior:contain}
+.dialogue-text::-webkit-scrollbar{width:5px}.dialogue-text::-webkit-scrollbar-thumb{background:rgba(241,215,154,.42);border-radius:8px}
+.dialogue-next{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.dialogue-hint{font:9px Arial,sans-serif;letter-spacing:1.5px;color:#a9c1c9;text-transform:uppercase}
+.dialogue-next button{border:1px solid var(--gold);border-radius:999px;padding:11px 17px;background:var(--gold);color:#102638;font:bold 10px Arial;letter-spacing:1.3px}
+.dialogue-next button:hover{background:transparent;color:var(--gold)}
+#choicebox{z-index:40;max-height:min(76vh,680px);overflow-y:auto;border-radius:8px 22px 8px 22px;box-shadow:0 22px 75px rgba(0,0,0,.72);backdrop-filter:blur(18px)}
+#controls{
+ position:absolute;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom));
+ display:none;align-items:flex-end;justify-content:space-between;gap:18px;
+ z-index:16;pointer-events:none;font-family:Arial,sans-serif;
+ user-select:none;-webkit-user-select:none;
+}
+.stick-zone{width:150px;height:150px;position:relative;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.stick-base{width:126px;height:126px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 38% 30%,rgba(153,209,218,.25),rgba(5,24,40,.8) 68%);
+ border:1px solid rgba(222,238,238,.55);box-shadow:0 12px 35px rgba(0,0,0,.42),inset 0 0 18px rgba(194,230,234,.1);
+}
+.stick-base:before{content:"";position:absolute;inset:16px;border:1px dashed rgba(231,215,174,.27);border-radius:50%}
+.stick-base:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(241,215,154,.5);transform:translate(-50%,-50%)}
+.stick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+ transform:translate(-50%,-50%);background:linear-gradient(145deg,rgba(236,246,244,.96),rgba(116,163,177,.9));
+ border:2px solid rgba(241,215,154,.8);box-shadow:0 5px 20px rgba(0,0,0,.55),inset 0 2px 7px rgba(255,255,255,.65);pointer-events:none
+}
+.stick-caption{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font:9px Arial;letter-spacing:2px;color:#f0dfb5;text-shadow:0 2px 8px #000}
+.right-controls{display:flex;align-items:flex-end;gap:13px;pointer-events:auto}
+.run-touch,.actionbtn{display:grid;place-content:center;text-align:center;border:1px solid rgba(241,215,154,.63);color:#f5e6c4;background:linear-gradient(145deg,rgba(17,51,69,.94),rgba(3,17,30,.94));backdrop-filter:blur(12px);box-shadow:0 9px 27px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.run-touch{width:62px;height:62px;border-radius:50%;font:9px/1.4 Arial;letter-spacing:1px}
+.actionbtn{width:82px;height:82px;border-radius:50%;font:bold 12px/1.25 Arial;letter-spacing:1px}
+.actionbtn span{font-size:9px;color:#c8dbe0}
+.run-touch:active,.actionbtn:active{background:linear-gradient(145deg,#b18e55,#70502d);color:white;transform:scale(.96)}
+#controllerStatus{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom));right:20px;font-size:9px}
+#help{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom))}
+.dialogue-open #controls,.choice-open #controls{display:none!important}
+.dialogue-open #help,.choice-open #help{display:none!important}
+@media(max-width:700px){
+ #dialogue{left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));transform:none;width:auto;
+  max-height:min(52vh,440px);padding:18px 19px 15px}
+ .speaker{font-size:23px}
+ .dialogue-text{font-size:16px;line-height:1.9;min-height:80px;max-height:31vh}
+ .dialogue-next{margin-top:12px}
+ .dialogue-hint{font-size:8px;letter-spacing:1px}
+ .dialogue-next button{padding:12px 15px;font-size:10px}
+ #choicebox{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;width:auto;max-height:76vh;padding:17px}
+ #controls{left:10px;right:10px;bottom:calc(11px + env(safe-area-inset-bottom));gap:8px}
+ .stick-zone{width:132px;height:132px}
+ .stick-base{width:112px;height:112px}
+ .stick-knob{width:51px;height:51px}
+ .right-controls{gap:9px}
+ .run-touch{width:54px;height:54px;font-size:8px}
+ .actionbtn{width:69px;height:69px;font-size:11px}
+ #controllerStatus{right:10px;bottom:calc(151px + env(safe-area-inset-bottom));font-size:8px;padding:7px 9px}
+ #memory{top:70px}#archiveOpen{top:128px}
+ #help{display:none}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #controls{bottom:8px}.stick-zone{width:108px;height:108px}.stick-base{width:94px;height:94px}
+ #dialogue{max-height:58vh}.dialogue-text{max-height:34vh}
+}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
-<body><main class="card"><div style="letter-spacing:4px;color:#b8d9df;font:10px Arial">A FONTAINE STORY ADVENTURE</div><h1 style="font-size:clamp(34px,7vw,58px);font-style:italic;color:#ead7ac;margin:18px 0">FURINA<br>BEHIND THE CURTAIN</h1><p>Opening the theatre doors… If the game does not open automatically, use the button below.</p><a href="./furina-3d/">ENTER THE GAME</a><small>Three memories. One story beyond the stage.</small></main></body></html>
+<body>
+<div id="game"></div>
+<div id="loading"><div class="loadbox"><h1>Fontaine</h1><p>Preparing the stage</p><div class="loadline"><i></i></div></div></div>
+<div id="intro" style="opacity:0;pointer-events:none"><div class="intro-inner"><div class="eyebrow">A small 3D story adventure</div><h1>FURINA <span>BEHIND THE CURTAIN</span></h1><p>Tonight, the theatre is quiet. The audience has gone home, but the city still remembers the performance. Walk through Fontaine, speak to its people, and discover what remains when the applause ends.</p><button class="goldbtn" id="begin">Enter Fontaine</button><div style="font:10px Arial;color:#b5cbd0;margin-top:16px;letter-spacing:1px">WASD / LEFT STICK / TOUCH STICK TO MOVE · RIGHT STICK / DRAG TO LOOK · A / E TO INTERACT</div></div></div>
+<div id="hud">
+ <div class="top-hud"><div><div class="gamebrand">Furina: Behind the Curtain</div><div class="chapter" id="chapter">Act I · The Stage</div></div><div style="font:9px Arial;color:#d9e9e9;letter-spacing:2px">FONTAINE · 01</div></div>
+ <div class="objective"><small id="missionCounter">MISSION 01 OF 03</small><div id="objectiveTitle">Speak with Marcel</div><em id="objectiveDesc">The stage technician may remember what remained after the performance.</em></div>
+ <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>\n <button id="archiveOpen">✦ MEMORY ARCHIVE</button>
+ <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
+ <div id="dialogue" role="dialog" aria-live="polite">
+ <div class="dialogue-top"><div><div class="dialogue-kicker">FONTAINE · STORY CONVERSATION</div><div class="speaker" id="speaker">???</div></div><div class="dialogue-count" id="dialogueCount">01 / 01</div></div>
+ <div class="dialogue-divider"></div>
+ <div class="dialogue-text" id="dialogueText"></div>
+ <div class="dialogue-next"><span class="dialogue-hint">TAP CONTINUE · GAMEPAD A</span><button id="dialogueContinue">CONTINUE　↓</button></div>
+</div>
+ <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
+ <div id="controls" aria-label="Touch game controller">
+  <div id="leftStick" class="stick-zone" aria-label="Movement joystick">
+   <div id="stickBase" class="stick-base"><div id="stickKnob" class="stick-knob"></div></div>
+   <span class="stick-caption">MOVE</span>
+  </div>
+  <div class="right-controls">
+   <button class="run-touch" id="runButton">HOLD<br>RUN</button>
+   <button class="actionbtn" id="touchInteract">TALK<br><span>USE</span></button>
+  </div>
+ </div>
+ <div id="help">WASD / LEFT STICK MOVE · RIGHT STICK LOOK<br>E / A TALK · X INTERACT · RT RUN</div><div id="controllerStatus">CONTROLLER · NOT CONNECTED</div>
+ <div id="toast"></div>
+</div>
+<div id="fade"></div>
+<div id="archivePanel"><div class="archive-inner">
+ <div class="archive-kicker">A recovered story · Fontaine</div>
+ <h2>The things the stage forgot</h2>
+ <p class="archive-lead">The three objects were never valuable because of what they were made of. They mattered because each one held a different part of a life that the audience never saw. Read the fragments again, and the performance begins to look different.</p>
+ <div class="memory-records">
+  <article class="memory-record"><div class="number">FRAGMENT 01 · THE SCRIPT</div><h3>The words between the lines</h3><p>The page is creased where a thumb repeatedly held it. On the back, a few lines have been crossed out and rewritten. The public script speaks of confidence, spectacle and an unshakable star. The notes in the margin are smaller: remember to smile; do not let them see you hesitate; keep going, no matter how tired you are. It is not a record of a perfect performance. It is a record of someone learning how to survive one.</p></article>
+  <article class="memory-record"><div class="number">FRAGMENT 02 · THE TICKET</div><h3>A seat left empty</h3><p>The ticket is worn at the edges, but its seat number is still visible. Someone kept it long after the theatre emptied. Perhaps it was saved as proof that the night really happened; perhaps it was a reminder of all the evenings that followed, when the city celebrated a heroine while one person returned to a quiet room. Applause can fill a hall. It cannot answer when the doors close.</p></article>
+  <article class="memory-record"><div class="number">FRAGMENT 03 · THE KEEPSAKE</div><h3>Something small, kept close</h3><p>The blue ornament catches the light like a piece of the sea. It is not a trophy, and it carries no official title. It is simply something chosen, held onto, and kept beyond the end of the show. Maybe that is what makes it precious: it belongs to a person, not to a role. A life can begin again through small things that nobody else needs to understand.</p></article>
+ </div>
+ <div class="archive-note">Three objects. Three witnesses. One question remains: when the world stops asking for a performance, what does Furina want for herself?</div>
+ <div class="archive-actions"><button class="secondary" id="archiveClose">Return to Fontaine</button><button id="archiveContinue">Continue to the backstage</button></div>
+</div></div>
+<div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdaf7ff,0x536575,2.1));
+const sun=new THREE.DirectionalLight(0xffe7bd,2.3);sun.position.set(-30,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;scene.add(sun);
+const buildingColliders=[];
+const mats={stone:new THREE.MeshStandardMaterial({color:0xb9c7c5,roughness:.82}),pale:new THREE.MeshStandardMaterial({color:0xe1e6dd,roughness:.75}),blue:new THREE.MeshStandardMaterial({color:0x4b8295,roughness:.55}),roof:new THREE.MeshStandardMaterial({color:0x244c65,roughness:.68}),gold:new THREE.MeshStandardMaterial({color:0xd5b36c,metalness:.55,roughness:.35}),dark:new THREE.MeshStandardMaterial({color:0x173447,roughness:.8}),water:new THREE.MeshStandardMaterial({color:0x329ab5,roughness:.18,metalness:.25,transparent:true,opacity:.88}),grass:new THREE.MeshStandardMaterial({color:0x638b79,roughness:1}),white:new THREE.MeshStandardMaterial({color:0xf0eee2,roughness:.7})};
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,seg=16,parent=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function sphere(r,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function building(x,z,w,d,h,style=0){buildingColliders.push({minX:x-w/2-.7,maxX:x+w/2+.7,minZ:z-d/2-.7,maxZ:z+d/2+.7});const wall=style===1?mats.pale:mats.stone;box(w,h,d,wall,x,h/2,z);box(w+1,.35,d+1,mats.gold,x,h,z);const roof=cyl(0,w*.74,2.8,mats.roof,x,h+1.35,z,4);roof.rotation.y=Math.PI/4;for(let i=-1;i<=1;i++){box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z-d/2-.03);box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z+d/2+.03)}box(w*.3,h*.46,.12,mats.dark,x,h*.35,z-d/2-.12);box(w*.3,h*.46,.12,mats.dark,x,h*.35,z+d/2+.12);for(let j=0;j<Math.floor(w/5);j++){box(.16,h*.82,.16,mats.gold,x-w*.38+j*4,h*.45,z-d/2-.15);}}
+/* Ground and walkable city island */
+box(170,1,170,mats.grass,0,-.8,0);
+box(72,.35,66,mats.stone,0,-.25,0);
+box(22,.42,66,mats.water,-47,-.45,0);box(22,.42,66,mats.water,47,-.45,0);box(116,.42,16,mats.water,0,-.45,42);
+box(22,.5,13,mats.pale,0,-.05,40);
+box(26,.28,34,mats.pale,0,-.05,0);
+box(18,.32,18,mats.pale,0,-.02,-20);
+for(let i=-2;i<=2;i++){box(2,.12,66,mats.pale,i*7,-.02,0);box(72,.12,2,mats.pale,0,-.02,i*7)}
+/* canalside rails and bridges */
+for(let x of [-58,-36,36,58])for(let z=-28;z<32;z+=7){cyl(.18,.18,1.2,mats.gold,x,.65,z,8);box( .2,.2,7,mats.gold,x,.95,z+3.5)}
+for(let z of [-35,35]){box(22,.5,7,mats.pale,0,0,z);for(let x=-10;x<=10;x+=5)cyl(.15,.15,1.1,mats.gold,x,.7,z,8)}
+/* Fontaine-inspired civic architecture */
+building(-20,-26,18,16,17,1);building(20,-26,18,16,17,0);building(-20,25,18,15,14,0);building(20,25,18,15,14,1);
+building(-61,-26,15,18,22,0);building(61,-26,15,18,22,1);building(-61,25,15,18,19,1);building(61,25,15,18,19,0);
+/* Opera house on the north end */
+cyl(18,20,1.8,mats.pale,0,.7,-54,32);cyl(15,15,10,mats.white,0,6,-54,32);cyl(17,17,1,mats.gold,0,11,-54,32);const dome=sphere(15,mats.blue,0,15,-54);dome.scale.y=.68;box(5,9,1,mats.dark,0,5,-38);box(8,1,1,mats.gold,0,10,-38);for(let i=-5;i<=5;i++){cyl(.22,.22,8,mats.gold,i*2.5,5,-37,10);}
+/* fountains */
+function fountain(x,z){cyl(5,5,.7,mats.pale,x,.4,z,32);cyl(3.8,3.8,.3,mats.water,x,.82,z,32);cyl(1.2,1.5,2,mats.gold,x,1.8,z,16);sphere(.7,mats.water,x,3.1,z);for(let i=0;i<8;i++){let a=i*Math.PI/4;const s=sphere(.13,mats.water,x+Math.cos(a)*2.6,1.8,z+Math.sin(a)*2.6);s.userData.float=true;}}
+fountain(-23,0);fountain(23,0);
+/* lamps and trees */
+function lamp(x,z){cyl(.12,.2,4,mats.dark,x,2,z);cyl(.55,.42,.35,mats.gold,x,4.1,z);const l=sphere(.34,new THREE.MeshStandardMaterial({color:0xffe2a1,emissive:0xffc45a,emissiveIntensity:1.4}),x,4.55,z);const light=new THREE.PointLight(0xffd58a,1.2,11);light.position.set(x,4.5,z);scene.add(light);}
+for(let x of [-31,31])for(let z of [-31,-12,12,31])lamp(x,z);
+function tree(x,z){cyl(.28,.4,3,mats.roof,x,1.5,z);const crown=sphere(2.2,new THREE.MeshStandardMaterial({color:0x568d83,roughness:1}),x,4,z);crown.scale.set(1,1.25,1);crown.castShadow=true}
+for(let x of [-31,31])for(let z of [-26,-12,13,28])tree(x,z);
+/* stage plaza: a small outdoor performance platform, dressed for the night after the show */
+
+cyl(10,10,.8,mats.gold,0,.45,13,32);cyl(9.5,9.5,.6,mats.pale,0,1.1,13,32);box(16,.25,2,mats.gold,0,1.45,4);for(let x of [-7,7]){cyl(.3,.3,7,mats.gold,x,4.8,4);sphere(.6,mats.gold,x,8.4,4)}
+// Velvet curtains, proscenium arch, footlights and empty audience benches.
+const velvet=new THREE.MeshStandardMaterial({color:0x672f4c,roughness:.9});
+box(1.2,7,.6,velvet,-8.5,4.6,4.5);box(1.2,7,.6,velvet,8.5,4.6,4.5);
+box(18,1.1,.65,velvet,0,8.3,4.5);
+for(let x=-7;x<=7;x+=2){const foot=new THREE.PointLight(0xffc77f,.48,8);foot.position.set(x,1.8,5.1);scene.add(foot);sphere(.11,new THREE.MeshStandardMaterial({color:0xffd99b,emissive:0xffa34a,emissiveIntensity:1.5}),x,1.8,5.1);}
+for(let row=0;row<2;row++)for(let x=-6;x<=6;x+=2.5){box(1.8,.35,1,mats.dark,x,.25+row*.4,20+row*2);box(1.65,.28,.75,mats.blue,x,.55+row*.4,20+row*2);}
+const spotA=new THREE.SpotLight(0xe7f7ff,2.2,32,Math.PI/7,.55,1);spotA.position.set(-6,13,7);spotA.target.position.set(0,1,13);scene.add(spotA,spotA.target);
+const spotB=new THREE.SpotLight(0xffd8a0,1.7,28,Math.PI/8,.6,1);spotB.position.set(7,12,8);spotB.target.position.set(0,1,13);scene.add(spotB,spotB.target);
+/* avatar: a stylised traveller silhouette */
+const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
+const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
+const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
+/* NPC helpers */
+const interactables=[];const memoryObjects={};const characterAnims=[];
+function limb(parent,a,b,r1,r2,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,delta.length(),10),mat);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function makeCharacter(name,x,z,palette,role,lines,isPlayer=false){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const cloth=new THREE.MeshStandardMaterial({color:palette.coat,roughness:.72}),trim=new THREE.MeshStandardMaterial({color:palette.trim,metalness:.25,roughness:.45}),hairMat=new THREE.MeshStandardMaterial({color:palette.hair,roughness:.85}),skin=new THREE.MeshStandardMaterial({color:palette.skin||0xe6c4a7,roughness:.8}),trousers=new THREE.MeshStandardMaterial({color:palette.trousers||0x273c4b,roughness:.9});
+ const body=new THREE.Group();body.position.y=.02;g.add(body);
+ const torso=cyl(.31,.46,1.05,cloth,0,1.18,0,16,body);
+ const chest=box(.54,.48,.12,trim,0,1.28,.29,body);chest.material=trim;
+ cyl(.12,.15,.22,skin,0,1.77,0,12,body);
+ sphere(.29,skin,0,2.04,0,body);
+ const hair=sphere(.315,hairMat,0,2.22,-.055,body);hair.scale.set(1,.66,1.04);
+ sphere(.16,hairMat,-.22,2.08,.05,body);sphere(.16,hairMat,.22,2.08,.05,body);
+ // eyes, nose, and a readable face silhouette
+ const eyeMat=new THREE.MeshStandardMaterial({color:0x263746,roughness:.5});
+ sphere(.035,eyeMat,-.105,2.055,.258,body);sphere(.035,eyeMat,.105,2.055,.258,body);
+ const nose=sphere(.025,skin,0,1.99,.286,body);nose.scale.set(.7,1,.7);
+ // layered coat tails and waist details
+ const skirt=box(.72,.55,.34,cloth,0,.69,-.015,body);skirt.rotation.z=.025;
+ for(const side of [-1,1]){
+  box(.08,.62,.38,trim,side*.28,.62,-.05,body);
+  const shoulder=sphere(.15,cloth,side*.43,1.48,0,body);shoulder.scale.set(1,.9,1);
+  limb(body,[side*.43,1.43,0],[side*.53,.92,.04],.12,.09,cloth);
+  sphere(.095,skin,side*.53,.88,.04,body);
+  limb(body,[side*.19,.42,0],[side*.2,.08,.015],.14,.105,trousers);
+  box(.24,.12,.38,mats.dark,side*.2,.07,.07,body);
+ }
+ // collar, brooch and soft fabric details
+ const collar=box(.32,.1,.23,mats.white,0,1.72,.08,body);
+ sphere(.075,trim,0,1.56,.32,body);
+ const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.13),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.65}));
+ marker.position.set(0,2.82,0);g.add(marker);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.62,.018,8,36),new THREE.MeshBasicMaterial({color:0xe9d29a,transparent:true,opacity:.5}));
+ halo.rotation.x=Math.PI/2;halo.position.y=.05;g.add(halo);
+ const anim={group:g,body,marker,phase:Math.random()*6,limbs:body.children.filter(o=>o.isMesh)};characterAnims.push(anim);
+ if(!isPlayer)interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});
+ return {group:g,body,marker};
+}
+const playerPalette={coat:0xe9e8df,trim:0x7da9b7,hair:0x293b52,trousers:0x314d62};
+const avatar=makeCharacter('Traveller',0,27,playerPalette,'',[],true);
+const player=avatar.group,torso=avatar.body.children[0],head=avatar.body.children[3];
+const npcPalettes={
+ Marcel:{coat:0x536e7d,trim:0xc5a66d,hair:0x37404b,trousers:0x293d4b},
+ Claudine:{coat:0x9a6d78,trim:0xe7c98c,hair:0x493545,trousers:0x493947},
+ Luc:{coat:0x667c9a,trim:0x9dd4dc,hair:0x354c70,trousers:0x34445d}
+};
+function npc(name,x,z,color,role,lines){return makeCharacter(name,x,z,npcPalettes[name]||{coat:color,trim:0xd5b36c,hair:0x29394c},role,lines,false).group;}
+
+npc('Marcel',-13,-4,0x6b8792,'Stage technician',['The opera house is closed tonight. Strange, isn’t it? For years, the whole city seemed to revolve around one person.','Furina? She always knew how to command a stage. But I sometimes wondered what happened after the audience went home.','A loose page from the old script was left on the outdoor stage. Perhaps you can find it.']);
+npc('Claudine',15,8,0x9a6d78,'A café owner',['People still talk about her performances. Some remember the spectacle. Others remember the person.','I used to see her sitting by the canal after dark. No cameras, no audience. Just someone enjoying a little quiet.','There is an old ticket near the western fountain. It was left here on the night of her final performance.']);
+npc('Luc',-13,14,0x667c9a,'A young visitor',['I never understood why everyone expected her to smile all the time.','If someone makes you laugh, does that mean you know them?','I saw a small blue ornament near the opera house entrance. Maybe it belongs to her.']);
+/* collectable memory objects */
+function memoryObject(x,y,z,kind,label){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);if(kind==='script'){box(.75,.95,.12,new THREE.MeshStandardMaterial({color:0xe7d8b5}),0,0,0,g);for(let i=0;i<3;i++)box(.45,.025,.02,mats.gold,0,.2-i*.2,.08,g)}else if(kind==='ticket'){const ticket=box(.9,.5,.08,new THREE.MeshStandardMaterial({color:0x83b9c5}),0,0,0,g);ticket.rotation.z=.08}else{sphere(.38,new THREE.MeshStandardMaterial({color:0x78cbd5,metalness:.25,roughness:.2,emissive:0x1c7188,emissiveIntensity:.4}),0,0,0,g);const tor=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),mats.gold);g.add(tor)}const glow=new THREE.PointLight(0x8beaff,1.4,5);glow.position.y=1;g.add(glow);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.15),new THREE.MeshBasicMaterial({color:0xc5f6ff}));marker.position.y=1.15;g.add(marker);g.visible=false;const item={mesh:g,marker,name:label,kind:'memory',memory:kind};memoryObjects[kind]=item;interactables.push(item);}
+memoryObject(0,1.9,13,'script','A page from the script');
+memoryObject(-23,1.8,0,'ticket','An old theatre ticket');
+memoryObject(0,1.9,-30,'ornament','A blue ornament');
+/* backstage door and reflection point */
+const door=box(5,8,.5,mats.dark,0,4,-37);box(5.5,.25,.8,mats.gold,0,8,-37);const doorMark=sphere(.22,mats.gold,0,1,-36.6);const doorAnchor=new THREE.Group();doorAnchor.position.set(0,0,-36.6);scene.add(doorAnchor);interactables.push({mesh:doorAnchor,marker:doorMark,name:'The backstage entrance',kind:'door'});
+const pool=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),mats.water);pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,31);scene.add(pool);
+/* particles */
+const particleGeo=new THREE.BufferGeometry(),particleCount=320,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*120;positions[i*3+1]=Math.random()*22+1;positions[i*3+2]=(Math.random()-.5)*120}particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd5f4f3,size:.13,transparent:true,opacity:.48}));scene.add(particles);
+/* controls */
+const keys={},touch={forward:false,back:false,left:false,right:false};let virtualMoveX=0,virtualMoveY=0,virtualRun=false,gamepadMoveX=0,gamepadMoveY=0,gamepadLookX=0,gamepadLookY=0,gamepadRun=false,gamepadWasConnected=false,gamepadPrevButtons=[],choiceCursor=0;let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false,missionIndex=0,missionPhase='talk',backstageEntered=false;
+const missions=[{npc:'Marcel',memory:'script',title:'The Lost Script',talkObjective:'Speak with Marcel',talkDesc:'The stage technician may remember what remained after the performance.',findObjective:'Recover the script page',findDesc:'A loose page was left on the outdoor stage.',reminder:'The script page is waiting on the outdoor stage.'},{npc:'Claudine',memory:'ticket',title:'The Unclaimed Ticket',talkObjective:'Speak with Claudine',talkDesc:'The café owner remembers the night of Furina’s final performance.',findObjective:'Find the old theatre ticket',findDesc:'Look beside the fountain on the western side of the plaza.',reminder:'Look beside the western fountain for the old ticket.'},{npc:'Luc',memory:'ornament',title:'The Blue Keepsake',talkObjective:'Speak with Luc',talkDesc:'The young visitor noticed something near the Opera Epiclese entrance.',findObjective:'Find the blue ornament',findDesc:'Search the path just before the Opera Epiclese entrance.',reminder:'The blue ornament is on the path near the opera entrance.'}];
+function gamepadPressed(pad,index){return !!pad&&!!pad.buttons[index]?.pressed;}function pollGamepad(dt){const pads=navigator.getGamepads?navigator.getGamepads():[];const pad=Array.from(pads||[]).find(p=>p&&p.connected);const status=$('controllerStatus');if(!pad){gamepadMoveX=gamepadMoveY=gamepadLookX=gamepadLookY=0;gamepadRun=false;gamepadPrevButtons=[];if(gamepadWasConnected){status.textContent='CONTROLLER · DISCONNECTED';status.classList.remove('connected');gamepadWasConnected=false;}return;}if(!gamepadWasConnected){status.textContent='CONTROLLER · CONNECTED';status.classList.add('connected');gamepadWasConnected=true;}const dead=.16,axis=v=>Math.abs(v)<dead?0:(Math.sign(v)*((Math.abs(v)-dead)/(1-dead)));gamepadMoveX=axis(pad.axes[0]||0);gamepadMoveY=axis(pad.axes[1]||0);gamepadLookX=axis(pad.axes[2]||0);gamepadLookY=axis(pad.axes[3]||0);gamepadRun=!!(pad.buttons[7]?.pressed||pad.buttons[6]?.pressed);const pressed=pad.buttons.map(b=>!!b.pressed),edge=i=>pressed[i]&&!gamepadPrevButtons[i];if(edge(12)&&choiceOpen)moveChoice(-1);if(edge(13)&&choiceOpen)moveChoice(1);if(edge(0)){if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact();}if(edge(1)){if($('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue();}else if(choiceOpen)closeChoice();}if(edge(2)&&!choiceOpen&&$('dialogue').style.display!=='block')interact();gamepadPrevButtons=pressed;}
+addEventListener('gamepadconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · CONNECTED';s.classList.add('connected');gamepadWasConnected=true;});addEventListener('gamepaddisconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · DISCONNECTED';s.classList.remove('connected');gamepadWasConnected=false;gamepadPrevButtons=[];});
+addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key))e.preventDefault();keys[key]=true;if(key==='e'&&!e.repeat)interact();if(e.key==='Escape'&&$('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});addEventListener('blur',()=>{Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false)});
+let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!started||$('dialogue').style.display==='block'||choiceOpen)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*(e.pointerType==='touch'?.006:.004);pitch=Math.max(-.08,Math.min(.72,pitch+dy*.003))});const stopLook=()=>{dragging=false};renderer.domElement.addEventListener('pointerup',stopLook);renderer.domElement.addEventListener('pointercancel',stopLook);renderer.domElement.addEventListener('lostpointercapture',stopLook);
+let stickPointerId=null;const leftStick=$('leftStick'),stickBase=$('stickBase'),stickKnob=$('stickKnob');function updateStick(e){const r=stickBase.getBoundingClientRect(),max=r.width*.34;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const length=Math.hypot(dx,dy);if(length>max){dx=dx/length*max;dy=dy/length*max;}virtualMoveX=dx/max;virtualMoveY=dy/max;stickKnob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';}function resetStick(){stickPointerId=null;virtualMoveX=virtualMoveY=0;stickKnob.style.transform='translate(-50%,-50%)';}leftStick.addEventListener('pointerdown',e=>{e.preventDefault();stickPointerId=e.pointerId;try{leftStick.setPointerCapture(e.pointerId)}catch(_){}updateStick(e)});leftStick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointerId)updateStick(e)});leftStick.addEventListener('pointerup',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('pointercancel',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('lostpointercapture',resetStick);const runButton=$('runButton');runButton.addEventListener('pointerdown',e=>{e.preventDefault();virtualRun=true;try{runButton.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>runButton.addEventListener(ev,()=>virtualRun=false));window.addEventListener('blur',()=>{resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false}});
+$('touchInteract').addEventListener('click',()=>{if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact()});$('dialogueContinue').addEventListener('click',nextDialogue);
+function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function openDialogue(name,lines,after){dialogueQueue=Array.isArray(lines)?lines:[String(lines||'')];dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';document.body.classList.add('dialogue-open');document.body.classList.remove('choice-open');showLine()}
+let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueCount').textContent=String(dialogueIndex+1).padStart(2,'0')+' / '+String(dialogueQueue.length).padStart(2,'0');$('dialogueText').scrollTop=0;$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　↓'}
+function nextDialogue(){if(dialogueIndex<dialogueQueue.length-1){dialogueIndex++;showLine()}else{closeDialogue();if(dialogueAfter){const f=dialogueAfter;dialogueAfter=null;f()}}}
+function closeDialogue(){$('dialogue').style.display='none';document.body.classList.remove('dialogue-open');}
+function moveChoice(delta){const items=$('choiceList').querySelectorAll('.choice');if(!items.length)return;choiceCursor=(choiceCursor+delta+items.length)%items.length;items.forEach((b,i)=>{b.classList.toggle('selected',i===choiceCursor);b.setAttribute('aria-pressed',i===choiceCursor?'true':'false')});items[choiceCursor].scrollIntoView({block:'nearest'});}function activateChoice(){const items=$('choiceList').querySelectorAll('.choice');if(items[choiceCursor])items[choiceCursor].click()}function closeChoice(){$('choicebox').style.display='none';choiceOpen=false;document.body.classList.remove('choice-open')}function openChoice(title,opts){choiceOpen=true;choiceCursor=0;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{closeChoice();storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block';document.body.classList.add('choice-open');moveChoice(0)}
+function applyChoice(value){toast(value==='truth'?'You chose to be honest.':'You chose a quiet beginning.');storyChoice=value==='truth'?'truth':'quiet';setObjective('The performance is over','Your story is ready to conclude.');setTimeout(finishStory,1500);}
+function setObjective(title,desc){$('objectiveTitle').textContent=title;$('objectiveDesc').textContent=desc}
+function updateMissionUI(){if(missionIndex<missions.length){const m=missions[missionIndex];const number=String(missionIndex+1).padStart(2,'0');$('chapter').textContent='Mission '+number+' · '+m.title;$('missionCounter').textContent='MISSION '+number+' OF 03 · '+m.title.toUpperCase();if(missionPhase==='talk')setObjective(m.talkObjective,m.talkDesc);else setObjective(m.findObjective,m.findDesc);}else{$('chapter').textContent='All three missions complete';$('missionCounter').textContent='03 OF 03 · COMPLETE';setObjective('Return to the backstage entrance','You have recovered all three memories. The backstage door is now unlocked.');}}
+function updateMemory(){const chars=['○','○','○'];[0,1,2].forEach(i=>{if(memories.size>i)chars[i]='●'});$('memoryCount').textContent=chars.join(' ')}
+function interact(){
+ if(!started||ending||$('dialogue').style.display==='block'||choiceOpen)return;
+ if(!currentTarget){toast('There is nothing nearby to interact with.');return}
+ const t=currentTarget;
+ if(t.kind==='npc'){
+  const mission=missions[missionIndex];
+  if(mission&&t.name===mission.npc){
+   if(missionPhase==='talk'){openDialogue(t.name,t.lines,()=>{missionPhase='collect';const clue=memoryObjects[mission.memory];if(clue)clue.mesh.visible=true;updateMissionUI();toast('New objective: '+mission.findObjective);});}
+   else openDialogue(t.name,[mission.reminder]);
+   return;
+  }
+  openDialogue(t.name,t.lines.slice(0,2));return;
+ }
+ if(t.kind==='memory'){const mission=missions[missionIndex];if(!mission||missionPhase!=='collect'||t.memory!==mission.memory){toast('Speak to the person who can identify this memory first.');return;}collect(t.memory,t.name);return;}
+ if(t.kind==='door'){if(missionIndex<missions.length){openDialogue('The backstage door',['The entrance is still locked. Complete all three missions and recover the three memories before returning here.']);}else{enterBackstage()}}
+}
+function collect(id,label){if(memories.has(id))return;memories.add(id);const item=memoryObjects[id];if(item)item.mesh.visible=false;updateMemory();toast('Memory recovered: '+label);missionIndex=Math.min(missionIndex+1,missions.length);missionPhase='talk';updateMissionUI();if(missionIndex===missions.length){$('archiveOpen').classList.add('unlocked');toast('The Memory Archive has been unlocked.');openDialogue('The final fragment returns',['The blue keepsake fits into the story. The three memories do not describe three grand achievements. They describe the cost of being watched, the quiet after applause, and the small things that remain when a role finally ends.','A new record has been added to your Memory Archive. Read the fragments before entering the backstage room.']);}}
+function enterBackstage(){ $('fade').classList.add('on');setTimeout(()=>{backstageEntered=true;player.position.set(0,0,-44);scene.fog.density=.018;scene.background.set(0x071522);sun.intensity=.65;scene.traverse(o=>{if(o.isMesh&&o.material===mats.water)o.material=mats.dark});$('chapter').textContent='Act IV · Behind the Mask';setObjective('Discover the truth','The stage is empty. What remains when nobody is watching?');$('fade').classList.remove('on');openDialogue('The empty theatre',['The applause is gone. The lights have dimmed. You stand where thousands once watched Furina perform.','The memories reveal no simple answer. They reveal years of responsibility, loneliness, sacrifice, and the fear of disappointing an entire nation.','For so long, the world knew the performer. But what did it know about the person?'],()=>{openChoice('If Furina could choose what comes next…',[{label:'Let the world finally see the person behind the mask.',value:'truth'},{label:'Keep the memories private and let her begin again quietly.',value:'quiet'}])})},1300)}
+$('archiveOpen').addEventListener('click',()=>{$('archivePanel').style.display='flex';});
+$('archiveClose').addEventListener('click',()=>{$('archivePanel').style.display='none';});
+$('archiveContinue').addEventListener('click',()=>{$('archivePanel').style.display='none';if(missionIndex===missions.length&&!backstageEntered){enterBackstage();}});
+function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
+function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
+const PLAYER_RADIUS=.48;function isBlocked(x,z){if(backstageEntered)return false;for(const b of buildingColliders){if(x>b.minX-PLAYER_RADIUS&&x<b.maxX+PLAYER_RADIUS&&z>b.minZ-PLAYER_RADIUS&&z<b.maxZ+PLAYER_RADIUS)return true;}return Math.hypot(x,z+54)<16.2+PLAYER_RADIUS;}
+function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending){Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false);return;}const forward=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);const strafe=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const combinedForward=forward-gamepadMoveY-virtualMoveY,combinedStrafe=strafe+gamepadMoveX+virtualMoveX;if(Math.abs(combinedForward)<.01&&Math.abs(combinedStrafe)<.01)return;const inputLength=Math.hypot(combinedForward,combinedStrafe);if(inputLength<.08)return;const f=combinedForward/inputLength,side=combinedStrafe/inputLength;const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw),rightX=Math.cos(yaw),rightZ=-Math.sin(yaw);const moveX=forwardX*f+rightX*side,moveZ=forwardZ*f+rightZ*side;const speed=(keys.shift||gamepadRun||virtualRun?9:5.5);const dx=moveX*speed*dt,dz=moveZ*speed*dt;const nextX=THREE.MathUtils.clamp(player.position.x+dx,-31,31),nextZ=THREE.MathUtils.clamp(player.position.z+dz,-78,33);if(!isBlocked(nextX,player.position.z))player.position.x=nextX;if(!isBlocked(player.position.x,nextZ))player.position.z=nextZ;player.rotation.y=Math.atan2(moveX,moveZ);player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}
+function updateCamera(dt){yaw-=gamepadLookX*dt*2.5;pitch=THREE.MathUtils.clamp(pitch+gamepadLookY*dt*1.6,-.08,.72);const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
+function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){pollGamepad(dt);movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;for(const a of characterAnims){a.body.position.y=.025+Math.sin(t*1.45+a.phase)*.035;a.group.rotation.y+=Math.sin(t*.45+a.phase)*.0007;a.marker.rotation.y=t*.8+a.phase;}particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
+camera.position.set(0,6,38);camera.lookAt(0,1,20);animate();
+$('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0;$('intro').style.pointerEvents='none';$('hud').style.display='block';if(innerWidth<800)$('controls').style.display='flex';updateMissionUI();toast('Mission 1 begins: find Marcel.');});
+$('restart').addEventListener('click',()=>location.reload());
+$('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
