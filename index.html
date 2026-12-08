@@ -1,384 +1,430 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#071827">
-<title>Furina: Behind the Curtain — Fontaine</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071d2b">
+<meta name="description" content="Furina: Behind the Curtain — an interactive fantasy storytelling project inspired by Fontaine and Furina from Genshin Impact.">
+<title>Furina: Behind the Curtain — Project Showcase</title>
 <style>
-:root{--gold:#e8cc8d;--ice:#eaf7f8;--muted:#a9c5cf;--navy:#071827}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071827;color:var(--ice);font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;touch-action:none}
-#game{position:fixed;inset:0}#loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse,#245c76,#071827 72%);transition:opacity .8s}.loadbox{text-align:center}.loadbox h1{font:italic 52px Georgia;color:var(--gold);margin:0 0 8px}.loadbox p{font:11px Arial;letter-spacing:3px;color:#c0d9df;text-transform:uppercase}.loadline{height:2px;width:190px;background:#ffffff25;margin:24px auto;overflow:hidden}.loadline i{display:block;height:100%;width:0;background:var(--gold);animation:load 1.5s ease forwards}@keyframes load{to{width:100%}}
-#intro{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#061827b5,#06182745),radial-gradient(ellipse at 50% 60%,#4d9fb577,transparent 60%);padding:24px;transition:opacity .8s}.intro-inner{max-width:680px;text-shadow:0 4px 24px #000}.eyebrow{font:10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.intro-inner h1{font:italic clamp(45px,9vw,88px)/.9 Georgia;margin:20px 0;color:#f3f3e9}.intro-inner h1 span{display:block;color:#a9e7ef}.intro-inner p{max-width:510px;margin:0 auto 28px;color:#d2e5e8;font:14px/1.8 Arial}.goldbtn{border:1px solid var(--gold);background:#dfc487;color:#102638;padding:14px 25px;letter-spacing:2px;text-transform:uppercase;font:bold 10px Arial;cursor:pointer}.goldbtn:hover{background:transparent;color:var(--gold)}
-#hud{position:absolute;inset:0;pointer-events:none;display:none;font-family:Arial,sans-serif}.top-hud{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start}.gamebrand{font:italic 22px Georgia;color:#f1e5c6;text-shadow:0 2px 9px #000}.chapter{font:9px Arial;letter-spacing:2px;color:#d7c99f;text-transform:uppercase;margin-top:4px}.objective{position:absolute;top:76px;left:20px;background:#061827b9;border-left:2px solid var(--gold);padding:12px 16px;max-width:320px;backdrop-filter:blur(8px)}.objective small{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.objective div{font:16px Georgia;margin-top:5px}.objective em{font:11px/1.5 Arial;color:#b6cbd0;display:block;margin-top:4px}.interact-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:9px 16px;background:#071827c9;border:1px solid #e8cc8d88;color:#f7e8c4;font:11px Arial;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}.interact-hint.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%);opacity:.65}
-#dialogue{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));background:linear-gradient(110deg,#071827f2,#102e42f2);border:1px solid #d7c18a99;padding:20px 24px 18px;display:none;pointer-events:auto;box-shadow:0 12px 50px #0009}.speaker{font:italic 20px Georgia;color:var(--gold);margin-bottom:8px}.dialogue-text{font:14px/1.7 Arial;color:#e0ebea;min-height:42px}.dialogue-next{display:flex;justify-content:flex-end;margin-top:10px}.dialogue-next button{background:none;border:0;color:var(--gold);font:10px Arial;letter-spacing:2px;cursor:pointer}
-#choicebox{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(650px,calc(100% - 32px));padding:18px;background:#071827f5;border:1px solid #e8cc8d99;display:none;pointer-events:auto}.choice-title{font:italic 22px Georgia;color:var(--gold);margin-bottom:13px}.choice{display:block;width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff2a;color:#e8f1ef;padding:12px;margin:7px 0;font:13px Arial;cursor:pointer}.choice:hover,.choice.selected{border-color:var(--gold);background:#e8cc8d24;box-shadow:inset 3px 0 0 var(--gold)}
-#memory{position:absolute;right:20px;top:82px;padding:10px 13px;background:#061827b9;border:1px solid #d4c18a55;color:#e9dfc3;font:10px Arial;letter-spacing:1px}.memorydots{color:var(--gold);margin-left:8px}
-#fade{position:absolute;inset:0;background:#020912;opacity:0;pointer-events:none;transition:opacity 1.3s;z-index:8}#fade.on{opacity:1}
-#ending{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse,#12384aee,#030b13f7 75%)}#ending .endinner{max-width:620px}#ending h2{font:italic clamp(42px,7vw,68px) Georgia;color:var(--gold);margin:18px 0}#ending p{font:14px/1.9 Arial;color:#d1e0df}#ending .sub{font:10px Arial;letter-spacing:3px;color:#9bcbd2;text-transform:uppercase}
-#controls{position:absolute;bottom:18px;left:18px;display:none;gap:8px;pointer-events:auto;font-family:Arial;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}.movegrid{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:5px}.movegrid button,.actionbtn{border:1px solid #d5e9ed88;background:#071827c9;color:#fff;border-radius:10px;font-size:19px;backdrop-filter:blur(6px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.movegrid button:active{background:#e8cc8d55;border-color:var(--gold)}.movegrid button:nth-child(1){grid-column:2}.movegrid button:nth-child(2){grid-column:1;grid-row:2}.movegrid button:nth-child(3){grid-column:2;grid-row:2}.movegrid button:nth-child(4){grid-column:3;grid-row:2}.actions{display:flex;align-items:flex-end;gap:7px;margin-left:12px}.actionbtn{width:55px;height:55px;border-radius:50%;font-size:10px;letter-spacing:1px;color:var(--gold)}
-#help{position:absolute;right:20px;bottom:20px;color:#d4e4e4aa;font:10px/1.7 Arial;text-align:right;pointer-events:none}
-#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic 24px Georgia;color:#f3e2b8;text-shadow:0 2px 15px #000;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;white-space:normal;width:85%}#toast.show{opacity:1}
-@media(max-width:700px){.movegrid{grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px}.top-hud{top:12px;left:12px;right:12px}.objective{top:65px;left:12px;max-width:225px;padding:9px 11px}.objective div{font-size:14px}.objective em{font-size:10px}#memory{top:65px;right:12px;font-size:9px;padding:8px}.interact-hint{bottom:145px}#controls{left:12px;bottom:13px}.movegrid{grid-template-columns:39px 39px 39px;grid-template-rows:39px 39px}.actions{margin-left:5px}.actionbtn{width:48px;height:48px}#help{right:10px;bottom:12px;font-size:8px;max-width:110px}#dialogue{bottom:12px;padding:15px}.dialogue-text{font-size:12px}.speaker{font-size:18px}}
-
-/* cinematic interface */
-:root{--gold:#f1d79a;--glass:rgba(5,20,34,.82);--line:rgba(235,211,153,.38)}
-#hud{font-family:Arial,sans-serif}
-.top-hud{top:20px;left:22px;right:22px;align-items:center}
-.gamebrand{font-size:25px;letter-spacing:.2px}
-.chapter{font-size:10px;letter-spacing:2.4px}
-.objective{top:88px;left:22px;width:min(350px,calc(100vw - 44px));max-width:none;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px 15px 15px 3px;background:linear-gradient(110deg,rgba(4,20,35,.92),rgba(10,42,58,.72));box-shadow:0 12px 36px #0005}
-.objective small{font-size:9px;letter-spacing:2.5px}
-.objective div{font-size:18px}
-.objective em{font-size:12px;line-height:1.6}
-#memory{top:88px;right:22px;border:1px solid var(--line);border-radius:13px;background:var(--glass);box-shadow:0 12px 36px #0005;padding:12px 15px;font-size:10px}
-#memoryCount{font-size:15px;letter-spacing:4px}
-#archiveOpen{position:absolute;right:22px;top:145px;pointer-events:auto;border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:rgba(6,25,41,.82);color:#f4e6c3;font:10px Arial;letter-spacing:1.5px;cursor:pointer;opacity:.0;transform:translateY(-5px);transition:.3s}
-#archiveOpen.unlocked{opacity:1;transform:none}
-#archiveOpen:hover{background:#9b7943;color:#101e2b}
-#archivePanel{position:absolute;inset:0;z-index:16;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,rgba(39,91,112,.94),rgba(2,9,17,.97) 72%);pointer-events:auto}
-.archive-inner{width:min(880px,100%);max-height:min(88vh,850px);overflow:auto;border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,34,51,.97),rgba(3,14,25,.98));box-shadow:0 30px 100px #0009;padding:clamp(20px,4vw,42px);border-radius:5px 24px 5px 24px}
-.archive-kicker{font:10px Arial;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-.archive-inner h2{font:italic clamp(30px,5vw,50px) Georgia;color:#f3e8d1;margin:12px 0}
-.archive-lead{font:14px/1.8 Arial;color:#c6d9df;max-width:680px}
-.memory-records{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
-.memory-record{border:1px solid #e8d19a35;background:linear-gradient(160deg,#183c50aa,#081a2a);padding:17px;border-radius:4px 15px 4px 15px}
-.memory-record .number{font:10px Arial;letter-spacing:2px;color:var(--gold)}
-.memory-record h3{font:italic 21px Georgia;color:#f0e2c3;margin:12px 0}
-.memory-record p{font:12px/1.75 Arial;color:#c0d1d5;margin:0}
-.archive-note{border-left:2px solid var(--gold);padding:12px 16px;background:#e9d19a0b;color:#d9e4e3;font:italic 16px/1.7 Georgia}
-.archive-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
-.archive-actions button{border:1px solid var(--gold);padding:13px 18px;background:#e5c98d;color:#142738;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
-.archive-actions button.secondary{background:transparent;color:#f1dfb8}
-#dialogue{border-radius:5px 18px 5px 18px;background:linear-gradient(115deg,rgba(4,17,30,.97),rgba(12,42,59,.96));border:1px solid var(--line);padding:22px 26px;backdrop-filter:blur(14px)}
-.speaker{font-size:23px}
-.dialogue-text{font-size:14px;line-height:1.85}
-#choicebox{border-radius:5px 18px 5px 18px;backdrop-filter:blur(16px)}
-.choice{border-radius:8px;line-height:1.5;padding:14px}
-.interact-hint{border-radius:999px;background:rgba(4,20,34,.9);box-shadow:0 6px 25px #0006}
-#toast{font-size:clamp(22px,4vw,32px);letter-spacing:.3px;text-shadow:0 3px 25px #000}
-@media(max-width:700px){.top-hud{top:12px;left:12px;right:12px}.gamebrand{font-size:19px}.objective{top:70px;left:12px;width:min(255px,calc(100vw - 24px));padding:10px 12px}.objective div{font-size:15px}.objective em{font-size:10px}#memory{top:70px;right:12px;padding:9px 10px;font-size:8px}#archiveOpen{top:128px;right:12px;padding:8px 12px;font-size:9px}.memory-records{grid-template-columns:1fr}.archive-inner{max-height:90vh;padding:20px}.archive-inner h2{font-size:32px}.archive-lead{font-size:12px}#dialogue{bottom:12px;padding:17px 18px}.dialogue-text{font-size:13px}}
-
-/* Readable dialogue layout: keep the story clear of movement controls. */
-#dialogue{bottom:26px;left:50%;width:min(820px,calc(100% - 300px));max-height:min(42vh,340px);overflow:auto;padding:25px 30px 20px;background:linear-gradient(120deg,rgba(4,17,30,.97),rgba(12,42,59,.97));border:1px solid rgba(241,215,154,.68);border-radius:8px 22px 8px 22px;box-shadow:0 18px 65px #000b;backdrop-filter:blur(18px);z-index:9}
-.speaker{font-size:25px;margin-bottom:12px}
-.dialogue-text{font-size:clamp(15px,1.4vw,18px);line-height:1.9;min-height:55px;white-space:normal}
-.dialogue-next{margin-top:15px}
-.dialogue-next button{font-size:11px;padding:10px 4px}
-#choicebox{bottom:26px;left:50%;width:min(720px,calc(100% - 300px));max-height:48vh;overflow:auto;z-index:9;border-radius:8px 22px 8px 22px;backdrop-filter:blur(18px);box-shadow:0 18px 65px #000b}
-#controls{bottom:16px;left:16px;gap:10px;align-items:flex-end}
-.movegrid{grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:6px}
-.movegrid button{font-size:21px;border-radius:14px;background:rgba(5,22,37,.86);box-shadow:0 5px 18px #0005}
-.actions{margin-left:4px}
-.actionbtn{width:62px;height:62px;background:rgba(5,22,37,.9);font-size:11px}
-#controllerStatus{position:absolute;right:22px;bottom:20px;padding:9px 13px;border:1px solid #d9c38a55;border-radius:999px;background:rgba(4,19,32,.75);color:#c9d9dc;font:9px Arial;letter-spacing:1px;pointer-events:none}
-#controllerStatus.connected{border-color:#9bd7b988;color:#c4f0d2}
-#help{bottom:58px}
+:root{
+  --ink:#102b3a;--deep:#071d2b;--deep2:#0d3446;--blue:#286b80;--aqua:#8bcbd1;
+  --ice:#e8f1ee;--paper:#f5f0e5;--paper2:#ece5d7;--gold:#c9a96b;--gold2:#e1c98e;
+  --muted:#6d7a78;--line:rgba(16,43,58,.15);--serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--gold2);color:var(--deep)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(7,29,43,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,201,142,.2);color:var(--ice)}
+.nav-wrap{max-width:1240px;margin:auto;padding:0 26px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:italic 20px var(--serif)}
+.brand-name{font:italic 16px var(--serif);letter-spacing:.04em}
+.brand-sub{font-size:9px;letter-spacing:.2em;color:#9eb9bd;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c1d4d2}
+.nav-links a{padding:9px 0;transition:color .2s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{border:1px solid rgba(225,201,142,.7);padding:10px 14px!important;color:var(--gold2)!important}
+.menu-btn{display:none;background:none;border:1px solid rgba(225,201,142,.5);color:var(--gold2);padding:8px 11px}
+.hero{min-height:670px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 44%,rgba(62,139,158,.45),transparent 34%),linear-gradient(118deg,#061825 0%,#0c3448 56%,#123e50 100%);color:var(--ice);display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.025) 79px 80px);opacity:.6}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,17,26,.48),transparent 76%),linear-gradient(0deg,rgba(3,17,25,.48),transparent 45%)}
+.hero-inner{width:min(1240px,100%);margin:auto;padding:92px 28px 116px;position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hero h1{font:normal clamp(54px,7.4vw,102px)/.92 var(--serif);letter-spacing:-.045em;margin:25px 0 16px;max-width:760px}
+.hero h1 em{display:block;color:var(--aqua);font-weight:normal}
+.hero-tag{font:italic clamp(18px,2vw,25px) var(--serif);color:#e5d7b5;margin:22px 0}
+.hero-copy{max-width:570px;color:#c2d7d8;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border:1px solid var(--gold);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;transition:.25s}
+.btn-primary{background:var(--gold2);color:var(--deep)}
+.btn-primary:hover{background:#f2e4bc;transform:translateY(-2px)}
+.btn-outline{color:var(--gold2);background:transparent}
+.btn-outline:hover{background:rgba(225,201,142,.12)}
+.hero-art{min-height:420px;position:relative;display:grid;place-items:center}
+.stage-arch{width:min(390px,90%);aspect-ratio:.82;border:1px solid rgba(225,201,142,.7);border-radius:190px 190px 8px 8px;position:relative;padding:17px;box-shadow:0 0 0 10px rgba(225,201,142,.04),0 35px 90px rgba(0,0,0,.25)}
+.stage-inner{height:100%;border-radius:180px 180px 4px 4px;background:radial-gradient(ellipse at 50% 32%,rgba(169,224,226,.64),transparent 33%),linear-gradient(180deg,#397e8e 0%,#16485a 58%,#09293a 100%);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center}
+.stage-inner:before,.stage-inner:after{content:"";position:absolute;top:0;bottom:0;width:24%;background:linear-gradient(90deg,#541f39,#8d3c50 42%,#391c34);box-shadow:inset -12px 0 18px rgba(0,0,0,.24)}
+.stage-inner:before{left:0;clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
+.stage-inner:after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
+.stage-moon{position:absolute;width:128px;height:128px;top:16%;border-radius:50%;background:radial-gradient(circle at 38% 35%,#e8f4e7,#a4d8d7 52%,rgba(120,189,196,.1) 72%);box-shadow:0 0 55px rgba(166,226,228,.42)}
+.stage-water{position:absolute;bottom:0;left:0;right:0;height:24%;background:repeating-linear-gradient(0deg,rgba(151,218,218,.2) 0 1px,transparent 2px 13px);transform:skewY(-5deg)}
+.stage-caption{position:absolute;bottom:33px;z-index:3;text-align:center;color:#f3e7cc;font:italic 23px var(--serif);letter-spacing:.04em;text-shadow:0 2px 18px #03131c}
+.stage-caption small{display:block;font:9px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#e0cf9d;margin-top:9px}
+.hero-orbit{position:absolute;border:1px solid rgba(225,201,142,.23);border-radius:50%;width:490px;height:490px}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(225,201,142,.17);border-radius:50%;inset:32px}
+.hero-orbit:after{inset:72px}
+.hero-note{position:absolute;right:-7px;bottom:34px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.3em;color:#afc9c8;text-transform:uppercase}
+.hero-foot{position:absolute;z-index:3;bottom:0;left:0;right:0;border-top:1px solid rgba(225,201,142,.18);display:flex;justify-content:space-between;gap:20px;padding:17px max(28px,calc((100% - 1184px)/2));color:#a6c0c1;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+section{padding:100px 26px}
+.container{max-width:1160px;margin:auto}
+.section-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9a7b45;font-weight:700}
+.section-title{font:normal clamp(38px,5vw,60px)/1.05 var(--serif);letter-spacing:-.035em;margin:13px 0 18px;color:var(--deep)}
+.section-lead{font-size:15px;line-height:1.9;color:#5d6b6a;max-width:720px}
+.overview{background:var(--paper)}
+.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:start}
+.overview-copy p{max-width:700px;font-size:15px;line-height:2;color:#506260}
+.project-facts{border-top:1px solid var(--line);margin-top:30px}
+.fact-row{display:grid;grid-template-columns:145px 1fr;padding:14px 0;border-bottom:1px solid var(--line);gap:20px;font-size:12px}
+.fact-row span:first-child{color:#8d774e;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700}
+.fact-row strong{font-weight:600;color:var(--deep)}
+.pullquote{padding:34px;background:var(--deep);color:var(--ice);position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.pullquote:before{content:"“";font:110px/.7 var(--serif);color:var(--gold);opacity:.85}
+.pullquote p{font:italic 27px/1.3 var(--serif);margin:18px 0}
+.pullquote small{font-size:9px;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.world{background:#e9e3d6;position:relative;overflow:hidden}
+.world:after{content:"FONTAINE";position:absolute;right:-20px;bottom:-80px;font:italic clamp(90px,18vw,220px) var(--serif);color:rgba(16,43,58,.035);pointer-events:none}
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;position:relative;z-index:1}
+.world-card{background:rgba(255,255,255,.5);border:1px solid rgba(16,43,58,.11);padding:24px;min-height:190px}
+.world-icon{font:30px var(--serif);color:#9c7a42}
+.world-card h3{font:italic 21px var(--serif);margin:17px 0 8px}
+.world-card p{font-size:12px;line-height:1.8;color:#65716f;margin:0}
+.character{background:var(--deep);color:var(--ice)}
+.character .section-title{color:var(--ice)}
+.character .section-lead{color:#adc4c6}
+.dual-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:42px}
+.identity-card{border:1px solid rgba(225,201,142,.25);padding:30px;min-height:330px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(51,112,127,.35),rgba(12,43,58,.85))}
+.identity-card.private{background:linear-gradient(145deg,rgba(14,33,49,.96),rgba(6,19,31,.98))}
+.identity-card:after{content:attr(data-mark);position:absolute;right:18px;bottom:-35px;font:150px var(--serif);color:rgba(225,201,142,.07)}
+.identity-top{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.identity-card h3{font:normal 36px var(--serif);margin:24px 0 12px;color:#f1e8d3}
+.identity-card p{font-size:13px;line-height:1.9;color:#b9cdcd;max-width:440px}
+.identity-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.identity-tags span{font-size:9px;letter-spacing:.08em;border:1px solid rgba(225,201,142,.33);padding:7px 9px;color:#e0d3b4}
+.identity-toggle{display:flex;gap:8px;margin-top:28px}
+.identity-toggle button{background:transparent;border:1px solid rgba(225,201,142,.4);color:#c7d8d6;padding:10px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.identity-toggle button[aria-pressed="true"]{background:var(--gold2);border-color:var(--gold2);color:var(--deep)}
+.identity-detail{margin-top:18px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(255,255,255,.045);font:italic 17px/1.6 var(--serif);color:#e9e1cc;min-height:84px}
+.themes{background:#f7f3e9}
+.theme-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
+.theme-questions{border-top:1px solid var(--line)}
+.theme-question{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:16px;font:italic 19px/1.45 var(--serif)}
+.theme-question b{font:10px var(--sans);color:#a28651;padding-top:5px}
+.acts{background:#0b2d3e;color:var(--ice);position:relative;overflow:hidden}
+.acts .section-title{color:var(--ice)}
+.acts .section-lead{color:#b7cbca}
+.acts:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.1);border-radius:50%;right:-210px;top:130px;box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
+.act-list{margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;z-index:1}
+.act-card{border-top:1px solid rgba(225,201,142,.5);padding:22px 16px 20px;background:linear-gradient(180deg,rgba(255,255,255,.055),transparent);min-height:300px}
+.act-num{font:italic 34px var(--serif);color:var(--gold2)}
+.act-card h3{font:italic 22px var(--serif);margin:13px 0 12px;color:#f1e9d7}
+.act-card p{font-size:11px;line-height:1.8;color:#b2c7c7}
+.act-card small{display:block;margin-top:18px;color:var(--gold2);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.scenarios{background:#e9e3d6}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.scenario{background:#f8f5ed;border:1px solid rgba(16,43,58,.13);padding:27px;min-height:290px}
+.scenario-number{font:italic 13px var(--serif);color:#9a7a43}
+.scenario h3{font:italic 25px var(--serif);margin:17px 0 12px}
+.scenario p{font-size:12px;line-height:1.85;color:#687573}
+.scenario .dilemma{border-top:1px solid var(--line);margin-top:21px;padding-top:15px;font:italic 15px/1.5 var(--serif);color:#234655}
+.visual-journey{background:#f7f3e9}
+.visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.visual-card{min-height:250px;padding:28px;position:relative;overflow:hidden}
+.visual-card:nth-child(1){background:linear-gradient(145deg,#d5e8e6,#8fb9c1);color:#173b4a}
+.visual-card:nth-child(2){background:linear-gradient(145deg,#172839,#071621);color:#e0e8e3}
+.visual-card:nth-child(3){background:linear-gradient(145deg,#dce8df,#f3f0e4);color:#274b4e}
+.visual-index{font:italic 42px var(--serif);opacity:.55}
+.visual-card h3{font:italic 26px var(--serif);margin:38px 0 8px}
+.visual-card p{font-size:12px;line-height:1.8;max-width:270px;opacity:.8}
+.feature-band{background:var(--deep);color:var(--ice)}
+.feature-band .section-title{color:var(--ice)}
+.feature-band .section-lead{color:#afc6c6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(225,201,142,.25);border-left:1px solid rgba(225,201,142,.25)}
+.feature{padding:24px;border-right:1px solid rgba(225,201,142,.25);border-bottom:1px solid rgba(225,201,142,.25);min-height:178px}
+.feature .n{font:italic 27px var(--serif);color:var(--gold2)}
+.feature h3{font:italic 20px var(--serif);margin:13px 0 7px}
+.feature p{font-size:11px;line-height:1.8;color:#adc2c1;margin:0}
+.quiz-note{font-size:11px;color:#d1c5a8;margin-top:28px;border-left:2px solid var(--gold);padding:12px 16px;background:rgba(255,255,255,.04)}
+.development{background:var(--paper)}
+.dev-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:42px}
+.dev-step{padding-top:18px;border-top:2px solid var(--gold);min-height:170px}
+.dev-step span{font:italic 27px var(--serif);color:#9e7d45}
+.dev-step h3{font:italic 18px var(--serif);margin:12px 0 8px}
+.dev-step p{font-size:11px;line-height:1.8;color:#6c7975}
+.priority-box{margin-top:38px;background:#eee7d9;padding:27px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.priority-box h3{font:italic 22px var(--serif);margin:0 0 10px}
+.priority-box p{font-size:12px;line-height:1.8;color:#66736f;margin:0}
+.final{background:radial-gradient(ellipse at 50% 0%,#1a4c5d,#071d2b 70%);color:var(--ice);text-align:center;padding:115px 26px 90px;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.15);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
+.final .container{position:relative;z-index:1}
+.final h2{font:normal clamp(42px,7vw,78px)/1.05 var(--serif);max-width:900px;margin:20px auto}
+.final p{max-width:640px;margin:20px auto 30px;color:#b8cccc;font-size:14px;line-height:1.9}
+.final-question{font:italic clamp(21px,3vw,30px) var(--serif);color:var(--gold2);margin-top:32px}
+.companion{background:#e9e3d6;padding:35px 26px}
+.companion-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.companion p{color:#66736f;font-size:12px;margin:5px 0 0}
+.companion h3{font:italic 23px var(--serif);margin:0}
+.companion a{white-space:nowrap}
+footer{background:#061722;color:#8fa9ab;padding:28px 26px}
+.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10px;letter-spacing:.08em}
+.footer-title{font:italic 16px var(--serif);color:#e1d3b2}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:920px){
+ .nav-links{gap:12px;font-size:9px}.hero-inner{grid-template-columns:1fr .8fr}.stage-arch{width:300px}.act-list{grid-template-columns:repeat(3,1fr)}.act-card{min-height:240px}
+}
 @media(max-width:700px){
- #dialogue{left:12px;right:12px;bottom:148px;transform:none;width:auto;max-height:min(38vh,300px);padding:16px 18px 13px;border-radius:7px 17px 7px 17px}
- .speaker{font-size:21px;margin-bottom:7px}
- .dialogue-text{font-size:14px;line-height:1.75;min-height:40px}
- .dialogue-next{margin-top:8px}
- #choicebox{left:12px;right:12px;bottom:145px;transform:none;width:auto;max-height:40vh;padding:14px}
- .choice-title{font-size:20px}
- .choice{font-size:13px;padding:12px}
- #controls{left:12px;bottom:12px;gap:5px}
- .movegrid{grid-template-columns:43px 43px 43px;grid-template-rows:43px 43px;gap:4px}
- .movegrid button{font-size:18px;border-radius:12px}
- .actions{margin-left:2px}
- .actionbtn{width:49px;height:49px;font-size:9px}
- #help{display:none}
- #controllerStatus{right:12px;bottom:12px;font-size:8px;padding:7px 9px}
- #memory{top:70px}
- #archiveOpen{top:128px}
+ .nav-wrap{min-height:66px;padding:0 18px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#071d2b;padding:16px 22px 22px;flex-direction:column;align-items:stretch;gap:3px;border-bottom:1px solid rgba(225,201,142,.2)}.nav-links.open{display:flex}.nav-links a{padding:11px 4px}
+ .hero{min-height:auto}.hero-inner{grid-template-columns:1fr;padding:76px 22px 92px;gap:12px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-art{min-height:330px;margin-top:8px}.stage-arch{width:250px}.hero-orbit{width:330px;height:330px}.hero-note{right:8px}.hero-foot{padding:13px 20px;font-size:8px}
+ section{padding:72px 21px}.overview-grid,.theme-layout{grid-template-columns:1fr;gap:35px}.pullquote{min-height:250px}.world-grid,.scenario-grid,.visual-grid{grid-template-columns:1fr}.world-card{min-height:150px}.dual-cards{grid-template-columns:1fr}.identity-card{min-height:280px}.act-list{grid-template-columns:1fr 1fr}.act-card{min-height:230px}.features{grid-template-columns:1fr 1fr}.feature{min-height:160px;padding:18px}.dev-steps{grid-template-columns:1fr 1fr;gap:22px}.priority-box{grid-template-columns:1fr;gap:20px}.companion-inner{align-items:flex-start;flex-direction:column}.companion a{white-space:normal}.final{padding:88px 21px 76px}
 }
-
-/* Dialogue and controller refinement */
-#dialogue{
- z-index:40;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));
- transform:translateX(-50%);width:min(820px,calc(100% - 48px));
- max-height:min(46vh,390px);overflow:hidden;padding:22px 28px 18px;
- border:1px solid rgba(241,215,154,.68);border-radius:8px 22px 8px 22px;
- background:linear-gradient(115deg,rgba(3,16,29,.98),rgba(12,43,61,.98));
- box-shadow:0 22px 75px rgba(0,0,0,.72),inset 0 0 36px rgba(129,201,214,.06);
- backdrop-filter:blur(18px);
-}
-.dialogue-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-.dialogue-kicker{font:9px Arial,sans-serif;letter-spacing:2.6px;color:#a9d7df;text-transform:uppercase;margin-bottom:7px}
-.speaker{font:italic 25px Georgia,serif;color:var(--gold);margin:0}
-.dialogue-count{flex:none;border:1px solid rgba(241,215,154,.28);border-radius:999px;padding:7px 10px;color:#d4c49f;font:10px Arial;letter-spacing:1.2px}
-.dialogue-divider{height:1px;background:linear-gradient(90deg,rgba(241,215,154,.6),rgba(241,215,154,0));margin:14px 0 15px}
-.dialogue-text{font:16px/1.9 Arial,sans-serif;color:#f0f5f3;min-height:70px;max-height:min(27vh,230px);overflow-y:auto;padding-right:8px;white-space:pre-line;overscroll-behavior:contain}
-.dialogue-text::-webkit-scrollbar{width:5px}.dialogue-text::-webkit-scrollbar-thumb{background:rgba(241,215,154,.42);border-radius:8px}
-.dialogue-next{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
-.dialogue-hint{font:9px Arial,sans-serif;letter-spacing:1.5px;color:#a9c1c9;text-transform:uppercase}
-.dialogue-next button{border:1px solid var(--gold);border-radius:999px;padding:11px 17px;background:var(--gold);color:#102638;font:bold 10px Arial;letter-spacing:1.3px}
-.dialogue-next button:hover{background:transparent;color:var(--gold)}
-#choicebox{z-index:40;max-height:min(76vh,680px);overflow-y:auto;border-radius:8px 22px 8px 22px;box-shadow:0 22px 75px rgba(0,0,0,.72);backdrop-filter:blur(18px)}
-#controls{
- position:absolute;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom));
- display:none;align-items:flex-end;justify-content:space-between;gap:18px;
- z-index:16;pointer-events:none;font-family:Arial,sans-serif;
- user-select:none;-webkit-user-select:none;
-}
-.stick-zone{width:150px;height:150px;position:relative;display:grid;place-items:center;pointer-events:auto;touch-action:none}
-.stick-base{width:126px;height:126px;border-radius:50%;position:relative;
- background:radial-gradient(circle at 38% 30%,rgba(153,209,218,.25),rgba(5,24,40,.8) 68%);
- border:1px solid rgba(222,238,238,.55);box-shadow:0 12px 35px rgba(0,0,0,.42),inset 0 0 18px rgba(194,230,234,.1);
-}
-.stick-base:before{content:"";position:absolute;inset:16px;border:1px dashed rgba(231,215,174,.27);border-radius:50%}
-.stick-base:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(241,215,154,.5);transform:translate(-50%,-50%)}
-.stick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
- transform:translate(-50%,-50%);background:linear-gradient(145deg,rgba(236,246,244,.96),rgba(116,163,177,.9));
- border:2px solid rgba(241,215,154,.8);box-shadow:0 5px 20px rgba(0,0,0,.55),inset 0 2px 7px rgba(255,255,255,.65);pointer-events:none
-}
-.stick-caption{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font:9px Arial;letter-spacing:2px;color:#f0dfb5;text-shadow:0 2px 8px #000}
-.right-controls{display:flex;align-items:flex-end;gap:13px;pointer-events:auto}
-.run-touch,.actionbtn{display:grid;place-content:center;text-align:center;border:1px solid rgba(241,215,154,.63);color:#f5e6c4;background:linear-gradient(145deg,rgba(17,51,69,.94),rgba(3,17,30,.94));backdrop-filter:blur(12px);box-shadow:0 9px 27px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.run-touch{width:62px;height:62px;border-radius:50%;font:9px/1.4 Arial;letter-spacing:1px}
-.actionbtn{width:82px;height:82px;border-radius:50%;font:bold 12px/1.25 Arial;letter-spacing:1px}
-.actionbtn span{font-size:9px;color:#c8dbe0}
-.run-touch:active,.actionbtn:active{background:linear-gradient(145deg,#b18e55,#70502d);color:white;transform:scale(.96)}
-#controllerStatus{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom));right:20px;font-size:9px}
-#help{z-index:18;bottom:calc(178px + env(safe-area-inset-bottom))}
-.dialogue-open #controls,.choice-open #controls{display:none!important}
-.dialogue-open #help,.choice-open #help{display:none!important}
-@media(max-width:700px){
- #dialogue{left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));transform:none;width:auto;
-  max-height:min(52vh,440px);padding:18px 19px 15px}
- .speaker{font-size:23px}
- .dialogue-text{font-size:16px;line-height:1.9;min-height:80px;max-height:31vh}
- .dialogue-next{margin-top:12px}
- .dialogue-hint{font-size:8px;letter-spacing:1px}
- .dialogue-next button{padding:12px 15px;font-size:10px}
- #choicebox{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;width:auto;max-height:76vh;padding:17px}
- #controls{left:10px;right:10px;bottom:calc(11px + env(safe-area-inset-bottom));gap:8px}
- .stick-zone{width:132px;height:132px}
- .stick-base{width:112px;height:112px}
- .stick-knob{width:51px;height:51px}
- .right-controls{gap:9px}
- .run-touch{width:54px;height:54px;font-size:8px}
- .actionbtn{width:69px;height:69px;font-size:11px}
- #controllerStatus{right:10px;bottom:calc(151px + env(safe-area-inset-bottom));font-size:8px;padding:7px 9px}
- #memory{top:70px}#archiveOpen{top:128px}
- #help{display:none}
-}
-@media(max-height:620px) and (orientation:landscape){
- #controls{bottom:8px}.stick-zone{width:108px;height:108px}.stick-base{width:94px;height:94px}
- #dialogue{max-height:58vh}.dialogue-text{max-height:34vh}
-}
+@media(max-width:420px){.act-list{grid-template-columns:1fr}.act-card{min-height:0}.features{grid-template-columns:1fr}.fact-row{grid-template-columns:105px 1fr}.hero-foot span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="game"></div>
-<div id="loading"><div class="loadbox"><h1>Fontaine</h1><p>Preparing the stage</p><div class="loadline"><i></i></div></div></div>
-<div id="intro" style="opacity:0;pointer-events:none"><div class="intro-inner"><div class="eyebrow">A small 3D story adventure</div><h1>FURINA <span>BEHIND THE CURTAIN</span></h1><p>Tonight, the theatre is quiet. The audience has gone home, but the city still remembers the performance. Walk through Fontaine, speak to its people, and discover what remains when the applause ends.</p><button class="goldbtn" id="begin">Enter Fontaine</button><div style="font:10px Arial;color:#b5cbd0;margin-top:16px;letter-spacing:1px">WASD / LEFT STICK / TOUCH STICK TO MOVE · RIGHT STICK / DRAG TO LOOK · A / E TO INTERACT</div></div></div>
-<div id="hud">
- <div class="top-hud"><div><div class="gamebrand">Furina: Behind the Curtain</div><div class="chapter" id="chapter">Act I · The Stage</div></div><div style="font:9px Arial;color:#d9e9e9;letter-spacing:2px">FONTAINE · 01</div></div>
- <div class="objective"><small id="missionCounter">MISSION 01 OF 03</small><div id="objectiveTitle">Speak with Marcel</div><em id="objectiveDesc">The stage technician may remember what remained after the performance.</em></div>
- <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>\n <button id="archiveOpen">✦ MEMORY ARCHIVE</button>
- <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
- <div id="dialogue" role="dialog" aria-live="polite">
- <div class="dialogue-top"><div><div class="dialogue-kicker">FONTAINE · STORY CONVERSATION</div><div class="speaker" id="speaker">???</div></div><div class="dialogue-count" id="dialogueCount">01 / 01</div></div>
- <div class="dialogue-divider"></div>
- <div class="dialogue-text" id="dialogueText"></div>
- <div class="dialogue-next"><span class="dialogue-hint">TAP CONTINUE · GAMEPAD A</span><button id="dialogueContinue">CONTINUE　↓</button></div>
-</div>
- <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
- <div id="controls" aria-label="Touch game controller">
-  <div id="leftStick" class="stick-zone" aria-label="Movement joystick">
-   <div id="stickBase" class="stick-base"><div id="stickKnob" class="stick-knob"></div></div>
-   <span class="stick-caption">MOVE</span>
+<header class="site-header">
+ <div class="nav-wrap">
+  <a class="brand" href="#top" aria-label="Furina: Behind the Curtain home">
+   <span class="brand-mark">F</span><span><span class="brand-name">Furina: Behind the Curtain</span><span class="brand-sub">A Vibe Coding Gallery Project</span></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle navigation">MENU</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#overview">Project</a><a href="#fontaine">Fontaine</a><a href="#furina">Furina</a><a href="#theme">Themes</a><a href="#acts">Five Acts</a><a href="#features">Features</a><a class="nav-cta" href="#experience">The Experience</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">Vibe Coding Gallery · Midterm Project</div>
+   <h1>FURINA:<em>BEHIND THE<br>CURTAIN</em></h1>
+   <div class="hero-tag">Every Performance Has a Secret.</div>
+   <p class="hero-copy">A project introduction to an interactive fantasy storytelling experience inspired by Fontaine and Furina from <em>Genshin Impact</em>. Step beyond the spectacle and explore the story's questions of identity, responsibility, loneliness, sacrifice and freedom.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#overview">Discover the Project <span>↓</span></a>
+    <a class="btn btn-outline" href="#acts">Explore the Five Acts</a>
+   </div>
   </div>
-  <div class="right-controls">
-   <button class="run-touch" id="runButton">HOLD<br>RUN</button>
-   <button class="actionbtn" id="touchInteract">TALK<br><span>USE</span></button>
+  <div class="hero-art" aria-label="Theatre-inspired illustration made with CSS">
+   <div class="hero-orbit"></div><div class="stage-arch"><div class="stage-inner"><div class="stage-moon"></div><div class="stage-water"></div><div class="stage-caption">The curtain is waiting<small>Fontaine · The Stage</small></div></div></div>
+   <div class="hero-note">A story about the person behind the performance</div>
   </div>
  </div>
- <div id="help">WASD / LEFT STICK MOVE · RIGHT STICK LOOK<br>E / A TALK · X INTERACT · RT RUN</div><div id="controllerStatus">CONTROLLER · NOT CONNECTED</div>
- <div id="toast"></div>
-</div>
-<div id="fade"></div>
-<div id="archivePanel"><div class="archive-inner">
- <div class="archive-kicker">A recovered story · Fontaine</div>
- <h2>The things the stage forgot</h2>
- <p class="archive-lead">The three objects were never valuable because of what they were made of. They mattered because each one held a different part of a life that the audience never saw. Read the fragments again, and the performance begins to look different.</p>
- <div class="memory-records">
-  <article class="memory-record"><div class="number">FRAGMENT 01 · THE SCRIPT</div><h3>The words between the lines</h3><p>The page is creased where a thumb repeatedly held it. On the back, a few lines have been crossed out and rewritten. The public script speaks of confidence, spectacle and an unshakable star. The notes in the margin are smaller: remember to smile; do not let them see you hesitate; keep going, no matter how tired you are. It is not a record of a perfect performance. It is a record of someone learning how to survive one.</p></article>
-  <article class="memory-record"><div class="number">FRAGMENT 02 · THE TICKET</div><h3>A seat left empty</h3><p>The ticket is worn at the edges, but its seat number is still visible. Someone kept it long after the theatre emptied. Perhaps it was saved as proof that the night really happened; perhaps it was a reminder of all the evenings that followed, when the city celebrated a heroine while one person returned to a quiet room. Applause can fill a hall. It cannot answer when the doors close.</p></article>
-  <article class="memory-record"><div class="number">FRAGMENT 03 · THE KEEPSAKE</div><h3>Something small, kept close</h3><p>The blue ornament catches the light like a piece of the sea. It is not a trophy, and it carries no official title. It is simply something chosen, held onto, and kept beyond the end of the show. Maybe that is what makes it precious: it belongs to a person, not to a role. A life can begin again through small things that nobody else needs to understand.</p></article>
- </div>
- <div class="archive-note">Three objects. Three witnesses. One question remains: when the world stops asking for a performance, what does Furina want for herself?</div>
- <div class="archive-actions"><button class="secondary" id="archiveClose">Return to Fontaine</button><button id="archiveContinue">Continue to the backstage</button></div>
-</div></div>
-<div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
-<script type="module">
-import * as THREE from 'three';
-const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdaf7ff,0x536575,2.1));
-const sun=new THREE.DirectionalLight(0xffe7bd,2.3);sun.position.set(-30,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;scene.add(sun);
-const buildingColliders=[];
-const mats={stone:new THREE.MeshStandardMaterial({color:0xb9c7c5,roughness:.82}),pale:new THREE.MeshStandardMaterial({color:0xe1e6dd,roughness:.75}),blue:new THREE.MeshStandardMaterial({color:0x4b8295,roughness:.55}),roof:new THREE.MeshStandardMaterial({color:0x244c65,roughness:.68}),gold:new THREE.MeshStandardMaterial({color:0xd5b36c,metalness:.55,roughness:.35}),dark:new THREE.MeshStandardMaterial({color:0x173447,roughness:.8}),water:new THREE.MeshStandardMaterial({color:0x329ab5,roughness:.18,metalness:.25,transparent:true,opacity:.88}),grass:new THREE.MeshStandardMaterial({color:0x638b79,roughness:1}),white:new THREE.MeshStandardMaterial({color:0xf0eee2,roughness:.7})};
-function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function cyl(rt,rb,h,mat,x,y,z,seg=16,parent=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function sphere(r,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
-function building(x,z,w,d,h,style=0){buildingColliders.push({minX:x-w/2-.7,maxX:x+w/2+.7,minZ:z-d/2-.7,maxZ:z+d/2+.7});const wall=style===1?mats.pale:mats.stone;box(w,h,d,wall,x,h/2,z);box(w+1,.35,d+1,mats.gold,x,h,z);const roof=cyl(0,w*.74,2.8,mats.roof,x,h+1.35,z,4);roof.rotation.y=Math.PI/4;for(let i=-1;i<=1;i++){box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z-d/2-.03);box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z+d/2+.03)}box(w*.3,h*.46,.12,mats.dark,x,h*.35,z-d/2-.12);box(w*.3,h*.46,.12,mats.dark,x,h*.35,z+d/2+.12);for(let j=0;j<Math.floor(w/5);j++){box(.16,h*.82,.16,mats.gold,x-w*.38+j*4,h*.45,z-d/2-.15);}}
-/* Ground and walkable city island */
-box(170,1,170,mats.grass,0,-.8,0);
-box(72,.35,66,mats.stone,0,-.25,0);
-box(22,.42,66,mats.water,-47,-.45,0);box(22,.42,66,mats.water,47,-.45,0);box(116,.42,16,mats.water,0,-.45,42);
-box(22,.5,13,mats.pale,0,-.05,40);
-box(26,.28,34,mats.pale,0,-.05,0);
-box(18,.32,18,mats.pale,0,-.02,-20);
-for(let i=-2;i<=2;i++){box(2,.12,66,mats.pale,i*7,-.02,0);box(72,.12,2,mats.pale,0,-.02,i*7)}
-/* canalside rails and bridges */
-for(let x of [-58,-36,36,58])for(let z=-28;z<32;z+=7){cyl(.18,.18,1.2,mats.gold,x,.65,z,8);box( .2,.2,7,mats.gold,x,.95,z+3.5)}
-for(let z of [-35,35]){box(22,.5,7,mats.pale,0,0,z);for(let x=-10;x<=10;x+=5)cyl(.15,.15,1.1,mats.gold,x,.7,z,8)}
-/* Fontaine-inspired civic architecture */
-building(-20,-26,18,16,17,1);building(20,-26,18,16,17,0);building(-20,25,18,15,14,0);building(20,25,18,15,14,1);
-building(-61,-26,15,18,22,0);building(61,-26,15,18,22,1);building(-61,25,15,18,19,1);building(61,25,15,18,19,0);
-/* Opera house on the north end */
-cyl(18,20,1.8,mats.pale,0,.7,-54,32);cyl(15,15,10,mats.white,0,6,-54,32);cyl(17,17,1,mats.gold,0,11,-54,32);const dome=sphere(15,mats.blue,0,15,-54);dome.scale.y=.68;box(5,9,1,mats.dark,0,5,-38);box(8,1,1,mats.gold,0,10,-38);for(let i=-5;i<=5;i++){cyl(.22,.22,8,mats.gold,i*2.5,5,-37,10);}
-/* fountains */
-function fountain(x,z){cyl(5,5,.7,mats.pale,x,.4,z,32);cyl(3.8,3.8,.3,mats.water,x,.82,z,32);cyl(1.2,1.5,2,mats.gold,x,1.8,z,16);sphere(.7,mats.water,x,3.1,z);for(let i=0;i<8;i++){let a=i*Math.PI/4;const s=sphere(.13,mats.water,x+Math.cos(a)*2.6,1.8,z+Math.sin(a)*2.6);s.userData.float=true;}}
-fountain(-23,0);fountain(23,0);
-/* lamps and trees */
-function lamp(x,z){cyl(.12,.2,4,mats.dark,x,2,z);cyl(.55,.42,.35,mats.gold,x,4.1,z);const l=sphere(.34,new THREE.MeshStandardMaterial({color:0xffe2a1,emissive:0xffc45a,emissiveIntensity:1.4}),x,4.55,z);const light=new THREE.PointLight(0xffd58a,1.2,11);light.position.set(x,4.5,z);scene.add(light);}
-for(let x of [-31,31])for(let z of [-31,-12,12,31])lamp(x,z);
-function tree(x,z){cyl(.28,.4,3,mats.roof,x,1.5,z);const crown=sphere(2.2,new THREE.MeshStandardMaterial({color:0x568d83,roughness:1}),x,4,z);crown.scale.set(1,1.25,1);crown.castShadow=true}
-for(let x of [-31,31])for(let z of [-26,-12,13,28])tree(x,z);
-/* stage plaza: a small outdoor performance platform, dressed for the night after the show */
+ <div class="hero-foot"><span>Genshin Impact · Fontaine · Furina de Fontaine</span><span>Project Overview · 01 / 05</span></div>
+</section>
 
-cyl(10,10,.8,mats.gold,0,.45,13,32);cyl(9.5,9.5,.6,mats.pale,0,1.1,13,32);box(16,.25,2,mats.gold,0,1.45,4);for(let x of [-7,7]){cyl(.3,.3,7,mats.gold,x,4.8,4);sphere(.6,mats.gold,x,8.4,4)}
-// Velvet curtains, proscenium arch, footlights and empty audience benches.
-const velvet=new THREE.MeshStandardMaterial({color:0x672f4c,roughness:.9});
-box(1.2,7,.6,velvet,-8.5,4.6,4.5);box(1.2,7,.6,velvet,8.5,4.6,4.5);
-box(18,1.1,.65,velvet,0,8.3,4.5);
-for(let x=-7;x<=7;x+=2){const foot=new THREE.PointLight(0xffc77f,.48,8);foot.position.set(x,1.8,5.1);scene.add(foot);sphere(.11,new THREE.MeshStandardMaterial({color:0xffd99b,emissive:0xffa34a,emissiveIntensity:1.5}),x,1.8,5.1);}
-for(let row=0;row<2;row++)for(let x=-6;x<=6;x+=2.5){box(1.8,.35,1,mats.dark,x,.25+row*.4,20+row*2);box(1.65,.28,.75,mats.blue,x,.55+row*.4,20+row*2);}
-const spotA=new THREE.SpotLight(0xe7f7ff,2.2,32,Math.PI/7,.55,1);spotA.position.set(-6,13,7);spotA.target.position.set(0,1,13);scene.add(spotA,spotA.target);
-const spotB=new THREE.SpotLight(0xffd8a0,1.7,28,Math.PI/8,.6,1);spotB.position.set(7,12,8);spotB.target.position.set(0,1,13);scene.add(spotB,spotB.target);
-/* avatar: a stylised traveller silhouette */
-const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
-const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
-const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
-/* NPC helpers */
-const interactables=[];const memoryObjects={};const characterAnims=[];
-function limb(parent,a,b,r1,r2,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,delta.length(),10),mat);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
-function makeCharacter(name,x,z,palette,role,lines,isPlayer=false){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- const cloth=new THREE.MeshStandardMaterial({color:palette.coat,roughness:.72}),trim=new THREE.MeshStandardMaterial({color:palette.trim,metalness:.25,roughness:.45}),hairMat=new THREE.MeshStandardMaterial({color:palette.hair,roughness:.85}),skin=new THREE.MeshStandardMaterial({color:palette.skin||0xe6c4a7,roughness:.8}),trousers=new THREE.MeshStandardMaterial({color:palette.trousers||0x273c4b,roughness:.9});
- const body=new THREE.Group();body.position.y=.02;g.add(body);
- const torso=cyl(.31,.46,1.05,cloth,0,1.18,0,16,body);
- const chest=box(.54,.48,.12,trim,0,1.28,.29,body);chest.material=trim;
- cyl(.12,.15,.22,skin,0,1.77,0,12,body);
- sphere(.29,skin,0,2.04,0,body);
- const hair=sphere(.315,hairMat,0,2.22,-.055,body);hair.scale.set(1,.66,1.04);
- sphere(.16,hairMat,-.22,2.08,.05,body);sphere(.16,hairMat,.22,2.08,.05,body);
- // eyes, nose, and a readable face silhouette
- const eyeMat=new THREE.MeshStandardMaterial({color:0x263746,roughness:.5});
- sphere(.035,eyeMat,-.105,2.055,.258,body);sphere(.035,eyeMat,.105,2.055,.258,body);
- const nose=sphere(.025,skin,0,1.99,.286,body);nose.scale.set(.7,1,.7);
- // layered coat tails and waist details
- const skirt=box(.72,.55,.34,cloth,0,.69,-.015,body);skirt.rotation.z=.025;
- for(const side of [-1,1]){
-  box(.08,.62,.38,trim,side*.28,.62,-.05,body);
-  const shoulder=sphere(.15,cloth,side*.43,1.48,0,body);shoulder.scale.set(1,.9,1);
-  limb(body,[side*.43,1.43,0],[side*.53,.92,.04],.12,.09,cloth);
-  sphere(.095,skin,side*.53,.88,.04,body);
-  limb(body,[side*.19,.42,0],[side*.2,.08,.015],.14,.105,trousers);
-  box(.24,.12,.38,mats.dark,side*.2,.07,.07,body);
- }
- // collar, brooch and soft fabric details
- const collar=box(.32,.1,.23,mats.white,0,1.72,.08,body);
- sphere(.075,trim,0,1.56,.32,body);
- const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.13),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.65}));
- marker.position.set(0,2.82,0);g.add(marker);
- const halo=new THREE.Mesh(new THREE.TorusGeometry(.62,.018,8,36),new THREE.MeshBasicMaterial({color:0xe9d29a,transparent:true,opacity:.5}));
- halo.rotation.x=Math.PI/2;halo.position.y=.05;g.add(halo);
- const anim={group:g,body,marker,phase:Math.random()*6,limbs:body.children.filter(o=>o.isMesh)};characterAnims.push(anim);
- if(!isPlayer)interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});
- return {group:g,body,marker};
-}
-const playerPalette={coat:0xe9e8df,trim:0x7da9b7,hair:0x293b52,trousers:0x314d62};
-const avatar=makeCharacter('Traveller',0,27,playerPalette,'',[],true);
-const player=avatar.group,torso=avatar.body.children[0],head=avatar.body.children[3];
-const npcPalettes={
- Marcel:{coat:0x536e7d,trim:0xc5a66d,hair:0x37404b,trousers:0x293d4b},
- Claudine:{coat:0x9a6d78,trim:0xe7c98c,hair:0x493545,trousers:0x493947},
- Luc:{coat:0x667c9a,trim:0x9dd4dc,hair:0x354c70,trousers:0x34445d}
+<section class="overview" id="overview">
+ <div class="container overview-grid">
+  <div class="reveal">
+   <div class="section-kicker">01 · Project Overview</div>
+   <h2 class="section-title">More than a character introduction.</h2>
+   <p class="section-lead">The project is designed to transform a character's story into an experience visitors can explore, question and reflect on.</p>
+   <div class="overview-copy">
+    <p>Rather than creating a conventional fan website that simply presents the game's story, characters and background information, <strong>Furina: Behind the Curtain</strong> reinterprets Furina's journey through theatrical storytelling, character exploration, decision-making scenarios, a reveal sequence and a personality quiz.</p>
+    <p>Visitors begin in a glamorous world of performance and public attention. As they move through the experience, the atmosphere shifts toward a more personal and emotional space — revealing the contrast between the identity shown to the world and the person hidden behind it.</p>
+   </div>
+   <div class="project-facts">
+    <div class="fact-row"><span>Project format</span><strong>Interactive fantasy storytelling website</strong></div>
+    <div class="fact-row"><span>Fantasy setting</span><strong>Genshin Impact · Fontaine</strong></div>
+    <div class="fact-row"><span>Featured character</span><strong>Furina de Fontaine</strong></div>
+    <div class="fact-row"><span>Development</span><strong>AI-assisted Vibe Coding</strong></div>
+    <div class="fact-row"><span>Central theme</span><strong>Public identity and personal identity</strong></div>
+   </div>
+  </div>
+  <aside class="pullquote reveal"><div><p>“The world may see the character you play. But who are you when the curtain falls?”</p></div><small>The central question of the project</small></aside>
+ </div>
+</section>
+
+<section class="world" id="fontaine">
+ <div class="container reveal">
+  <div class="section-kicker">02 · The Fantasy Setting</div>
+  <h2 class="section-title">Why Fontaine?</h2>
+  <p class="section-lead">Fontaine's theatrical and judicial identity offers a natural setting for a story about performance, public judgement and the truth behind appearances.</p>
+  <div class="world-grid">
+   <article class="world-card"><div class="world-icon">✦</div><h3>Theatre & Opera</h3><p>Performance, spectacle and an audience create the visual and narrative language of the project.</p></article>
+   <article class="world-card"><div class="world-icon">⚖</div><h3>Justice & Institutions</h3><p>Public judgement and legal institutions connect the setting to questions of truth, responsibility and expectation.</p></article>
+   <article class="world-card"><div class="world-icon">◇</div><h3>French-inspired Culture</h3><p>Elegant architecture and cultural references shape the project's theatrical visual identity.</p></article>
+   <article class="world-card"><div class="world-icon">≈</div><h3>Water & Exploration</h3><p>Water imagery and underwater exploration offer a distinctive atmosphere for the fantasy setting.</p></article>
+   <article class="world-card"><div class="world-icon">⌁</div><h3>Technology & Innovation</h3><p>Fontaine's technological character adds another layer to its identity as a fantasy nation.</p></article>
+   <article class="world-card"><div class="world-icon">✧</div><h3>Social Conflict</h3><p>Dramatic and political tensions make Fontaine a compelling backdrop for stories about people and society.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="character" id="furina">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">03 · The Featured Character</div>
+   <h2 class="section-title">Two sides of Furina.</h2>
+   <p class="section-lead">The character is introduced not through a conventional biography, but through the tension between her public image and her hidden emotional reality.</p>
+  </div>
+  <div class="dual-cards reveal">
+   <article class="identity-card" data-mark="I">
+    <div class="identity-top">The public identity</div><h3>The Performer</h3>
+    <p>Confident, charismatic and theatrical. She appears comfortable at the centre of attention, where every gesture becomes part of the performance.</p>
+    <div class="identity-tags"><span>Confidence</span><span>Charisma</span><span>Fame</span><span>Public attention</span></div>
+   </article>
+   <article class="identity-card private" data-mark="II">
+    <div class="identity-top">The private reality</div><h3>The Person</h3>
+    <p>Behind the public image is a more complicated emotional reality: vulnerability, fear, loneliness, exhaustion and the desire to live freely.</p>
+    <div class="identity-tags"><span>Vulnerability</span><span>Loneliness</span><span>Fear</span><span>Freedom</span></div>
+   </article>
+  </div>
+  <div class="identity-toggle reveal" role="group" aria-label="Explore the two sides of Furina">
+   <button type="button" class="identity-tab" data-side="public" aria-pressed="true">The audience sees</button>
+   <button type="button" class="identity-tab" data-side="private" aria-pressed="false">Behind the performance</button>
+  </div>
+  <div class="identity-detail reveal" id="identityDetail" aria-live="polite">The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.</div>
+ </div>
+</section>
+
+<section class="themes" id="theme">
+ <div class="container theme-layout">
+  <div class="reveal">
+   <div class="section-kicker">04 · The Main Theme</div>
+   <h2 class="section-title">Who are we behind the mask?</h2>
+   <p class="section-lead">The story uses Furina's experience to explore how people can be shaped by the roles they occupy and the expectations placed upon them.</p>
+   <p class="section-lead">A person may appear confident in public while feeling uncertain in private. Responsibility can give life meaning, but it can also become a burden when personal freedom disappears.</p>
+  </div>
+  <div class="theme-questions reveal">
+   <div class="theme-question"><b>01</b><span>Is the person we show to others the same as the person we truly are?</span></div>
+   <div class="theme-question"><b>02</b><span>What happens when society expects us to become someone we are not?</span></div>
+   <div class="theme-question"><b>03</b><span>How much responsibility should someone carry for other people?</span></div>
+   <div class="theme-question"><b>04</b><span>Can someone sacrifice their own identity for a greater purpose?</span></div>
+   <div class="theme-question"><b>05</b><span>Who are we when nobody is watching?</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="acts" id="acts">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">05 · The Visitor's Journey</div>
+   <h2 class="section-title">A story told in five acts.</h2>
+   <p class="section-lead">The experience gradually moves from a bright public spectacle toward a quieter, more reflective understanding of identity.</p>
+  </div>
+  <div class="act-list">
+   <article class="act-card reveal"><div class="act-num">I</div><h3>The Stage</h3><p>Enter Fontaine and discover its theatrical world of performance, justice and public attention.</p><small>Introduction · Atmosphere</small></article>
+   <article class="act-card reveal"><div class="act-num">II</div><h3>The Role</h3><p>Explore the contrast between Furina's public persona and the private person behind it.</p><small>Character cards · Identity</small></article>
+   <article class="act-card reveal"><div class="act-num">III</div><h3>The Trial</h3><p>Face difficult situations involving responsibility, expectations, honesty and freedom.</p><small>Three decision scenarios</small></article>
+   <article class="act-card reveal"><div class="act-num">IV</div><h3>Behind the Mask</h3><p>Uncover the meaning behind the performance as the visual atmosphere changes.</p><small>Reveal · Emotional centre</small></article>
+   <article class="act-card reveal"><div class="act-num">V</div><h3>Who Are You?</h3><p>Complete a personality quiz and reflect on the roles you play in your own life.</p><small>Six questions · Final reflection</small></article>
+  </div>
+ </div>
+</section>
+
+<section class="scenarios" id="experience">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">06 · Decision-Making Scenarios</div>
+   <h2 class="section-title">Choices without easy answers.</h2>
+   <p class="section-lead">The three scenarios are original interpretations inspired by the themes of Furina's story. Each presents a situation, three possible choices, an outcome and a short reflection.</p>
+  </div>
+  <div class="scenario-grid">
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 01</div><h3>The Public Performance</h3><p>You are expected to reassure an entire nation, but privately you are uncertain and afraid of what may happen.</p><div class="dilemma">Maintain the performance, reveal the truth, or step away to deal with the problem privately?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 02</div><h3>The Lonely Stage</h3><p>People admire you and depend on you, but years of responsibility have left little room to live according to your own wishes.</p><div class="dilemma">Continue the responsibility, seek someone you trust, or choose your own life?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 03</div><h3>The Final Decision</h3><p>The performance is ending. The familiar public identity can be protected, or the truth can be revealed and a different life begun.</p><div class="dilemma">Protect the image, reveal everything, or start again?</div></article>
+  </div>
+ </div>
+</section>
+
+<section class="visual-journey">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">07 · Visual Direction</div>
+   <h2 class="section-title">The atmosphere changes with the story.</h2>
+   <p class="section-lead">Colour, lighting and visual space are intended to mirror the journey from public performance to hidden truth and finally to freedom.</p>
+  </div>
+  <div class="visual-grid">
+   <article class="visual-card reveal"><div class="visual-index">01</div><h3>The Public Image</h3><p>Bright blue, white and pale gold. Elegant, luxurious, confident and theatrical.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">02</div><h3>The Hidden Truth</h3><p>Dark blue, black, subtle water imagery, quiet space and dramatic shadows.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">03</div><h3>The Possibility of Freedom</h3><p>Calmer colours, softer light and a more spacious, peaceful and reflective mood.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="feature-band" id="features">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">08 · Website Features</div>
+   <h2 class="section-title">The experience is built around interaction.</h2>
+   <p class="section-lead">The proposal prioritises a small number of meaningful features that help visitors follow the story and take part in it.</p>
+  </div>
+  <div class="features">
+   <article class="feature reveal"><div class="n">01</div><h3>Interactive Story Navigation</h3><p>Move through the five acts with a clear sense of progress and direction.</p></article>
+   <article class="feature reveal"><div class="n">02</div><h3>Character Identity Cards</h3><p>Explore Furina's public identity and private emotional reality.</p></article>
+   <article class="feature reveal"><div class="n">03</div><h3>Decision Scenarios</h3><p>Choose between difficult responses and read their outcomes and reflections.</p></article>
+   <article class="feature reveal"><div class="n">04</div><h3>The Reveal Interaction</h3><p>Shift from a glamorous public image into a quieter space behind the curtain.</p></article>
+   <article class="feature reveal"><div class="n">05</div><h3>Personality Quiz</h3><p>Answer six questions and discover one of four character archetypes.</p></article>
+   <article class="feature reveal"><div class="n">06</div><h3>Final Reflection & Restart</h3><p>Connect the story's questions to personal identity, then replay the experience.</p></article>
+  </div>
+  <div class="quiz-note reveal">The personality quiz is designed for entertainment and reflection. It is not a psychological assessment.</div>
+ </div>
+</section>
+
+<section class="development">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">09 · Development Approach</div>
+   <h2 class="section-title">Built in stages, tested as it grows.</h2>
+   <p class="section-lead">The Vibe Coding plan develops the foundation first, then adds narrative, interactions and visual polish. Functionality comes before decoration.</p>
+  </div>
+  <div class="dev-steps">
+   <article class="dev-step reveal"><span>01</span><h3>Website Foundation</h3><p>Homepage, navigation, responsive layout, typography and colour system.</p></article>
+   <article class="dev-step reveal"><span>02</span><h3>Narrative Development</h3><p>Build the five acts and ensure that the story flows logically.</p></article>
+   <article class="dev-step reveal"><span>03</span><h3>Interactive Features</h3><p>Character cards, scenarios, reveal, quiz, scoring and results.</p></article>
+   <article class="dev-step reveal"><span>04</span><h3>Visual Enhancement</h3><p>Transitions, water effects, particles, animation and optional sound.</p></article>
+   <article class="dev-step reveal"><span>05</span><h3>Testing</h3><p>Check buttons, outcomes, quiz scoring, navigation, readability and mobile layouts.</p></article>
+  </div>
+  <div class="priority-box reveal">
+   <div><h3>First: complete the essentials</h3><p>The proposal prioritises the homepage, story navigation, character introduction, decision scenarios, reveal interaction, quiz, results, restart and responsive design.</p></div>
+   <div><h3>Then: add optional depth</h3><p>Music, water effects, a Fontaine map, Easter eggs, extra characters, multiple endings and advanced animations are considered only after the core experience works.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="container reveal">
+  <div class="section-kicker">The Final Creative Direction</div>
+  <h2>The show is over.<br>What comes next?</h2>
+  <p>Visitors enter Fontaine as an audience member, explore a public identity, make decisions under pressure, uncover hidden truths and consider their own character. The experience begins with the glamour of theatre, reveals the person behind the performance, and ends with a question about identity and freedom.</p>
+  <div class="final-question">“Who are you, when nobody is watching?”</div>
+  <div style="margin-top:34px"><a class="btn btn-primary" href="#top">Return to the beginning ↑</a></div>
+ </div>
+</section>
+
+<div class="companion">
+ <div class="companion-inner">
+  <div><h3>A separate interactive build</h3><p>The 3D Fontaine exploration prototype is a companion piece. This page is the project introduction and proposal showcase.</p></div>
+  <a class="btn btn-outline" style="color:#173b4a;border-color:#9d804e" href="./furina-3d/?v=20261208">Open the 3D prototype ↗</a>
+ </div>
+</div>
+</main>
+<footer><div class="footer-inner"><span class="footer-title">Furina: Behind the Curtain</span><span>VIBE CODING GALLERY · MIDTERM PROJECT</span><span>Inspired by Genshin Impact · Fontaine · Furina de Fontaine</span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(open));
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+ navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}));
+const detail=document.getElementById('identityDetail');
+const tabText={
+ public:'The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.',
+ private:'But the stage cannot reveal everything. Behind the performance is a person who may be afraid, uncertain and tired of pretending.'
 };
-function npc(name,x,z,color,role,lines){return makeCharacter(name,x,z,npcPalettes[name]||{coat:color,trim:0xd5b36c,hair:0x29394c},role,lines,false).group;}
-
-npc('Marcel',-13,-4,0x6b8792,'Stage technician',['The opera house is closed tonight. Strange, isn’t it? For years, the whole city seemed to revolve around one person.','Furina? She always knew how to command a stage. But I sometimes wondered what happened after the audience went home.','A loose page from the old script was left on the outdoor stage. Perhaps you can find it.']);
-npc('Claudine',15,8,0x9a6d78,'A café owner',['People still talk about her performances. Some remember the spectacle. Others remember the person.','I used to see her sitting by the canal after dark. No cameras, no audience. Just someone enjoying a little quiet.','There is an old ticket near the western fountain. It was left here on the night of her final performance.']);
-npc('Luc',-13,14,0x667c9a,'A young visitor',['I never understood why everyone expected her to smile all the time.','If someone makes you laugh, does that mean you know them?','I saw a small blue ornament near the opera house entrance. Maybe it belongs to her.']);
-/* collectable memory objects */
-function memoryObject(x,y,z,kind,label){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);if(kind==='script'){box(.75,.95,.12,new THREE.MeshStandardMaterial({color:0xe7d8b5}),0,0,0,g);for(let i=0;i<3;i++)box(.45,.025,.02,mats.gold,0,.2-i*.2,.08,g)}else if(kind==='ticket'){const ticket=box(.9,.5,.08,new THREE.MeshStandardMaterial({color:0x83b9c5}),0,0,0,g);ticket.rotation.z=.08}else{sphere(.38,new THREE.MeshStandardMaterial({color:0x78cbd5,metalness:.25,roughness:.2,emissive:0x1c7188,emissiveIntensity:.4}),0,0,0,g);const tor=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),mats.gold);g.add(tor)}const glow=new THREE.PointLight(0x8beaff,1.4,5);glow.position.y=1;g.add(glow);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.15),new THREE.MeshBasicMaterial({color:0xc5f6ff}));marker.position.y=1.15;g.add(marker);g.visible=false;const item={mesh:g,marker,name:label,kind:'memory',memory:kind};memoryObjects[kind]=item;interactables.push(item);}
-memoryObject(0,1.9,13,'script','A page from the script');
-memoryObject(-23,1.8,0,'ticket','An old theatre ticket');
-memoryObject(0,1.9,-30,'ornament','A blue ornament');
-/* backstage door and reflection point */
-const door=box(5,8,.5,mats.dark,0,4,-37);box(5.5,.25,.8,mats.gold,0,8,-37);const doorMark=sphere(.22,mats.gold,0,1,-36.6);const doorAnchor=new THREE.Group();doorAnchor.position.set(0,0,-36.6);scene.add(doorAnchor);interactables.push({mesh:doorAnchor,marker:doorMark,name:'The backstage entrance',kind:'door'});
-const pool=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),mats.water);pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,31);scene.add(pool);
-/* particles */
-const particleGeo=new THREE.BufferGeometry(),particleCount=320,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*120;positions[i*3+1]=Math.random()*22+1;positions[i*3+2]=(Math.random()-.5)*120}particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd5f4f3,size:.13,transparent:true,opacity:.48}));scene.add(particles);
-/* controls */
-const keys={},touch={forward:false,back:false,left:false,right:false};let virtualMoveX=0,virtualMoveY=0,virtualRun=false,gamepadMoveX=0,gamepadMoveY=0,gamepadLookX=0,gamepadLookY=0,gamepadRun=false,gamepadWasConnected=false,gamepadPrevButtons=[],choiceCursor=0;let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false,missionIndex=0,missionPhase='talk',backstageEntered=false;
-const missions=[{npc:'Marcel',memory:'script',title:'The Lost Script',talkObjective:'Speak with Marcel',talkDesc:'The stage technician may remember what remained after the performance.',findObjective:'Recover the script page',findDesc:'A loose page was left on the outdoor stage.',reminder:'The script page is waiting on the outdoor stage.'},{npc:'Claudine',memory:'ticket',title:'The Unclaimed Ticket',talkObjective:'Speak with Claudine',talkDesc:'The café owner remembers the night of Furina’s final performance.',findObjective:'Find the old theatre ticket',findDesc:'Look beside the fountain on the western side of the plaza.',reminder:'Look beside the western fountain for the old ticket.'},{npc:'Luc',memory:'ornament',title:'The Blue Keepsake',talkObjective:'Speak with Luc',talkDesc:'The young visitor noticed something near the Opera Epiclese entrance.',findObjective:'Find the blue ornament',findDesc:'Search the path just before the Opera Epiclese entrance.',reminder:'The blue ornament is on the path near the opera entrance.'}];
-function gamepadPressed(pad,index){return !!pad&&!!pad.buttons[index]?.pressed;}function pollGamepad(dt){const pads=navigator.getGamepads?navigator.getGamepads():[];const pad=Array.from(pads||[]).find(p=>p&&p.connected);const status=$('controllerStatus');if(!pad){gamepadMoveX=gamepadMoveY=gamepadLookX=gamepadLookY=0;gamepadRun=false;gamepadPrevButtons=[];if(gamepadWasConnected){status.textContent='CONTROLLER · DISCONNECTED';status.classList.remove('connected');gamepadWasConnected=false;}return;}if(!gamepadWasConnected){status.textContent='CONTROLLER · CONNECTED';status.classList.add('connected');gamepadWasConnected=true;}const dead=.16,axis=v=>Math.abs(v)<dead?0:(Math.sign(v)*((Math.abs(v)-dead)/(1-dead)));gamepadMoveX=axis(pad.axes[0]||0);gamepadMoveY=axis(pad.axes[1]||0);gamepadLookX=axis(pad.axes[2]||0);gamepadLookY=axis(pad.axes[3]||0);gamepadRun=!!(pad.buttons[7]?.pressed||pad.buttons[6]?.pressed);const pressed=pad.buttons.map(b=>!!b.pressed),edge=i=>pressed[i]&&!gamepadPrevButtons[i];if(edge(12)&&choiceOpen)moveChoice(-1);if(edge(13)&&choiceOpen)moveChoice(1);if(edge(0)){if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact();}if(edge(1)){if($('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue();}else if(choiceOpen)closeChoice();}if(edge(2)&&!choiceOpen&&$('dialogue').style.display!=='block')interact();gamepadPrevButtons=pressed;}
-addEventListener('gamepadconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · CONNECTED';s.classList.add('connected');gamepadWasConnected=true;});addEventListener('gamepaddisconnected',()=>{const s=$('controllerStatus');s.textContent='CONTROLLER · DISCONNECTED';s.classList.remove('connected');gamepadWasConnected=false;gamepadPrevButtons=[];});
-addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key))e.preventDefault();keys[key]=true;if(key==='e'&&!e.repeat)interact();if(e.key==='Escape'&&$('dialogue').style.display==='block'){dialogueAfter=null;dialogueQueue=[];closeDialogue()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});addEventListener('blur',()=>{Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false)});
-let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.button!==0)return;dragging=true;lastX=e.clientX;lastY=e.clientY;try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!started||$('dialogue').style.display==='block'||choiceOpen)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*(e.pointerType==='touch'?.006:.004);pitch=Math.max(-.08,Math.min(.72,pitch+dy*.003))});const stopLook=()=>{dragging=false};renderer.domElement.addEventListener('pointerup',stopLook);renderer.domElement.addEventListener('pointercancel',stopLook);renderer.domElement.addEventListener('lostpointercapture',stopLook);
-let stickPointerId=null;const leftStick=$('leftStick'),stickBase=$('stickBase'),stickKnob=$('stickKnob');function updateStick(e){const r=stickBase.getBoundingClientRect(),max=r.width*.34;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const length=Math.hypot(dx,dy);if(length>max){dx=dx/length*max;dy=dy/length*max;}virtualMoveX=dx/max;virtualMoveY=dy/max;stickKnob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';}function resetStick(){stickPointerId=null;virtualMoveX=virtualMoveY=0;stickKnob.style.transform='translate(-50%,-50%)';}leftStick.addEventListener('pointerdown',e=>{e.preventDefault();stickPointerId=e.pointerId;try{leftStick.setPointerCapture(e.pointerId)}catch(_){}updateStick(e)});leftStick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointerId)updateStick(e)});leftStick.addEventListener('pointerup',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('pointercancel',e=>{if(e.pointerId===stickPointerId)resetStick()});leftStick.addEventListener('lostpointercapture',resetStick);const runButton=$('runButton');runButton.addEventListener('pointerdown',e=>{e.preventDefault();virtualRun=true;try{runButton.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>runButton.addEventListener(ev,()=>virtualRun=false));window.addEventListener('blur',()=>{resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false});document.addEventListener('visibilitychange',()=>{if(document.hidden){resetStick();virtualRun=false;Object.keys(touch).forEach(k=>touch[k]=false);Object.keys(keys).forEach(k=>keys[k]=false);dragging=false}});
-$('touchInteract').addEventListener('click',()=>{if($('dialogue').style.display==='block')nextDialogue();else if(choiceOpen)activateChoice();else interact()});$('dialogueContinue').addEventListener('click',nextDialogue);
-function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function openDialogue(name,lines,after){dialogueQueue=Array.isArray(lines)?lines:[String(lines||'')];dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';document.body.classList.add('dialogue-open');document.body.classList.remove('choice-open');showLine()}
-let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueCount').textContent=String(dialogueIndex+1).padStart(2,'0')+' / '+String(dialogueQueue.length).padStart(2,'0');$('dialogueText').scrollTop=0;$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　↓'}
-function nextDialogue(){if(dialogueIndex<dialogueQueue.length-1){dialogueIndex++;showLine()}else{closeDialogue();if(dialogueAfter){const f=dialogueAfter;dialogueAfter=null;f()}}}
-function closeDialogue(){$('dialogue').style.display='none';document.body.classList.remove('dialogue-open');}
-function moveChoice(delta){const items=$('choiceList').querySelectorAll('.choice');if(!items.length)return;choiceCursor=(choiceCursor+delta+items.length)%items.length;items.forEach((b,i)=>{b.classList.toggle('selected',i===choiceCursor);b.setAttribute('aria-pressed',i===choiceCursor?'true':'false')});items[choiceCursor].scrollIntoView({block:'nearest'});}function activateChoice(){const items=$('choiceList').querySelectorAll('.choice');if(items[choiceCursor])items[choiceCursor].click()}function closeChoice(){$('choicebox').style.display='none';choiceOpen=false;document.body.classList.remove('choice-open')}function openChoice(title,opts){choiceOpen=true;choiceCursor=0;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{closeChoice();storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block';document.body.classList.add('choice-open');moveChoice(0)}
-function applyChoice(value){toast(value==='truth'?'You chose to be honest.':'You chose a quiet beginning.');storyChoice=value==='truth'?'truth':'quiet';setObjective('The performance is over','Your story is ready to conclude.');setTimeout(finishStory,1500);}
-function setObjective(title,desc){$('objectiveTitle').textContent=title;$('objectiveDesc').textContent=desc}
-function updateMissionUI(){if(missionIndex<missions.length){const m=missions[missionIndex];const number=String(missionIndex+1).padStart(2,'0');$('chapter').textContent='Mission '+number+' · '+m.title;$('missionCounter').textContent='MISSION '+number+' OF 03 · '+m.title.toUpperCase();if(missionPhase==='talk')setObjective(m.talkObjective,m.talkDesc);else setObjective(m.findObjective,m.findDesc);}else{$('chapter').textContent='All three missions complete';$('missionCounter').textContent='03 OF 03 · COMPLETE';setObjective('Return to the backstage entrance','You have recovered all three memories. The backstage door is now unlocked.');}}
-function updateMemory(){const chars=['○','○','○'];[0,1,2].forEach(i=>{if(memories.size>i)chars[i]='●'});$('memoryCount').textContent=chars.join(' ')}
-function interact(){
- if(!started||ending||$('dialogue').style.display==='block'||choiceOpen)return;
- if(!currentTarget){toast('There is nothing nearby to interact with.');return}
- const t=currentTarget;
- if(t.kind==='npc'){
-  const mission=missions[missionIndex];
-  if(mission&&t.name===mission.npc){
-   if(missionPhase==='talk'){openDialogue(t.name,t.lines,()=>{missionPhase='collect';const clue=memoryObjects[mission.memory];if(clue)clue.mesh.visible=true;updateMissionUI();toast('New objective: '+mission.findObjective);});}
-   else openDialogue(t.name,[mission.reminder]);
-   return;
-  }
-  openDialogue(t.name,t.lines.slice(0,2));return;
- }
- if(t.kind==='memory'){const mission=missions[missionIndex];if(!mission||missionPhase!=='collect'||t.memory!==mission.memory){toast('Speak to the person who can identify this memory first.');return;}collect(t.memory,t.name);return;}
- if(t.kind==='door'){if(missionIndex<missions.length){openDialogue('The backstage door',['The entrance is still locked. Complete all three missions and recover the three memories before returning here.']);}else{enterBackstage()}}
-}
-function collect(id,label){if(memories.has(id))return;memories.add(id);const item=memoryObjects[id];if(item)item.mesh.visible=false;updateMemory();toast('Memory recovered: '+label);missionIndex=Math.min(missionIndex+1,missions.length);missionPhase='talk';updateMissionUI();if(missionIndex===missions.length){$('archiveOpen').classList.add('unlocked');toast('The Memory Archive has been unlocked.');openDialogue('The final fragment returns',['The blue keepsake fits into the story. The three memories do not describe three grand achievements. They describe the cost of being watched, the quiet after applause, and the small things that remain when a role finally ends.','A new record has been added to your Memory Archive. Read the fragments before entering the backstage room.']);}}
-function enterBackstage(){ $('fade').classList.add('on');setTimeout(()=>{backstageEntered=true;player.position.set(0,0,-44);scene.fog.density=.018;scene.background.set(0x071522);sun.intensity=.65;scene.traverse(o=>{if(o.isMesh&&o.material===mats.water)o.material=mats.dark});$('chapter').textContent='Act IV · Behind the Mask';setObjective('Discover the truth','The stage is empty. What remains when nobody is watching?');$('fade').classList.remove('on');openDialogue('The empty theatre',['The applause is gone. The lights have dimmed. You stand where thousands once watched Furina perform.','The memories reveal no simple answer. They reveal years of responsibility, loneliness, sacrifice, and the fear of disappointing an entire nation.','For so long, the world knew the performer. But what did it know about the person?'],()=>{openChoice('If Furina could choose what comes next…',[{label:'Let the world finally see the person behind the mask.',value:'truth'},{label:'Keep the memories private and let her begin again quietly.',value:'quiet'}])})},1300)}
-$('archiveOpen').addEventListener('click',()=>{$('archivePanel').style.display='flex';});
-$('archiveClose').addEventListener('click',()=>{$('archivePanel').style.display='none';});
-$('archiveContinue').addEventListener('click',()=>{$('archivePanel').style.display='none';if(missionIndex===missions.length&&!backstageEntered){enterBackstage();}});
-function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
-function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
-const PLAYER_RADIUS=.48;function isBlocked(x,z){if(backstageEntered)return false;for(const b of buildingColliders){if(x>b.minX-PLAYER_RADIUS&&x<b.maxX+PLAYER_RADIUS&&z>b.minZ-PLAYER_RADIUS&&z<b.maxZ+PLAYER_RADIUS)return true;}return Math.hypot(x,z+54)<16.2+PLAYER_RADIUS;}
-function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending){Object.keys(keys).forEach(k=>keys[k]=false);Object.keys(touch).forEach(k=>touch[k]=false);return;}const forward=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);const strafe=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const combinedForward=forward-gamepadMoveY-virtualMoveY,combinedStrafe=strafe+gamepadMoveX+virtualMoveX;if(Math.abs(combinedForward)<.01&&Math.abs(combinedStrafe)<.01)return;const inputLength=Math.hypot(combinedForward,combinedStrafe);if(inputLength<.08)return;const f=combinedForward/inputLength,side=combinedStrafe/inputLength;const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw),rightX=Math.cos(yaw),rightZ=-Math.sin(yaw);const moveX=forwardX*f+rightX*side,moveZ=forwardZ*f+rightZ*side;const speed=(keys.shift||gamepadRun||virtualRun?9:5.5);const dx=moveX*speed*dt,dz=moveZ*speed*dt;const nextX=THREE.MathUtils.clamp(player.position.x+dx,-31,31),nextZ=THREE.MathUtils.clamp(player.position.z+dz,-78,33);if(!isBlocked(nextX,player.position.z))player.position.x=nextX;if(!isBlocked(player.position.x,nextZ))player.position.z=nextZ;player.rotation.y=Math.atan2(moveX,moveZ);player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}
-function updateCamera(dt){yaw-=gamepadLookX*dt*2.5;pitch=THREE.MathUtils.clamp(pitch+gamepadLookY*dt*1.6,-.08,.72);const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
-function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){pollGamepad(dt);movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;for(const a of characterAnims){a.body.position.y=.025+Math.sin(t*1.45+a.phase)*.035;a.group.rotation.y+=Math.sin(t*.45+a.phase)*.0007;a.marker.rotation.y=t*.8+a.phase;}particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
-camera.position.set(0,6,38);camera.lookAt(0,1,20);animate();
-$('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0;$('intro').style.pointerEvents='none';$('hud').style.display='block';if(innerWidth<800)$('controls').style.display='flex';updateMissionUI();toast('Mission 1 begins: find Marcel.');});
-$('restart').addEventListener('click',()=>location.reload());
-$('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+document.querySelectorAll('.identity-tab').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.identity-tab').forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+  detail.textContent=tabText[btn.dataset.side];
+ });
+});
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 </script>
 </body>
 </html>
