@@ -1,147 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#071827">
-<title>Furina: Behind the Curtain — Fontaine</title>
-<style>
-:root{--gold:#e8cc8d;--ice:#eaf7f8;--muted:#a9c5cf;--navy:#071827}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071827;color:var(--ice);font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;touch-action:none}
-#game{position:fixed;inset:0}#loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse,#245c76,#071827 72%);transition:opacity .8s}.loadbox{text-align:center}.loadbox h1{font:italic 52px Georgia;color:var(--gold);margin:0 0 8px}.loadbox p{font:11px Arial;letter-spacing:3px;color:#c0d9df;text-transform:uppercase}.loadline{height:2px;width:190px;background:#ffffff25;margin:24px auto;overflow:hidden}.loadline i{display:block;height:100%;width:0;background:var(--gold);animation:load 1.5s ease forwards}@keyframes load{to{width:100%}}
-#intro{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#061827b5,#06182745),radial-gradient(ellipse at 50% 60%,#4d9fb577,transparent 60%);padding:24px;transition:opacity .8s}.intro-inner{max-width:680px;text-shadow:0 4px 24px #000}.eyebrow{font:10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.intro-inner h1{font:italic clamp(45px,9vw,88px)/.9 Georgia;margin:20px 0;color:#f3f3e9}.intro-inner h1 span{display:block;color:#a9e7ef}.intro-inner p{max-width:510px;margin:0 auto 28px;color:#d2e5e8;font:14px/1.8 Arial}.goldbtn{border:1px solid var(--gold);background:#dfc487;color:#102638;padding:14px 25px;letter-spacing:2px;text-transform:uppercase;font:bold 10px Arial;cursor:pointer}.goldbtn:hover{background:transparent;color:var(--gold)}
-#hud{position:absolute;inset:0;pointer-events:none;display:none;font-family:Arial,sans-serif}.top-hud{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start}.gamebrand{font:italic 22px Georgia;color:#f1e5c6;text-shadow:0 2px 9px #000}.chapter{font:9px Arial;letter-spacing:2px;color:#d7c99f;text-transform:uppercase;margin-top:4px}.objective{position:absolute;top:76px;left:20px;background:#061827b9;border-left:2px solid var(--gold);padding:12px 16px;max-width:290px;backdrop-filter:blur(8px)}.objective small{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.objective div{font:16px Georgia;margin-top:5px}.objective em{font:11px/1.5 Arial;color:#b6cbd0;display:block;margin-top:4px}.interact-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);padding:9px 16px;background:#071827c9;border:1px solid #e8cc8d88;color:#f7e8c4;font:11px Arial;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}.interact-hint.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border:1px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%);opacity:.65}
-#dialogue{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));background:linear-gradient(110deg,#071827f2,#102e42f2);border:1px solid #d7c18a99;padding:20px 24px 18px;display:none;pointer-events:auto;box-shadow:0 12px 50px #0009}.speaker{font:italic 20px Georgia;color:var(--gold);margin-bottom:8px}.dialogue-text{font:14px/1.7 Arial;color:#e0ebea;min-height:42px}.dialogue-next{display:flex;justify-content:flex-end;margin-top:10px}.dialogue-next button{background:none;border:0;color:var(--gold);font:10px Arial;letter-spacing:2px;cursor:pointer}
-#choicebox{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(650px,calc(100% - 32px));padding:18px;background:#071827f5;border:1px solid #e8cc8d99;display:none;pointer-events:auto}.choice-title{font:italic 22px Georgia;color:var(--gold);margin-bottom:13px}.choice{display:block;width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff2a;color:#e8f1ef;padding:12px;margin:7px 0;font:13px Arial;cursor:pointer}.choice:hover{border-color:var(--gold);background:#e8cc8d18}
-#memory{position:absolute;right:20px;top:82px;padding:10px 13px;background:#061827b9;border:1px solid #d4c18a55;color:#e9dfc3;font:10px Arial;letter-spacing:1px}.memorydots{color:var(--gold);margin-left:8px}
-#fade{position:absolute;inset:0;background:#020912;opacity:0;pointer-events:none;transition:opacity 1.3s;z-index:8}#fade.on{opacity:1}
-#ending{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse,#12384aee,#030b13f7 75%)}#ending .endinner{max-width:620px}#ending h2{font:italic clamp(42px,7vw,68px) Georgia;color:var(--gold);margin:18px 0}#ending p{font:14px/1.9 Arial;color:#d1e0df}#ending .sub{font:10px Arial;letter-spacing:3px;color:#9bcbd2;text-transform:uppercase}
-#controls{position:absolute;bottom:18px;left:18px;display:none;gap:8px;pointer-events:auto;font-family:Arial}.movegrid{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:4px}.movegrid button,.actionbtn{border:1px solid #d5e9ed66;background:#07182799;color:#fff;border-radius:8px;font-size:17px;backdrop-filter:blur(6px);touch-action:none}.movegrid button:nth-child(1){grid-column:2}.movegrid button:nth-child(2){grid-column:1;grid-row:2}.movegrid button:nth-child(3){grid-column:2;grid-row:2}.movegrid button:nth-child(4){grid-column:3;grid-row:2}.actions{display:flex;align-items:flex-end;gap:7px;margin-left:12px}.actionbtn{width:55px;height:55px;border-radius:50%;font-size:10px;letter-spacing:1px;color:var(--gold)}
-#help{position:absolute;right:20px;bottom:20px;color:#d4e4e4aa;font:10px/1.7 Arial;text-align:right;pointer-events:none}
-#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:italic 24px Georgia;color:#f3e2b8;text-shadow:0 2px 15px #000;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;white-space:normal;width:85%}#toast.show{opacity:1}
-@media(max-width:700px){.top-hud{top:12px;left:12px;right:12px}.objective{top:65px;left:12px;max-width:225px;padding:9px 11px}.objective div{font-size:14px}.objective em{font-size:10px}#memory{top:65px;right:12px;font-size:9px;padding:8px}.interact-hint{bottom:145px}#controls{left:12px;bottom:13px}.movegrid{grid-template-columns:39px 39px 39px;grid-template-rows:39px 39px}.actions{margin-left:5px}.actionbtn{width:48px;height:48px}#help{right:10px;bottom:12px;font-size:8px;max-width:110px}#dialogue{bottom:12px;padding:15px}.dialogue-text{font-size:12px}.speaker{font-size:18px}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta http-equiv="refresh" content="0;url=./furina-3d/?v=20261208">
+<title>Furina: Behind the Curtain</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071827;color:#eaf7f8;font:16px Georgia;text-align:center}a{color:#e8cc8d}</style>
+<script>location.replace("./furina-3d/?v=20261208");</script>
 </head>
-<body>
-<div id="game"></div>
-<div id="loading"><div class="loadbox"><h1>Fontaine</h1><p>Preparing the stage</p><div class="loadline"><i></i></div></div></div>
-<div id="intro" style="opacity:0;pointer-events:none"><div class="intro-inner"><div class="eyebrow">A small 3D story adventure</div><h1>FURINA <span>BEHIND THE CURTAIN</span></h1><p>Tonight, the theatre is quiet. The audience has gone home, but the city still remembers the performance. Walk through Fontaine, speak to its people, and discover what remains when the applause ends.</p><button class="goldbtn" id="begin">Enter Fontaine</button><div style="font:10px Arial;color:#b5cbd0;margin-top:16px;letter-spacing:1px">WASD / ARROW KEYS TO MOVE · MOUSE TO LOOK · E TO INTERACT</div></div></div>
-<div id="hud">
- <div class="top-hud"><div><div class="gamebrand">Furina: Behind the Curtain</div><div class="chapter" id="chapter">Act I · The Stage</div></div><div style="font:9px Arial;color:#d9e9e9;letter-spacing:2px">FONTAINE · 01</div></div>
- <div class="objective"><small>Current objective</small><div id="objectiveTitle">Explore the plaza</div><em id="objectiveDesc">Find someone who remembers the performance.</em></div>
- <div id="memory">MEMORIES <span class="memorydots" id="memoryCount">○ ○ ○</span></div>
- <div class="crosshair"></div><div class="interact-hint" id="hint">[ E ] Talk</div>
- <div id="dialogue"><div class="speaker" id="speaker">???</div><div class="dialogue-text" id="dialogueText"></div><div class="dialogue-next"><button id="dialogueContinue">CONTINUE　▼</button></div></div>
- <div id="choicebox"><div class="choice-title" id="choiceTitle">What will you say?</div><div id="choiceList"></div></div>
- <div id="controls">
-  <div class="movegrid"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
-  <div class="actions"><button class="actionbtn" id="touchInteract">TALK</button></div>
- </div>
- <div id="help">WASD MOVE · MOUSE LOOK<br>E INTERACT · SHIFT RUN</div>
- <div id="toast"></div>
-</div>
-<div id="fade"></div>
-<div id="ending"><div class="endinner"><div class="sub">Act V · The final reflection</div><h2>The show is over.</h2><p id="endingText"></p><p style="font:italic 22px Georgia;color:#e9d6a8">Who are you, when nobody is watching?</p><button class="goldbtn" id="restart">Return to the beginning</button></div></div>
-<script type="module">
-import * as THREE from 'three';
-const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d4);scene.fog=new THREE.FogExp2(0x9bc9d4,.0085);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdaf7ff,0x536575,2.1));
-const sun=new THREE.DirectionalLight(0xffe7bd,2.3);sun.position.set(-30,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;scene.add(sun);
-const mats={stone:new THREE.MeshStandardMaterial({color:0xb9c7c5,roughness:.82}),pale:new THREE.MeshStandardMaterial({color:0xe1e6dd,roughness:.75}),blue:new THREE.MeshStandardMaterial({color:0x4b8295,roughness:.55}),roof:new THREE.MeshStandardMaterial({color:0x244c65,roughness:.68}),gold:new THREE.MeshStandardMaterial({color:0xd5b36c,metalness:.55,roughness:.35}),dark:new THREE.MeshStandardMaterial({color:0x173447,roughness:.8}),water:new THREE.MeshStandardMaterial({color:0x329ab5,roughness:.18,metalness:.25,transparent:true,opacity:.88}),grass:new THREE.MeshStandardMaterial({color:0x638b79,roughness:1}),white:new THREE.MeshStandardMaterial({color:0xf0eee2,roughness:.7})};
-function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function cyl(rt,rb,h,mat,x,y,z,seg=16,parent=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function sphere(r,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
-function building(x,z,w,d,h,style=0){const wall=style===1?mats.pale:mats.stone;box(w,h,d,wall,x,h/2,z);box(w+1,.35,d+1,mats.gold,x,h,z);const roof=cyl(0,w*.74,2.8,mats.roof,x,h+1.35,z,4);roof.rotation.y=Math.PI/4;for(let i=-1;i<=1;i++){box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z-d/2-.03);box(.28,h*.7,.3,mats.blue,x+i*w*.27,h*.45,z+d/2+.03)}box(w*.3,h*.46,.12,mats.dark,x,h*.35,z-d/2-.12);box(w*.3,h*.46,.12,mats.dark,x,h*.35,z+d/2+.12);for(let j=0;j<Math.floor(w/5);j++){box(.16,h*.82,.16,mats.gold,x-w*.38+j*4,h*.45,z-d/2-.15);}}
-/* Ground and walkable city island */
-box(170,1,170,mats.grass,0,-.8,0);
-box(72,.35,66,mats.stone,0,-.25,0);
-box(22,.42,66,mats.water,-47,-.45,0);box(22,.42,66,mats.water,47,-.45,0);box(116,.42,16,mats.water,0,-.45,42);
-box(22,.5,13,mats.pale,0,-.05,40);
-box(26,.28,34,mats.pale,0,-.05,0);
-box(18,.32,18,mats.pale,0,-.02,-20);
-for(let i=-2;i<=2;i++){box(2,.12,66,mats.pale,i*7,-.02,0);box(72,.12,2,mats.pale,0,-.02,i*7)}
-/* canalside rails and bridges */
-for(let x of [-58,-36,36,58])for(let z=-28;z<32;z+=7){cyl(.18,.18,1.2,mats.gold,x,.65,z,8);box( .2,.2,7,mats.gold,x,.95,z+3.5)}
-for(let z of [-35,35]){box(22,.5,7,mats.pale,0,0,z);for(let x=-10;x<=10;x+=5)cyl(.15,.15,1.1,mats.gold,x,.7,z,8)}
-/* Fontaine-inspired civic architecture */
-building(-20,-26,18,16,17,1);building(20,-26,18,16,17,0);building(-20,25,18,15,14,0);building(20,25,18,15,14,1);
-building(-61,-26,15,18,22,0);building(61,-26,15,18,22,1);building(-61,25,15,18,19,1);building(61,25,15,18,19,0);
-/* Opera house on the north end */
-cyl(18,20,1.8,mats.pale,0,.7,-54,32);cyl(15,15,10,mats.white,0,6,-54,32);cyl(17,17,1,mats.gold,0,11,-54,32);const dome=sphere(15,mats.blue,0,15,-54);dome.scale.y=.68;box(5,9,1,mats.dark,0,5,-38);box(8,1,1,mats.gold,0,10,-38);for(let i=-5;i<=5;i++){cyl(.22,.22,8,mats.gold,i*2.5,5,-37,10);}
-/* fountains */
-function fountain(x,z){cyl(5,5,.7,mats.pale,x,.4,z,32);cyl(3.8,3.8,.3,mats.water,x,.82,z,32);cyl(1.2,1.5,2,mats.gold,x,1.8,z,16);sphere(.7,mats.water,x,3.1,z);for(let i=0;i<8;i++){let a=i*Math.PI/4;const s=sphere(.13,mats.water,x+Math.cos(a)*2.6,1.8,z+Math.sin(a)*2.6);s.userData.float=true;}}
-fountain(-23,0);fountain(23,0);
-/* lamps and trees */
-function lamp(x,z){cyl(.12,.2,4,mats.dark,x,2,z);cyl(.55,.42,.35,mats.gold,x,4.1,z);const l=sphere(.34,new THREE.MeshStandardMaterial({color:0xffe2a1,emissive:0xffc45a,emissiveIntensity:1.4}),x,4.55,z);const light=new THREE.PointLight(0xffd58a,1.2,11);light.position.set(x,4.5,z);scene.add(light);}
-for(let x of [-31,31])for(let z of [-31,-12,12,31])lamp(x,z);
-function tree(x,z){cyl(.28,.4,3,mats.roof,x,1.5,z);const crown=sphere(2.2,new THREE.MeshStandardMaterial({color:0x568d83,roughness:1}),x,4,z);crown.scale.set(1,1.25,1);crown.castShadow=true}
-for(let x of [-31,31])for(let z of [-26,-12,13,28])tree(x,z);
-/* stage plaza: a small outdoor performance platform */
-cyl(10,10,.8,mats.gold,0,.45,13,32);cyl(9.5,9.5,.6,mats.pale,0,1.1,13,32);box(16,.25,2,mats.gold,0,1.45,4);for(let x of [-7,7]){cyl(.3,.3,7,mats.gold,x,4.8,4);sphere(.6,mats.gold,x,8.4,4)}
-/* avatar: a stylised traveller silhouette */
-const player=new THREE.Group();scene.add(player);player.position.set(0,0,27);
-const bodyMat=new THREE.MeshStandardMaterial({color:0x315c77,roughness:.65}),skinMat=new THREE.MeshStandardMaterial({color:0xe6c4a7}),coatMat=new THREE.MeshStandardMaterial({color:0xe9e8df,roughness:.65});
-const torso=cyl(.42,.55,1.25,bodyMat,0,1.25,0,12,player);const head=sphere(.34,skinMat,0,2.15,0,player);const hair=sphere(.37,new THREE.MeshStandardMaterial({color:0x243a50}),0,2.38,-.06,player);hair.scale.set(1, .7,1);const coat=box(.85,.8,.22,coatMat,0,.9,-.12,player);coat.rotation.x=-.08;for(let s of [-1,1]){cyl(.13,.14,.85,bodyMat,s*.55,1.3,0,10,player);cyl(.16,.18,.65,mats.dark,s*.23,.33,0,10,player)}
-/* NPC helpers */
-const interactables=[];function npc(name,x,z,color,role,lines){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(.38,.48,1.2,new THREE.MeshStandardMaterial({color}),0,1.1,0,12,g);sphere(.29,skinMat,0,1.95,0,g);sphere(.33,new THREE.MeshStandardMaterial({color:0x29394c}),0,2.13,-.06,g).scale.y=.55;const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.035,8,32),mats.gold);ring.rotation.x=Math.PI/2;ring.position.y=.08;g.add(ring);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshStandardMaterial({color:0xffdf91,emissive:0xb77d28,emissiveIntensity:.7}));marker.position.y=3;g.add(marker);interactables.push({mesh:g,marker,name,role,lines,kind:'npc'});return g}
-npc('Marcel',-13,-4,0x6b8792,'Stage technician',['The opera house is closed tonight. Strange, isn’t it? For years, the whole city seemed to revolve around one person.','Furina? She always knew how to command a stage. But I sometimes wondered what happened after the audience went home.','I found something backstage. It looks like a page from an old script. You should take a look.']);
-npc('Claudine',15,8,0x9a6d78,'A café owner',['People still talk about her performances. Some remember the spectacle. Others remember the person.','I used to see her sitting by the canal after dark. No cameras, no audience. Just someone enjoying a little quiet.','There is a ticket near the fountain. It was left here on the night of her final performance.']);
-npc('Luc',-13,27,0x667c9a,'A young visitor',['I never understood why everyone expected her to smile all the time.','If someone makes you laugh, does that mean you know them?','I saw a small blue ornament near the opera house entrance. Maybe it belongs to her.']);
-/* collectable memory objects */
-function memoryObject(x,y,z,kind,label){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);let obj;if(kind==='script'){obj=box(.75,.95,.12,new THREE.MeshStandardMaterial({color:0xe7d8b5}),0,0,0,g);for(let i=0;i<3;i++)box(.45,.025,.02,mats.gold,0,.2-i*.2,.08,g)}else if(kind==='ticket'){obj=box(.9,.5,.08,new THREE.MeshStandardMaterial({color:0x83b9c5}),0,0,0,g);obj.rotation.z=.08}else{obj=sphere(.38,new THREE.MeshStandardMaterial({color:0x78cbd5,metalness:.25,roughness:.2,emissive:0x1c7188,emissiveIntensity:.4}),0,0,0,g);const tor=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,24),mats.gold);g.add(tor)}const glow=new THREE.PointLight(0x8beaff,1.4,5);glow.position.y=1;g.add(glow);const marker=new THREE.Mesh(new THREE.OctahedronGeometry(.15),new THREE.MeshBasicMaterial({color:0xc5f6ff}));marker.position.y=1.15;g.add(marker);interactables.push({mesh:g,marker,name:label,kind:'memory',memory:kind});}
-memoryObject(0,1.9,-48,'script','A page from the script');
-memoryObject(-19,1.8,1,'ticket','An old theatre ticket');
-memoryObject(0,1.9,-68,'ornament','A blue ornament');
-/* backstage door and reflection point */
-const door=box(5,8,.5,mats.dark,0,4,-37);box(5.5,.25,.8,mats.gold,0,8,-37);const doorMark=sphere(.22,mats.gold,0,1,-36.6);const doorAnchor=new THREE.Group();doorAnchor.position.set(0,0,-36.6);scene.add(doorAnchor);interactables.push({mesh:doorAnchor,marker:doorMark,name:'The backstage entrance',kind:'door'});
-const pool=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),mats.water);pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,31);scene.add(pool);
-/* particles */
-const particleGeo=new THREE.BufferGeometry(),particleCount=320,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*120;positions[i*3+1]=Math.random()*22+1;positions[i*3+2]=(Math.random()-.5)*120}particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd5f4f3,size:.13,transparent:true,opacity:.48}));scene.add(particles);
-/* controls */
-const keys={},touch={forward:false,back:false,left:false,right:false};let yaw=0,pitch=.22,dialogueQueue=[],dialogueIndex=0,currentTarget=null,memories=new Set(),stage=0,choiceOpen=false,storyChoice=null,started=false,ending=false;
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape'){closeDialogue()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let dragging=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(!started)return;dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!started||$('dialogue').style.display==='block')return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-.05,Math.min(.65,pitch+dy*.003))});renderer.domElement.addEventListener('pointerup',()=>dragging=false);
-document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>touch[k]=false))});
-$('touchInteract').addEventListener('click',interact);$('dialogueContinue').addEventListener('click',nextDialogue);
-function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function openDialogue(name,lines,after){dialogueQueue=lines;dialogueIndex=0;dialogueAfter=after;$('speaker').textContent=name;$('dialogue').style.display='block';$('choicebox').style.display='none';showLine()}
-let dialogueAfter=null;function showLine(){$('dialogueText').textContent=dialogueQueue[dialogueIndex]||'';$('dialogueContinue').textContent=dialogueIndex===dialogueQueue.length-1?'CLOSE　✕':'CONTINUE　▼'}
-function nextDialogue(){if(dialogueIndex<dialogueQueue.length-1){dialogueIndex++;showLine()}else{closeDialogue();if(dialogueAfter){const f=dialogueAfter;dialogueAfter=null;f()}}}
-function closeDialogue(){$('dialogue').style.display='none'}
-function openChoice(title,opts){choiceOpen=true;$('choiceTitle').textContent=title;$('choiceList').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+' — '+o.label;b.onclick=()=>{choiceOpen=false;$('choicebox').style.display='none';storyChoice=o.value;applyChoice(o.value)};$('choiceList').appendChild(b)});$('choicebox').style.display='block'}
-function applyChoice(value){toast(value==='truth'?'You chose to be honest.':'You chose a quiet beginning.');storyChoice=value==='truth'?'truth':'quiet';setObjective('The performance is over','Your story is ready to conclude.');setTimeout(finishStory,1500);}
-function setObjective(title,desc){$('objectiveTitle').textContent=title;$('objectiveDesc').textContent=desc}
-function updateMemory(){const chars=['○','○','○'];[0,1,2].forEach(i=>{if(memories.size>i)chars[i]='●'});$('memoryCount').textContent=chars.join(' ')}
-function interact(){
- if(!started||ending||$('dialogue').style.display==='block'||choiceOpen)return;
- if(!currentTarget){toast('There is nothing nearby to interact with.');return}
- const t=currentTarget;
- if(t.kind==='npc'){
-  if(t.name==='Marcel'&&!memories.has('script')){openDialogue(t.name,t.lines,()=>{collect('script','A page from the script');});return}
-  if(t.name==='Claudine'&&!memories.has('ticket')){openDialogue(t.name,t.lines,()=>{collect('ticket','An old theatre ticket');});return}
-  if(t.name==='Luc'&&!memories.has('ornament')){openDialogue(t.name,t.lines,()=>{collect('ornament','A blue ornament');});return}
-  openDialogue(t.name,t.lines.slice(0,2));return;
- }
- if(t.kind==='memory'){collect(t.memory,t.name);return}
- if(t.kind==='door'){if(memories.size<3){openDialogue('The backstage door',['The door is locked. Three memories seem to belong together. Perhaps the people in the plaza can help you find them.']);}else{enterBackstage()}}
-}
-function collect(id,label){if(memories.has(id))return;memories.add(id);updateMemory();toast('Memory recovered: '+label);interactables.forEach(t=>{if(t.memory===id){t.mesh.visible=false}});if(memories.size===1)setObjective('Find the other memories','Listen to the people around the plaza.');if(memories.size===2)setObjective('One last memory','The opera house is waiting.');if(memories.size===3){setObjective('Return to the opera house','The backstage door can now be opened.');openDialogue('A memory returns',['The fragments begin to form a story. A performance. A promise. A person who was never allowed to stop playing her part.']);}}
-function enterBackstage(){ $('fade').classList.add('on');setTimeout(()=>{player.position.set(0,0,-44);scene.fog.density=.018;scene.background.set(0x071522);sun.intensity=.65;scene.traverse(o=>{if(o.isMesh&&o.material===mats.water)o.material=mats.dark});$('chapter').textContent='Act IV · Behind the Mask';setObjective('Discover the truth','The stage is empty. What remains when nobody is watching?');$('fade').classList.remove('on');openDialogue('The empty theatre',['The applause is gone. The lights have dimmed. You stand where thousands once watched Furina perform.','The memories reveal no simple answer. They reveal years of responsibility, loneliness, sacrifice, and the fear of disappointing an entire nation.','For so long, the world knew the performer. But what did it know about the person?'],()=>{openChoice('If Furina could choose what comes next…',[{label:'Let the world finally see the person behind the mask.',value:'truth'},{label:'Keep the memories private and let her begin again quietly.',value:'quiet'}])})},1300)}
-function finishStory(){ending=true;$('endingText').textContent=storyChoice==='truth'?'You chose understanding over the perfect image. The performance may be remembered, but Furina no longer has to live inside it. The city carries on, and somewhere beyond the stage, a person begins to discover what freedom means.':'You chose a quiet beginning. Not every part of a life needs to become a public story. The applause belongs to the past; the future can belong to Furina. Perhaps, for once, she can simply live.';$('ending').style.display='flex';}
-function nearest(){let best=null,dist=4.3;for(const t of interactables){if(!t.mesh.visible)continue;const p=t.mesh.getWorldPosition(new THREE.Vector3());const d=player.position.distanceTo(p);if(d<dist){dist=d;best=t}}return best}
-function movePlayer(dt){if($('dialogue').style.display==='block'||choiceOpen||ending)return;let f=(keys.w||keys.arrowup||touch.forward?1:0)-(keys.s||keys.arrowdown||touch.back?1:0);let side=(keys.d||keys.arrowright||touch.right?1:0)-(keys.a||keys.arrowleft||touch.left?1:0);const v=new THREE.Vector3(side,0,-f);if(v.lengthSq()>0){v.normalize();const speed=(keys.shift?9:5.5);const angle=Math.atan2(v.x,v.z)+yaw;player.position.x+=Math.sin(angle)*speed*dt;player.position.z+=Math.cos(angle)*speed*dt;player.rotation.y=angle;player.userData.walk=(player.userData.walk||0)+dt*10;torso.scale.y=1+Math.sin(player.userData.walk)*.035;head.position.y=2.15+Math.sin(player.userData.walk*2)*.025;}player.position.x=THREE.MathUtils.clamp(player.position.x,-31,31);player.position.z=THREE.MathUtils.clamp(player.position.z,-78,33);if(player.position.z<-37&&Math.abs(player.position.x)<3&&memories.size===3){player.position.z=-37}}
-function updateCamera(dt){const target=new THREE.Vector3(player.position.x,2.1,player.position.z);const dist=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*dist,3.5+pitch*4,Math.cos(yaw)*dist);const desired=target.clone().add(offset);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
-function updateInteraction(){currentTarget=nearest();if(currentTarget){$('hint').textContent='[ E ] '+(currentTarget.kind==='npc'?'Talk to '+currentTarget.name:currentTarget.kind==='memory'?'Collect memory':'Enter the backstage');$('hint').classList.add('show')}else $('hint').classList.remove('show')}
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ending){movePlayer(dt);updateCamera(dt);updateInteraction()}const t=clock.elapsedTime;particles.rotation.y=t*.012;const p=particleGeo.attributes.position;for(let i=0;i<particleCount;i++){p.array[i*3+1]+=.004;if(p.array[i*3+1]>24)p.array[i*3+1]=.5}p.needsUpdate=true;scene.traverse(o=>{if(o.userData.float)o.position.y=1.8+Math.sin(t*2+o.position.x)*.15});renderer.render(scene,camera)}
-camera.position.set(0,6,38);camera.lookAt(0,1,20);animate();
-$('begin').addEventListener('click',()=>{started=true;$('intro').style.opacity=0;$('intro').style.pointerEvents='none';$('hud').style.display='block';if(innerWidth<800)$('controls').style.display='flex';setObjective('Explore the plaza','Find someone who remembers Furina’s final performance.');toast('Fontaine awaits. Explore freely.');});
-$('restart').addEventListener('click',()=>location.reload());
-$('loading').style.opacity=0;setTimeout(()=>{$('loading').style.display='none';$('intro').style.opacity=1;$('intro').style.pointerEvents='auto'},700);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body>
+<body><p>Entering Fontaine… <a href="./furina-3d/?v=20261208">Open the 3D game</a></p></body>
 </html>
