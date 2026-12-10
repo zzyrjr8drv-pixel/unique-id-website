@@ -1,27 +1,25 @@
 # Furina: Behind the Curtain — Project Showcase
 
-The main site introduces the Vibe Coding Gallery midterm proposal. It presents the concept, Fontaine setting, Furina's public and private identities, the central theme, five-act visitor journey, proposed interactions, visual direction, and staged development plan.
+The homepage is the project introduction and proposal showcase for the Vibe Coding Gallery midterm project.
 
-## Main project introduction
+## Main website
 
 https://zzyrjr8drv-pixel.github.io/unique-id-website/
 
-## Separate 3D companion prototype
+## Project content
 
-https://zzyrjr8drv-pixel.github.io/unique-id-website/furina-3d/
+The website presents the concept, Fontaine setting, Furina's public and private identities, the central themes, project objectives, five-act visitor journey, decision-making scenarios, visual direction, proposed website features, and a staged development and quality-review plan.
 
-The 3D exploration prototype is a separate companion experience. It is not the main project-introduction website.
+The homepage is a project showcase and storytelling proposal. It does not embed or promote a game.
 
-## Proposal outline reflected in the site
+## Five-act structure
 
-- Project overview and objectives
-- Genshin Impact, Fontaine and Furina
-- Public identity versus private reality
-- The central question: Who are we behind the mask?
-- Five acts: The Stage, The Role, The Trial, Behind the Mask, Who Are You?
-- Three decision scenarios
-- Reveal interaction and personality quiz concept
-- Visual progression and website features
-- Vibe Coding development strategy and feature priorities
+1. **The Stage** — introduce Fontaine and the theatrical setting.
+2. **The Role** — explore public identity and private experience.
+3. **The Trial** — consider three decision scenarios about expectation, responsibility and freedom.
+4. **Behind the Mask** — reveal the emotional meaning behind the performance.
+5. **Who Are You?** — complete a six-question reflective quiz and consider the roles we play.
 
-The project is an AI-assisted Vibe Coding Gallery midterm concept inspired by Genshin Impact. The personality quiz is intended for entertainment and reflection, not psychological assessment.
+## Project theme
+
+“Who are you, when nobody is watching?”
