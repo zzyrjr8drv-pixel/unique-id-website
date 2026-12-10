@@ -1,30 +1,25 @@
-# Furina: Behind the Curtain — 3D Exploration Game
+# Furina: Behind the Curtain — Project Showcase
 
-A browser-based, Fontaine-inspired 3D story adventure.
+The homepage is the project introduction and proposal showcase for the Vibe Coding Gallery midterm project.
 
-## Play
+## Main website
 
-**Open and start the game:** https://zzyrjr8drv-pixel.github.io/unique-id-website/
+https://zzyrjr8drv-pixel.github.io/unique-id-website/
 
-The homepage now opens the 3D game directly. The original project introduction is preserved at:
-https://zzyrjr8drv-pixel.github.io/unique-id-website/project.html
+## Project content
 
-## Missions
+The website presents the concept, Fontaine setting, Furina's public and private identities, the central themes, project objectives, five-act visitor journey, decision-making scenarios, visual direction, proposed website features, and a staged development and quality-review plan.
 
-1. **The Lost Script** — speak with Marcel, then recover the page left on the outdoor stage.
-2. **The Unclaimed Ticket** — speak with Claudine, then find the ticket beside the western fountain.
-3. **The Blue Keepsake** — speak with Luc, then recover the ornament on the path to the Opera Epiclese.
+The homepage is a project showcase and storytelling proposal. It does not embed or promote a game.
 
-After completing all three missions, read the unlocked Memory Archive, then return to the backstage entrance to continue the story and make the final choice.
+## Five-act structure
 
-## Controls
+1. **The Stage** — introduce Fontaine and the theatrical setting.
+2. **The Role** — explore public identity and private experience.
+3. **The Trial** — consider three decision scenarios about expectation, responsibility and freedom.
+4. **Behind the Mask** — reveal the emotional meaning behind the performance.
+5. **Who Are You?** — complete a six-question reflective quiz and consider the roles we play.
 
-- **Mobile touch:** use the left virtual analogue stick to move, drag the scene to look around, hold RUN to sprint, and tap TALK / USE to interact or advance a conversation.
-- **Physical gamepad:** left stick to move, right stick to look, A / Cross to interact or continue, B / Circle to go back or close dialogue, D-pad up/down to navigate choices, X / Square to interact, and right trigger to sprint. The browser must expose the connected gamepad to the page.
-- **Keyboard and mouse:** WASD or arrow keys to move, mouse drag to look around, E to interact, and Shift to run.
+## Project theme
 
-During conversations, movement controls are hidden so the dialogue panel has the full screen area. Dialogue text can be scrolled when a passage is long.
-
-## Technical notes
-
-Built with Three.js and procedural 3D geometry. Three.js is loaded from jsDelivr, so an internet connection is required. This is an early prototype with a compact environment and stylised placeholder characters, not a full-scale commercial game.
+“Who are you, when nobody is watching?”
