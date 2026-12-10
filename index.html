@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071d2b">
-<meta name="description" content="Furina: Behind the Curtain — an interactive fantasy storytelling project inspired by Fontaine and Furina from Genshin Impact.">
-<title>Furina: Behind the Curtain — Project Showcase</title>
+<meta name="description" content="A detailed project showcase for Furina: Behind the Curtain, a five-act fantasy storytelling website exploring identity, public expectations, responsibility and freedom.">
+<title>Furina: Behind the Curtain — Project Overview</title>
 <style>
 :root{
   --ink:#102b3a;--deep:#071d2b;--deep2:#0d3446;--blue:#286b80;--aqua:#8bcbd1;
@@ -154,11 +154,32 @@ section{padding:100px 26px}
 .final h2{font:normal clamp(42px,7vw,78px)/1.05 var(--serif);max-width:900px;margin:20px auto}
 .final p{max-width:640px;margin:20px auto 30px;color:#b8cccc;font-size:14px;line-height:1.9}
 .final-question{font:italic clamp(21px,3vw,30px) var(--serif);color:var(--gold2);margin-top:32px}
-.companion{background:#e9e3d6;padding:35px 26px}
-.companion-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.companion p{color:#66736f;font-size:12px;margin:5px 0 0}
-.companion h3{font:italic 23px var(--serif);margin:0}
-.companion a{white-space:nowrap}
+.objectives{background:#f7f3e9}
+.objective-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.objective-card{background:#fffdf7;border:1px solid rgba(16,43,58,.12);padding:27px;min-height:260px}
+.objective-number{font:italic 31px var(--serif);color:#9a7a43}
+.objective-card h3{font:italic 23px var(--serif);margin:15px 0 10px;color:var(--deep)}
+.objective-card p{font-size:12px;line-height:1.9;color:#64716e;margin:0}
+.objective-card small{display:block;margin-top:23px;color:#9a7a43;font-size:9px;letter-spacing:.15em}
+.objectives-note{margin:24px 0 0;padding:13px 16px;border-left:2px solid var(--gold);background:#eee7d9;color:#64716e;font-size:11px;line-height:1.8}
+.theme-note{margin-top:24px;padding:18px 20px;background:#eee7d9;border-left:2px solid var(--gold);display:grid;gap:7px}
+.theme-note strong{font:italic 19px var(--serif);color:var(--deep)}
+.theme-note span{font-size:12px;line-height:1.8;color:#64716e}
+.act-detail{margin-top:18px;padding-top:13px;border-top:1px solid rgba(225,201,142,.2);display:grid;gap:5px}
+.act-detail b{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.act-detail span{font-size:10px;line-height:1.65;color:#d0dedd}
+.scenario-paths{margin-top:20px;border-top:1px solid var(--line)}
+.scenario-path{display:grid;gap:4px;padding:11px 0;border-bottom:1px solid var(--line)}
+.scenario-path b{font-size:11px;color:#274756}
+.scenario-path span{font-size:11px;line-height:1.7;color:#687573}
+.scenario-reflection{margin-top:17px;background:#eee7d9;padding:13px 15px;font:italic 14px/1.6 var(--serif);color:#294958}
+.quality-review{margin-top:38px;padding:28px;background:#eee7d9;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+.quality-review h3{font:italic 26px/1.2 var(--serif);margin:12px 0;color:var(--deep)}
+.quality-review p{font-size:12px;line-height:1.8;color:#66736f;margin:0}
+.quality-review ul{list-style:none;padding:0;margin:0;border-top:1px solid rgba(16,43,58,.15)}
+.quality-review li{display:grid;grid-template-columns:145px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(16,43,58,.15);font-size:11px}
+.quality-review li strong{color:#294958}
+.quality-review li span{color:#66736f;line-height:1.7}
 footer{background:#061722;color:#8fa9ab;padding:28px 26px}
 .footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10px;letter-spacing:.08em}
 .footer-title{font:italic 16px var(--serif);color:#e1d3b2}
@@ -170,7 +191,7 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
 @media(max-width:700px){
  .nav-wrap{min-height:66px;padding:0 18px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#071d2b;padding:16px 22px 22px;flex-direction:column;align-items:stretch;gap:3px;border-bottom:1px solid rgba(225,201,142,.2)}.nav-links.open{display:flex}.nav-links a{padding:11px 4px}
  .hero{min-height:auto}.hero-inner{grid-template-columns:1fr;padding:76px 22px 92px;gap:12px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-art{min-height:330px;margin-top:8px}.stage-arch{width:250px}.hero-orbit{width:330px;height:330px}.hero-note{right:8px}.hero-foot{padding:13px 20px;font-size:8px}
- section{padding:72px 21px}.overview-grid,.theme-layout{grid-template-columns:1fr;gap:35px}.pullquote{min-height:250px}.world-grid,.scenario-grid,.visual-grid{grid-template-columns:1fr}.world-card{min-height:150px}.dual-cards{grid-template-columns:1fr}.identity-card{min-height:280px}.act-list{grid-template-columns:1fr 1fr}.act-card{min-height:230px}.features{grid-template-columns:1fr 1fr}.feature{min-height:160px;padding:18px}.dev-steps{grid-template-columns:1fr 1fr;gap:22px}.priority-box{grid-template-columns:1fr;gap:20px}.companion-inner{align-items:flex-start;flex-direction:column}.companion a{white-space:normal}.final{padding:88px 21px 76px}
+ section{padding:72px 21px}.overview-grid,.theme-layout{grid-template-columns:1fr;gap:35px}.pullquote{min-height:250px}.world-grid,.scenario-grid,.visual-grid{grid-template-columns:1fr}.world-card{min-height:150px}.dual-cards{grid-template-columns:1fr}.identity-card{min-height:280px}.act-list{grid-template-columns:1fr 1fr}.act-card{min-height:230px}.features{grid-template-columns:1fr 1fr}.feature{min-height:160px;padding:18px}.dev-steps{grid-template-columns:1fr 1fr;gap:22px}.priority-box{grid-template-columns:1fr;gap:20px}.objective-grid{grid-template-columns:1fr}.quality-review{grid-template-columns:1fr;gap:22px}.quality-review li{grid-template-columns:1fr;gap:4px}.final{padding:88px 21px 76px}
 }
 @media(max-width:420px){.act-list{grid-template-columns:1fr}.act-card{min-height:0}.features{grid-template-columns:1fr}.fact-row{grid-template-columns:105px 1fr}.hero-foot span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
@@ -184,7 +205,7 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
   </a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle navigation">MENU</button>
   <nav class="nav-links" id="navLinks">
-   <a href="#overview">Project</a><a href="#fontaine">Fontaine</a><a href="#furina">Furina</a><a href="#theme">Themes</a><a href="#acts">Five Acts</a><a href="#features">Features</a><a class="nav-cta" href="#experience">The Experience</a>
+   <a href="#overview">Project</a><a href="#objectives">Objectives</a><a href="#fontaine">Fontaine</a><a href="#furina">Furina</a><a href="#theme">Themes</a><a href="#acts">Five Acts</a><a href="#features">Features</a><a class="nav-cta" href="#experience">The Experience</a>
   </nav>
  </div>
 </header>
@@ -231,18 +252,34 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
  </div>
 </section>
 
+<section class="objectives" id="objectives">
+ <div class="container">
+  <div class="reveal">
+   <div class="section-kicker">02 · Project Objectives</div>
+   <h2 class="section-title">A story that invites reflection.</h2>
+   <p class="section-lead">The project is not intended to retell every event in Furina's story. It uses a focused set of ideas to help visitors think about the relationship between public roles and private identity.</p>
+  </div>
+  <div class="objective-grid">
+   <article class="objective-card reveal"><div class="objective-number">01</div><h3>Look beyond appearances</h3><p>Present the difference between the confident performer seen by an audience and the more vulnerable person who exists outside that public role. Visitors are encouraged to look past reputation, spectacle and first impressions.</p><small>IDENTITY · PERCEPTION</small></article>
+   <article class="objective-card reveal"><div class="objective-number">02</div><h3>Examine the weight of expectations</h3><p>Explore how responsibility, public judgement and the desire not to disappoint others can shape a person's choices. The project asks when responsibility becomes a burden and what may be lost when a role leaves little room for personal freedom.</p><small>RESPONSIBILITY · EXPECTATION</small></article>
+   <article class="objective-card reveal"><div class="objective-number">03</div><h3>Connect the story to the visitor</h3><p>Use decision scenarios and a short reflective quiz to turn observation into participation. Visitors consider how they respond to pressure, honesty, loyalty and change without being told that one response is universally correct.</p><small>CHOICE · SELF-REFLECTION</small></article>
+  </div>
+  <p class="objectives-note">The project uses a fictional character and setting as a starting point for reflection. It does not claim to diagnose visitors or measure their real-world personality.</p>
+ </div>
+</section>
+
 <section class="world" id="fontaine">
  <div class="container reveal">
   <div class="section-kicker">02 · The Fantasy Setting</div>
   <h2 class="section-title">Why Fontaine?</h2>
   <p class="section-lead">Fontaine's theatrical and judicial identity offers a natural setting for a story about performance, public judgement and the truth behind appearances.</p>
   <div class="world-grid">
-   <article class="world-card"><div class="world-icon">✦</div><h3>Theatre & Opera</h3><p>Performance, spectacle and an audience create the visual and narrative language of the project.</p></article>
-   <article class="world-card"><div class="world-icon">⚖</div><h3>Justice & Institutions</h3><p>Public judgement and legal institutions connect the setting to questions of truth, responsibility and expectation.</p></article>
-   <article class="world-card"><div class="world-icon">◇</div><h3>French-inspired Culture</h3><p>Elegant architecture and cultural references shape the project's theatrical visual identity.</p></article>
-   <article class="world-card"><div class="world-icon">≈</div><h3>Water & Exploration</h3><p>Water imagery and underwater exploration offer a distinctive atmosphere for the fantasy setting.</p></article>
-   <article class="world-card"><div class="world-icon">⌁</div><h3>Technology & Innovation</h3><p>Fontaine's technological character adds another layer to its identity as a fantasy nation.</p></article>
-   <article class="world-card"><div class="world-icon">✧</div><h3>Social Conflict</h3><p>Dramatic and political tensions make Fontaine a compelling backdrop for stories about people and society.</p></article>
+   <article class="world-card"><div class="world-icon">✦</div><h3>Theatre & Opera</h3><p>The opera house provides the project's central metaphor: a performer is watched, interpreted and applauded. Curtains, spotlights, stages and audience spaces become visual reminders of the distance between a public performance and a private life.</p></article>
+   <article class="world-card"><div class="world-icon">⚖</div><h3>Justice & Institutions</h3><p>Fontaine's association with justice and public judgement gives the story a social dimension. Truth is not only personal; it can affect reputation, trust and the expectations of an entire community. This makes the setting especially suitable for dilemmas about honesty and responsibility.</p></article>
+   <article class="world-card"><div class="world-icon">◇</div><h3>French-inspired Culture</h3><p>Elegant façades, formal interiors and French-inspired visual references help establish a refined, ceremonial atmosphere. The design uses these details to make the opening feel polished and public before gradually moving toward a more intimate visual language.</p></article>
+   <article class="world-card"><div class="world-icon">≈</div><h3>Water & Exploration</h3><p>Water is used as an atmospheric motif rather than decoration alone. Reflections, flowing lines and changing light can suggest memory, emotional depth and the gradual movement from a visible surface toward something less immediately understood.</p></article>
+   <article class="world-card"><div class="world-icon">⌁</div><h3>Technology & Innovation</h3><p>Its combination of spectacle, machinery and innovation gives the world a distinctive identity. Mechanical details and carefully designed environments can support the feeling that the city is organised around public life, institutions and performance.</p></article>
+   <article class="world-card"><div class="world-icon">✧</div><h3>Social Conflict</h3><p>Social and political tensions help show that individual identity does not develop in isolation. People are influenced by institutions, collective beliefs and the judgement of others — pressures that connect the setting to the project's central questions.</p></article>
   </div>
  </div>
 </section>
@@ -257,12 +294,12 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
   <div class="dual-cards reveal">
    <article class="identity-card" data-mark="I">
     <div class="identity-top">The public identity</div><h3>The Performer</h3>
-    <p>Confident, charismatic and theatrical. She appears comfortable at the centre of attention, where every gesture becomes part of the performance.</p>
+    <p>Confident, charismatic and theatrical, the Performer knows how to command attention. Public appearances, carefully chosen words and expressive gestures create an image of someone who seems completely at ease in front of an audience. This is the identity the world can easily recognise because it is the identity it is invited to see.</p>
     <div class="identity-tags"><span>Confidence</span><span>Charisma</span><span>Fame</span><span>Public attention</span></div>
    </article>
    <article class="identity-card private" data-mark="II">
     <div class="identity-top">The private reality</div><h3>The Person</h3>
-    <p>Behind the public image is a more complicated emotional reality: vulnerability, fear, loneliness, exhaustion and the desire to live freely.</p>
+    <p>Behind the public image is a more complicated emotional reality. Vulnerability, fear, loneliness and exhaustion may exist alongside the role she is expected to maintain. The Person is not simply the opposite of the Performer; she is the individual whose needs and feelings can become difficult to recognise when the performance takes priority.</p>
     <div class="identity-tags"><span>Vulnerability</span><span>Loneliness</span><span>Fear</span><span>Freedom</span></div>
    </article>
   </div>
@@ -279,8 +316,9 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
   <div class="reveal">
    <div class="section-kicker">04 · The Main Theme</div>
    <h2 class="section-title">Who are we behind the mask?</h2>
-   <p class="section-lead">The story uses Furina's experience to explore how people can be shaped by the roles they occupy and the expectations placed upon them.</p>
-   <p class="section-lead">A person may appear confident in public while feeling uncertain in private. Responsibility can give life meaning, but it can also become a burden when personal freedom disappears.</p>
+   <p class="section-lead">The story uses Furina's experience to explore how people can be shaped by the roles they occupy and the expectations placed upon them. A public role can become so familiar that other people begin to treat it as the whole person.</p>
+   <p class="section-lead">A person may appear confident in public while feeling uncertain in private. Responsibility can give life meaning, but it can also become a burden when personal freedom disappears. The project does not suggest that responsibility is always harmful; instead, it asks how responsibility can be balanced with honesty, support and the right to have a life of one's own.</p>
+   <div class="theme-note"><strong>The mask as a metaphor</strong><span>The mask represents the gap between what others expect to see and what a person may actually experience. Removing it is not simply revealing a secret; it is making room for a more complete understanding of identity.</span></div>
   </div>
   <div class="theme-questions reveal">
    <div class="theme-question"><b>01</b><span>Is the person we show to others the same as the person we truly are?</span></div>
@@ -300,11 +338,11 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
    <p class="section-lead">The experience gradually moves from a bright public spectacle toward a quieter, more reflective understanding of identity.</p>
   </div>
   <div class="act-list">
-   <article class="act-card reveal"><div class="act-num">I</div><h3>The Stage</h3><p>Enter Fontaine and discover its theatrical world of performance, justice and public attention.</p><small>Introduction · Atmosphere</small></article>
-   <article class="act-card reveal"><div class="act-num">II</div><h3>The Role</h3><p>Explore the contrast between Furina's public persona and the private person behind it.</p><small>Character cards · Identity</small></article>
-   <article class="act-card reveal"><div class="act-num">III</div><h3>The Trial</h3><p>Face difficult situations involving responsibility, expectations, honesty and freedom.</p><small>Three decision scenarios</small></article>
-   <article class="act-card reveal"><div class="act-num">IV</div><h3>Behind the Mask</h3><p>Uncover the meaning behind the performance as the visual atmosphere changes.</p><small>Reveal · Emotional centre</small></article>
-   <article class="act-card reveal"><div class="act-num">V</div><h3>Who Are You?</h3><p>Complete a personality quiz and reflect on the roles you play in your own life.</p><small>Six questions · Final reflection</small></article>
+   <article class="act-card reveal"><div class="act-num">I</div><h3>The Stage</h3><p>Visitors arrive in Fontaine through its theatrical atmosphere: opera, architecture, water, public spaces and the culture of being watched. This opening introduces the world before asking visitors to interpret the character.</p><div class="act-detail"><b>Visitor experience</b><span>Discover the setting, mood and central question.</span></div><small>Introduction · World-building</small></article>
+   <article class="act-card reveal"><div class="act-num">II</div><h3>The Role</h3><p>The Performer and the Person are presented side by side. Visitors compare the confident public image with the emotions and needs that may remain unseen, and consider why the two should not be treated as mutually exclusive.</p><div class="act-detail"><b>Visitor experience</b><span>Explore the identity cards and switch perspectives.</span></div><small>Character cards · Identity</small></article>
+   <article class="act-card reveal"><div class="act-num">III</div><h3>The Trial</h3><p>Three decision scenarios place visitors in situations shaped by public pressure, loneliness and the possibility of change. Every scenario offers three responses, followed by an outcome and a short reflection on the trade-offs behind the choice.</p><div class="act-detail"><b>Visitor experience</b><span>Make a choice and consider its consequences.</span></div><small>Three decision scenarios</small></article>
+   <article class="act-card reveal"><div class="act-num">IV</div><h3>Behind the Mask</h3><p>The visual atmosphere moves away from the glamour of the opening. A reveal sequence brings the emotional meaning of the earlier acts into focus and invites visitors to reconsider what a public performance can hide.</p><div class="act-detail"><b>Visitor experience</b><span>Move from spectacle into a quieter, more personal space.</span></div><small>Reveal · Emotional centre</small></article>
+   <article class="act-card reveal"><div class="act-num">V</div><h3>Who Are You?</h3><p>A six-question personality-style quiz gives visitors a structured way to reflect on their own responses to expectation, responsibility and freedom. The result is one of four character archetypes, followed by a final reflection and the option to begin again.</p><div class="act-detail"><b>Visitor experience</b><span>Answer, review the result and connect it to personal reflection.</span></div><small>Six questions · Final reflection</small></article>
   </div>
  </div>
 </section>
@@ -317,9 +355,21 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
    <p class="section-lead">The three scenarios are original interpretations inspired by the themes of Furina's story. Each presents a situation, three possible choices, an outcome and a short reflection.</p>
   </div>
   <div class="scenario-grid">
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 01</div><h3>The Public Performance</h3><p>You are expected to reassure an entire nation, but privately you are uncertain and afraid of what may happen.</p><div class="dilemma">Maintain the performance, reveal the truth, or step away to deal with the problem privately?</div></article>
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 02</div><h3>The Lonely Stage</h3><p>People admire you and depend on you, but years of responsibility have left little room to live according to your own wishes.</p><div class="dilemma">Continue the responsibility, seek someone you trust, or choose your own life?</div></article>
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 03</div><h3>The Final Decision</h3><p>The performance is ending. The familiar public identity can be protected, or the truth can be revealed and a different life begun.</p><div class="dilemma">Protect the image, reveal everything, or start again?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 01 · PUBLIC EXPECTATION</div><h3>The Public Performance</h3><p>You are expected to reassure an entire nation, but privately you are uncertain and afraid of what may happen. The people around you look for confidence, while you are struggling to decide what you can honestly promise.</p><div class="dilemma">How do you respond when other people's confidence depends on the image you maintain?</div><div class="scenario-paths">
+    <div class="scenario-path"><b>Maintain the performance</b><span>May preserve public reassurance in the short term, but the personal pressure remains hidden.</span></div>
+    <div class="scenario-path"><b>Reveal the truth</b><span>Prioritises honesty, while accepting that the public may react with uncertainty or disappointment.</span></div>
+    <div class="scenario-path"><b>Step away privately</b><span>Creates time to think and seek support, but leaves the public expectation unresolved for now.</span></div>
+   </div><div class="scenario-reflection">Reflection: Is reassurance still helpful when the person providing it is not allowed to admit uncertainty?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 02 · PERSONAL COST</div><h3>The Lonely Stage</h3><p>People admire you and depend on you, but years of responsibility have left little room to live according to your own wishes. You value the people who rely on you, yet you are beginning to feel that your own needs have disappeared.</p><div class="dilemma">How can you respond when a meaningful responsibility begins to consume your personal life?</div><div class="scenario-paths">
+    <div class="scenario-path"><b>Continue the responsibility</b><span>Honours existing commitments, but may deepen exhaustion if nothing changes.</span></div>
+    <div class="scenario-path"><b>Seek someone you trust</b><span>Opens the possibility of support and shared responsibility, while requiring vulnerability.</span></div>
+    <div class="scenario-path"><b>Choose your own life</b><span>Reclaims personal freedom, while raising difficult questions about promises and expectations.</span></div>
+   </div><div class="scenario-reflection">Reflection: Does caring for others require giving up the right to care for yourself?</div></article>
+   <article class="scenario reveal"><div class="scenario-number">SCENARIO 03 · A NEW BEGINNING</div><h3>The Final Decision</h3><p>The performance is ending. The familiar public identity can be protected, or the truth can be revealed and a different life begun. Whatever happens next, the person must decide what should be carried forward and what can finally be left behind.</p><div class="dilemma">When a role has defined you for years, what does it mean to choose what comes next?</div><div class="scenario-paths">
+    <div class="scenario-path"><b>Protect the image</b><span>Preserves a familiar public story, but may keep the person tied to expectations that no longer fit.</span></div>
+    <div class="scenario-path"><b>Reveal everything</b><span>Allows a more honest account to emerge, while accepting that truth can bring uncertainty and difficult reactions.</span></div>
+    <div class="scenario-path"><b>Start again</b><span>Creates space for a different future, while requiring the courage to live without the old role as a guide.</span></div>
+   </div><div class="scenario-reflection">Reflection: Is freedom found by changing how others see you, or by deciding how you see yourself?</div></article>
   </div>
  </div>
 </section>
@@ -332,9 +382,9 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
    <p class="section-lead">Colour, lighting and visual space are intended to mirror the journey from public performance to hidden truth and finally to freedom.</p>
   </div>
   <div class="visual-grid">
-   <article class="visual-card reveal"><div class="visual-index">01</div><h3>The Public Image</h3><p>Bright blue, white and pale gold. Elegant, luxurious, confident and theatrical.</p></article>
-   <article class="visual-card reveal"><div class="visual-index">02</div><h3>The Hidden Truth</h3><p>Dark blue, black, subtle water imagery, quiet space and dramatic shadows.</p></article>
-   <article class="visual-card reveal"><div class="visual-index">03</div><h3>The Possibility of Freedom</h3><p>Calmer colours, softer light and a more spacious, peaceful and reflective mood.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">01</div><h3>The Public Image</h3><p>Bright blue, white and pale gold establish elegance, polish and confidence. Strong highlights, symmetrical composition and theatrical framing make the world feel designed for an audience. This is the surface visitors first encounter: beautiful, controlled and full of expectation.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">02</div><h3>The Hidden Truth</h3><p>Dark blue, black, subtle water imagery and dramatic shadows create a more restrained visual language. Empty space and softer detail slow the pace, allowing visitors to focus on vulnerability, memory and the emotional cost that the brighter public image could not show.</p></article>
+   <article class="visual-card reveal"><div class="visual-index">03</div><h3>The Possibility of Freedom</h3><p>Calmer colours, softer light and more spacious composition suggest the possibility of a life beyond constant attention. The intention is not a sudden, perfect resolution, but a quieter atmosphere in which choice, rest and personal identity can be considered.</p></article>
   </div>
  </div>
 </section>
@@ -347,12 +397,12 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
    <p class="section-lead">The proposal prioritises a small number of meaningful features that help visitors follow the story and take part in it.</p>
   </div>
   <div class="features">
-   <article class="feature reveal"><div class="n">01</div><h3>Interactive Story Navigation</h3><p>Move through the five acts with a clear sense of progress and direction.</p></article>
-   <article class="feature reveal"><div class="n">02</div><h3>Character Identity Cards</h3><p>Explore Furina's public identity and private emotional reality.</p></article>
-   <article class="feature reveal"><div class="n">03</div><h3>Decision Scenarios</h3><p>Choose between difficult responses and read their outcomes and reflections.</p></article>
-   <article class="feature reveal"><div class="n">04</div><h3>The Reveal Interaction</h3><p>Shift from a glamorous public image into a quieter space behind the curtain.</p></article>
-   <article class="feature reveal"><div class="n">05</div><h3>Personality Quiz</h3><p>Answer six questions and discover one of four character archetypes.</p></article>
-   <article class="feature reveal"><div class="n">06</div><h3>Final Reflection & Restart</h3><p>Connect the story's questions to personal identity, then replay the experience.</p></article>
+   <article class="feature reveal"><div class="n">01</div><h3>Interactive Story Navigation</h3><p>Use consistent navigation and clear act labels to understand where the story begins, how each section connects and what comes next. The visitor should never feel that the five acts are unrelated pages.</p></article>
+   <article class="feature reveal"><div class="n">02</div><h3>Character Identity Cards</h3><p>Compare two perspectives through readable character cards and a switchable information panel. This interaction makes the public/private contrast visible instead of leaving it as an abstract explanation.</p></article>
+   <article class="feature reveal"><div class="n">03</div><h3>Decision Scenarios</h3><p>Each scenario presents a situation, three possible responses, a consequence-oriented outcome and a reflective question. The design focuses on trade-offs rather than rewarding visitors for choosing a supposedly perfect answer.</p></article>
+   <article class="feature reveal"><div class="n">04</div><h3>The Reveal Interaction</h3><p>Use a deliberate change in colour, lighting, spacing and pacing to mark the emotional centre of the experience. The reveal should feel like a narrative transition, not simply a decorative animation.</p></article>
+   <article class="feature reveal"><div class="n">05</div><h3>Personality Quiz</h3><p>Present six accessible questions and connect the visitor's responses to one of four character archetypes. The result should include a short explanation that makes the connection understandable and encourages reflection rather than labelling the visitor.</p></article>
+   <article class="feature reveal"><div class="n">06</div><h3>Final Reflection & Restart</h3><p>End with a short reflection that links the fictional journey to the visitor's own understanding of identity and responsibility. A restart option allows visitors to revisit the scenarios and consider a different perspective.</p></article>
   </div>
   <div class="quiz-note reveal">The personality quiz is designed for entertainment and reflection. It is not a psychological assessment.</div>
  </div>
@@ -366,15 +416,24 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
    <p class="section-lead">The Vibe Coding plan develops the foundation first, then adds narrative, interactions and visual polish. Functionality comes before decoration.</p>
   </div>
   <div class="dev-steps">
-   <article class="dev-step reveal"><span>01</span><h3>Website Foundation</h3><p>Homepage, navigation, responsive layout, typography and colour system.</p></article>
-   <article class="dev-step reveal"><span>02</span><h3>Narrative Development</h3><p>Build the five acts and ensure that the story flows logically.</p></article>
-   <article class="dev-step reveal"><span>03</span><h3>Interactive Features</h3><p>Character cards, scenarios, reveal, quiz, scoring and results.</p></article>
-   <article class="dev-step reveal"><span>04</span><h3>Visual Enhancement</h3><p>Transitions, water effects, particles, animation and optional sound.</p></article>
-   <article class="dev-step reveal"><span>05</span><h3>Testing</h3><p>Check buttons, outcomes, quiz scoring, navigation, readability and mobile layouts.</p></article>
+   <article class="dev-step reveal"><span>01</span><h3>Website Foundation</h3><p>Establish the homepage, section structure, navigation behaviour, responsive layout, typography and colour system. The foundation must remain readable and usable on both larger screens and mobile devices.</p></article>
+   <article class="dev-step reveal"><span>02</span><h3>Narrative Development</h3><p>Develop the five-act sequence, write the transitions between sections and keep the central theme consistent. Each act should have a clear purpose and should prepare visitors for the next stage.</p></article>
+   <article class="dev-step reveal"><span>03</span><h3>Interactive Features</h3><p>Implement the identity cards, all three decision scenarios, the reveal sequence, six-question quiz, response scoring and four result types. Check that every interaction has a clear instruction and a meaningful response.</p></article>
+   <article class="dev-step reveal"><span>04</span><h3>Visual Enhancement</h3><p>Use visual transitions, water-inspired details, subtle particles and restrained animation to support the narrative. Decorative effects should reinforce the mood without slowing the page or distracting from the written content.</p></article>
+   <article class="dev-step reveal"><span>05</span><h3>Testing</h3><p>Test every button and navigation link, verify scenario outcomes and quiz scoring, review text readability and check mobile layouts. Also review keyboard access, contrast, loading behaviour and reduced-motion preferences before treating the experience as complete.</p></article>
   </div>
   <div class="priority-box reveal">
-   <div><h3>First: complete the essentials</h3><p>The proposal prioritises the homepage, story navigation, character introduction, decision scenarios, reveal interaction, quiz, results, restart and responsive design.</p></div>
-   <div><h3>Then: add optional depth</h3><p>Music, water effects, a Fontaine map, Easter eggs, extra characters, multiple endings and advanced animations are considered only after the core experience works.</p></div>
+   <div><h3>First: complete the essentials</h3><p>The proposal prioritises a complete visitor journey: a clear homepage, reliable story navigation, a thoughtful character introduction, three functioning decision scenarios, a meaningful reveal interaction, a six-question quiz, understandable results, a restart path and a responsive layout. These essentials should work together before additional effects are introduced.</p></div>
+   <div><h3>Then: add optional depth</h3><p>Music, water effects, a Fontaine map, Easter eggs, additional characters, multiple endings and advanced animations are optional extensions. They should be considered only after the main story, decisions, quiz and mobile experience have been tested and work reliably.</p></div>
+  </div>
+  <div class="quality-review reveal">
+   <div><div class="section-kicker">Quality Review</div><h3>How the finished experience should be checked.</h3><p>A successful project is not measured only by visual effects. Visitors should be able to understand the story, use each feature and complete the experience without confusion.</p></div>
+   <ul>
+    <li><strong>Story clarity</strong><span>Each act has a distinct purpose and connects naturally to the next.</span></li>
+    <li><strong>Interaction reliability</strong><span>Navigation, cards, decisions, quiz results and restart all behave as intended.</span></li>
+    <li><strong>Readable presentation</strong><span>Text hierarchy, colour contrast and spacing support comfortable reading.</span></li>
+    <li><strong>Mobile usability</strong><span>Sections, buttons and interactive elements remain practical on smaller screens.</span></li>
+   </ul>
   </div>
  </div>
 </section>
@@ -383,20 +442,15 @@ footer{background:#061722;color:#8fa9ab;padding:28px 26px}
  <div class="container reveal">
   <div class="section-kicker">The Final Creative Direction</div>
   <h2>The show is over.<br>What comes next?</h2>
-  <p>Visitors enter Fontaine as an audience member, explore a public identity, make decisions under pressure, uncover hidden truths and consider their own character. The experience begins with the glamour of theatre, reveals the person behind the performance, and ends with a question about identity and freedom.</p>
+  <p>Visitors enter Fontaine as an audience member, explore the difference between a public role and a private self, make decisions under pressure, uncover the emotional meaning behind the performance and consider their own relationship with identity and freedom. The five acts are designed to move from observation to participation, and finally from participation to reflection.</p>
+  <p>The project is complete when the story feels coherent, the choices invite thought, the visual language supports the emotional journey and visitors can understand the message without being told what they must believe.</p>
   <div class="final-question">“Who are you, when nobody is watching?”</div>
   <div style="margin-top:34px"><a class="btn btn-primary" href="#top">Return to the beginning ↑</a></div>
  </div>
 </section>
 
-<div class="companion">
- <div class="companion-inner">
-  <div><h3>A separate interactive build</h3><p>The 3D Fontaine exploration prototype is a companion piece. This page is the project introduction and proposal showcase.</p></div>
-  <a class="btn btn-outline" style="color:#173b4a;border-color:#9d804e" href="./furina-3d/?v=20261208">Open the 3D prototype ↗</a>
- </div>
-</div>
 </main>
-<footer><div class="footer-inner"><span class="footer-title">Furina: Behind the Curtain</span><span>VIBE CODING GALLERY · MIDTERM PROJECT</span><span>Inspired by Genshin Impact · Fontaine · Furina de Fontaine</span></div></footer>
+<footer><div class="footer-inner"><span class="footer-title">Furina: Behind the Curtain</span><span>VIBE CODING GALLERY · MIDTERM PROJECT</span><span>PROJECT OVERVIEW · FIVE-ACT STORY DESIGN</span><span>Inspired by Genshin Impact · Fontaine · Furina de Fontaine</span></div></footer>
 <script>
 const menuBtn=document.getElementById('menuBtn');
 const navLinks=document.getElementById('navLinks');
@@ -409,8 +463,8 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 }));
 const detail=document.getElementById('identityDetail');
 const tabText={
- public:'The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.',
- private:'But the stage cannot reveal everything. Behind the performance is a person who may be afraid, uncertain and tired of pretending.'
+ public:'The audience sees a confident figure who appears to command every moment. The lights, words and applause reinforce the image of a performer who belongs on the stage. Yet a public image is only one part of a person; it cannot tell the audience everything about what that person feels or needs.',
+ private:'Away from the audience, the same person may feel uncertain, isolated or exhausted by the expectations attached to the role. The private self is not a weakness or a secret to be judged. It is the part of a person that deserves space, understanding and the freedom to exist beyond public approval.'
 };
 document.querySelectorAll('.identity-tab').forEach(btn=>{
  btn.addEventListener('click',()=>{
